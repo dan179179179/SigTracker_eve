@@ -2,11 +2,13 @@
 """
 Exploration Site Statistics Collector for EVE Online.
 
-- Simple authentication: the user enters their character name. The name is
-  resolved to a character ID via ESI POST /universe/ids/, the character's
-  current solar-system ID is fetched with GET /characters/{id}/location/ and
-  converted back to a system name with POST /universe/names/ for display.
-  (No EVE SSO / OAuth involved.)
+- Simple authentication: the user enters their character name and, optionally,
+  the Authorization bearer token they want the app to use ("Bearer <token>" or
+  just "<token>"). The name is resolved to a character ID via ESI POST
+  /universe/ids/, the character's current solar-system ID is fetched with
+  GET /characters/{id}/location/ using that user-supplied token and converted
+  back to a system name with POST /universe/names/ for display.
+  (EVE SSO / OAuth remains available as an alternative token source.)
 - Session tracking: pasted signatures from the in-game overview/scan window
   are parsed, classified (cosmic anomaly / data / relic / ghost ...) and the
   capsuleer's position on the site is tracked over time.
@@ -311,21 +313,41 @@ def esi_post(url, payload):
     return r.json()
 
 
+def normalize_bearer_token(raw):
+    """Accept a token pasted by the user and return the bare access token.
+
+    Users usually copy the whole header value, so both forms are handled:
+        "Bearer 123"            -> "123"
+        "bearer eyJhbGci..."    -> "eyJhbGci..."
+        "eyJhbGciOiJIUzI1NiIs.."-> "eyJhbGciOiJIUzI1NiIs.."
+    """
+    if not raw:
+        return ""
+    token = str(raw).strip()
+    m = re.match(r"^bearer\s+(.+)$", token, flags=re.IGNORECASE)
+    if m:
+        token = m.group(1).strip()
+    return token.strip('"').strip("'").strip()
+
+
 def _sso_headers():
-    """Headers for an authenticated ESI call using the stored SSO access
-    token — mirrors the sample integration:
+    """Headers for an authenticated ESI call using the stored access token —
+    mirrors the sample integration:
 
         Authorization: Bearer <access_token>
         X-Compatibility-Date: 2026-11-19
         Accept: application/json
 
-    Returns None when the user has not authorized via EVE SSO yet."""
+    The token is supplied by the user (login form / API body) or obtained
+    through the EVE SSO redirect. Returns None when no token is available."""
     tok = session.get("sso") or {}
     token = tok.get("access_token")
     if not token:
         return None
     # Refresh the token if it is about to expire and we have a refresh token.
-    if tok.get("refresh_token") and tok.get("expires_at", 0) - 30 < time.time():
+    # Tokens pasted by the user are used verbatim (no refresh material).
+    if not tok.get("manual") and tok.get("refresh_token") \
+            and tok.get("expires_at", 0) - 30 < time.time():
         refreshed = _sso_refresh(tok["refresh_token"])
         if refreshed:
             token = refreshed["access_token"]
@@ -364,11 +386,12 @@ def _sso_refresh(refresh_token):
 
 
 def esi_get_auth(path, params=None):
-    """Authenticated GET against ESI (Bearer token from EVE SSO).
+    """Authenticated GET against ESI using the user-supplied bearer token
+    (Authorization header) or the one obtained through EVE SSO.
     Returns (status_code, payload_or_None)."""
     headers = _sso_headers()
     if headers is None:
-        return (None, None)  # not logged in via SSO
+        return (None, None)  # no Authorization token supplied yet
     url = f"https://esi.evetech.net{path}"
     try:
         r = requests.get(url, headers=headers, params=params, timeout=15)
@@ -402,13 +425,14 @@ def fetch_character_location(character_id):
     GET /characters/{id}/location/  (compat date 2026-11-19).
 
     This endpoint requires the character owner's authorization, so it is
-    called with the EVE SSO bearer token obtained through /auth/login:
+    called with the bearer token provided by the user — either pasted on the
+    login form / POST /auth/token, or obtained through the EVE SSO redirect:
 
         Authorization: Bearer <access_token>
         X-Compatibility-Date: 2026-11-19
 
-    Without an SSO token (or on 401/403) we return None so callers can fall
-    back to manual entry."""
+    Without a token (or on 401/403) we return None so callers can fall back
+    to manual entry."""
     status, payload = esi_get_auth(f"/latest/characters/{character_id}/"
                                    f"location/")
     if status == 200 and isinstance(payload, dict):
@@ -497,19 +521,63 @@ def _wants_json():
         request.accept_mimetypes.best == "application/json"
 
 
+def _user_token_from_request():
+    """Read the Authorization bearer token supplied by the user.
+
+    Accepts (form field or JSON body):
+      * access_token / token / bearer_token   -> just the token
+      * authorization                          -> "Bearer <token>" or "<token>"
+    Returns the bare token string ("" when nothing was provided)."""
+    body = request.get_json(silent=True) or {}
+    raw = (request.form.get("access_token")
+           or request.form.get("token")
+           or request.form.get("bearer_token")
+           or request.form.get("authorization")
+           or body.get("access_token")
+           or body.get("token")
+           or body.get("bearer_token")
+           or body.get("authorization")
+           or "")
+    return normalize_bearer_token(raw)
+
+
+def _store_user_token(token):
+    """Store a user-supplied bearer token in the session so authenticated
+    ESI calls (Authorization: Bearer <token>) use it. Any previously stored
+    SSO refresh material is dropped: this token came from the user, so we
+    cannot refresh it."""
+    tok = dict(session.get("sso") or {})
+    tok["access_token"] = token
+    tok.pop("refresh_token", None)
+    tok.pop("expires_at", None)
+    tok["manual"] = True
+    session["sso"] = tok
+
+
 @app.route("/auth/login", methods=["GET", "POST"])
 def auth_login():
-    """Ask the user for their character name and look it up via ESI."""
+    """Ask the user for their character name — and, optionally, the
+    Authorization bearer token used for the private ESI location call —
+    then look the character up via ESI."""
     if request.method == "GET":
-        return render_template("login.html", error=None, value="")
+        return render_template("login.html", error=None, value="",
+                               token_value="")
     name = (request.form.get("character_name")
             or (request.get_json(silent=True) or {}).get("character_name")
             or "").strip()
+    token = _user_token_from_request()
     if not name:
         error = "Please enter your character name."
         if _wants_json():
             return jsonify({"ok": False, "error": error}), 400
-        return render_template("login.html", error=error, value=name), 400
+        return render_template("login.html", error=error, value=name,
+                               token_value=token), 400
+    # The Authorization header value now comes from the user instead of a
+    # hard-coded token; store it before the first authenticated ESI call.
+    if token:
+        _store_user_token(token)
+    else:
+        session.pop("sso", None)
     try:
         character = _login_character(name)
     except requests.RequestException:
@@ -518,13 +586,15 @@ def auth_login():
                  "moment.")
         if _wants_json():
             return jsonify({"ok": False, "error": error}), 502
-        return render_template("login.html", error=error, value=name), 502
+        return render_template("login.html", error=error, value=name,
+                               token_value=token), 502
     if not character:
         error = (f"No EVE Online character named “{name}” was found via "
                  "ESI /universe/ids/. Check the spelling and try again.")
         if _wants_json():
             return jsonify({"ok": False, "error": error}), 404
-        return render_template("login.html", error=error, value=name), 404
+        return render_template("login.html", error=error, value=name,
+                               token_value=token), 404
 
     session["character"] = character
     c = db()
@@ -537,6 +607,50 @@ def auth_login():
     c.close()
     if _wants_json():
         return jsonify({"ok": True, "character": character})
+    return redirect(url_for("tracker"))
+
+
+@app.route("/auth/token", methods=["GET", "POST"])
+def auth_token():
+    """Set / replace the Authorization bearer token used for the private ESI
+    endpoints (GET /characters/{id}/location/ and /ship/).
+
+    The token comes from the user instead of being hard-coded, e.g.:
+        curl -X POST /auth/token -H 'Content-Type: application/json' \
+             -d '{"access_token": "Bearer 123"}'
+    GET without arguments interactively asks for it (input())."""
+    body = request.get_json(silent=True) or {}
+    raw = (body.get("access_token") or body.get("authorization")
+           or body.get("token") or request.form.get("access_token")
+           or request.headers.get("X-Access-Token") or "")
+    if not raw and request.method == "GET":
+        try:
+            raw = input("Authorization (Bearer token): ")
+        except EOFError:
+            raw = ""
+    token = normalize_bearer_token(raw)
+    if not token:
+        error = ("No access token given. Send JSON {'access_token': "
+                 "'Bearer <token>''} or log in with a token.")
+        if _wants_json():
+            return jsonify({"ok": False, "error": error}), 400
+        return render_template("login.html", error=error, value="",
+                               token_value=""), 400
+    _store_user_token(token)
+    ch = current_character() or {}
+    if ch.get("id"):
+        loc = fetch_character_location(ch["id"]) or {}
+        sid = _extract_system(loc)
+        if sid:
+            ch["system_id"] = sid
+            hit = resolve_names([sid]).get(sid) or {}
+            ch["system_name"] = hit.get("name")
+            session["character"] = ch
+    if _wants_json():
+        return jsonify({"ok": True, "character": ch or None,
+                        "system_id": ch.get("system_id"),
+                        "system_name": ch.get("system_name"),
+                        "located": bool(ch.get("system_id"))})
     return redirect(url_for("tracker"))
 
 
@@ -559,7 +673,7 @@ def auth_login_sso():
     authorization of the location/ship scopes)."""
     if not SSO_CLIENT_ID:
         return render_template(
-            "login.html", error=None, value="",
+            "login.html", error=None, value="", token_value="",
             sso_error=("EVE SSO is not configured. Set the EVE_CLIENT_ID "
                        "environment variable (register the app at "
                        "developers.eveonline.com with callback "
@@ -623,20 +737,20 @@ def auth_callback():
     """SSO redirect target: validates state, swaps the code for a bearer
     token and logs the authorized character in."""
     if request.args.get("state") != session.pop("sso_state", None):
-        return render_template("login.html", value="",
+        return render_template("login.html", value="", token_value="",
                                error="SSO state mismatch — please retry.",
                                sso_error=None), 400
     code = request.args.get("code")
     if not code or request.args.get("error"):
         return render_template(
-            "login.html", value="",
+            "login.html", value="", token_value="",
             error=f"SSO authorization failed: "
                   f"{request.args.get('error', 'no code received')}",
             sso_error=None), 400
     verifier = session.pop("sso_verifier", "")
     tok = _sso_exchange_token(code, verifier)
     if not tok or not tok.get("access_token"):
-        return render_template("login.html", value="",
+        return render_template("login.html", value="", token_value="",
                                error="Could not exchange the SSO code for "
                                      "an access token.", sso_error=None), 502
     who = _sso_verify_token(tok["access_token"])
@@ -681,16 +795,26 @@ def api_location():
 
     Flow: character name -> character id (/universe/ids/) -> current system
     id (/characters/{id}/location/) -> system name (/universe/names/).
+    The Authorization bearer token may be supplied by the user in this
+    request (JSON body / X-Access-Token header) or comes from the session
+    (login form / EVE SSO).
     Manual overrides are supported so the tracker keeps working when ESI
     does not expose the location publicly."""
     ch = current_character() or {}
     result = {"character": ch or None}
     body = request.get_json(silent=True) or {}
+    # Per-request token supplied by the user, e.g.
+    #   {"access_token": "Bearer 123"}   or   X-Access-Token: Bearer 123
+    req_token = normalize_bearer_token(
+        body.get("access_token") or body.get("authorization")
+        or body.get("token") or request.headers.get("X-Access-Token") or "")
+    if req_token:
+        _store_user_token(req_token)
     loc = None
     ship = None
     if ch.get("id"):
-        # 1. Character id -> current system id (Bearer token from EVE SSO;
-        #    returns None when the user has not authorized via SSO)
+        # 1. Character id -> current system id (Authorization: Bearer <token>
+        #    provided by the user; returns None when no token is available)
         loc = fetch_character_location(ch["id"])
         # Ship: GET /characters/{id}/ship/ (scope esi-location.read_ship_type)
         s_status, ship = esi_get_auth(f"/latest/characters/{ch['id']}/ship/")
@@ -744,7 +868,10 @@ def api_location():
         "ship_type_name": _type_name(ship_type_id) or manual_ship,
         "source": "esi" if loc else "manual",
         "sso": bool((session.get("sso") or {}).get("access_token")),
+        "user_token": bool((session.get("sso") or {}).get("manual")),
     })
+    if req_token:
+        result["authorization"] = "Bearer <user-supplied token>"
     if is_wh:
         result["security_status"] = None
     # Manual overrides fill gaps where ESI has no public data

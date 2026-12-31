@@ -1,0 +1,9559 @@
+{
+ "generated_from": "EvE online sites.xlsx",
+ "siteCount": 319,
+ "regions": [
+  "All Low-Security Regions (Not restricted to any specific region or pirate faction)",
+  "Aridia",
+  "Black Rise",
+  "Branch",
+  "C2",
+  "Cache",
+  "Catch",
+  "Class 1 WH Space",
+  "Class 2 WH Space",
+  "Class 3 WH Space",
+  "Class 4 WH Space",
+  "Class 5 WH Space",
+  "Class 6 WH Space",
+  "Cloud Ring",
+  "Cobalt Edge",
+  "Curse",
+  "Deklein",
+  "Delve",
+  "Detorid",
+  "Devoid",
+  "Domain",
+  "Esoteria",
+  "Essence",
+  "Etherium Reach",
+  "Everyshore",
+  "Exordium",
+  "Fade",
+  "Feythabolis",
+  "Fountain",
+  "Geminate",
+  "Genesis",
+  "Great Wildlands",
+  "Heimatar",
+  "Immensea",
+  "Impass",
+  "Insmother",
+  "Kador",
+  "Kalevala Expanse",
+  "Khanid",
+  "Kor-Azor",
+  "Lonetrek",
+  "Malpais",
+  "Metropolis",
+  "Molden Heath",
+  "Oasa",
+  "Omist",
+  "Outer Passage",
+  "Outer Ring",
+  "Paragon Soul",
+  "Period Basis",
+  "Perrigen Falls",
+  "Placid",
+  "Providence",
+  "Pure Blind",
+  "Querious",
+  "Scalding Pass",
+  "Shattered Wormhole Systems (C1",
+  "Sinq Laison",
+  "Solitude",
+  "Stain",
+  "Syndicate",
+  "Tash-Murkon",
+  "Tenal",
+  "Tenerifis",
+  "The Bleak Lands",
+  "The Citadel",
+  "The Forge",
+  "The Spire",
+  "Tribute",
+  "Vale of the Silent",
+  "Venal",
+  "Verge Vendor",
+  "Wicked Creek",
+  "and C3 class shattered systems only)"
+ ],
+ "sites": [
+  {
+   "name": "Local Angel Cartel Mainframe",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Angel Cartel Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Mainframe",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Blood Raider Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Mainframe",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Guristas Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Mainframe",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Sansha Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Mainframe",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Serpentis Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Virus Test Site",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Angel Cartel Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Virus Test Site",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Blood Raider Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Virus Test Site",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Guristas Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Virus Test Site",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Sansha Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Virus Test Site",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Serpentis Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Data Processing Center",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Data Processing Center",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Data Processing Center",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Data Processing Center",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Data Processing Center",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Shattered Life-Support Unit",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Shattered Life-Support Unit",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Shattered Life-Support Unit",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Shattered Life-Support Unit",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Shattered Life-Support Unit",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Data Terminal",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Data Terminal",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Data Terminal",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Data Terminal",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Data Terminal",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Production Installation",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Production Installation",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Production Installation",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Production Installation",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Production Installation",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Backup Server",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Backup Server",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Backup Server",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Backup Server",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Backup Server",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Minor Shipyard",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Minor Shipyard",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Minor Shipyard",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Minor Shipyard",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Minor Shipyard",
+   "section": "data",
+   "secClass": "highsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Antiquated Outpost",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Antiquated Outpost",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Antiquated Outpost",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Antiquated Outpost",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Antiquated Outpost",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Excavation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Excavation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Excavation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Excavation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Excavation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Crystal Quarry",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Angel Cartel Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Crystal Quarry",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Blood Raider Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Crystal Quarry",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Guristas Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Crystal Quarry",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Sansha Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Crystal Quarry",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Serpentis Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Solar Harvesters",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Angel Cartel Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Solar Harvesters",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Blood Raider Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Solar Harvesters",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Guristas Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Solar Harvesters",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Sansha Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Solar Harvesters",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Serpentis Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Explosive Debris",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Angel Cartel Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Explosive Debris",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Blood Raider Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Explosive Debris",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Guristas Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Explosive Debris",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Sansha Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Explosive Debris",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Serpentis Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Stone Formation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Stone Formation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Stone Formation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Stone Formation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Stone Formation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Abandoned Colony",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Abandoned Colony",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Abandoned Colony",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Abandoned Colony",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Abandoned Colony",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Mining Installation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Mining Installation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Mining Installation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Mining Installation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Mining Installation",
+   "section": "relic",
+   "secClass": "highsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Regional Angel Cartel Data Fortress",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Regional",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Blood Raider Data Fortress",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Regional",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Guristas Data Fortress",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Regional",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Sansha Data Fortress",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Regional",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Serpentis Data Fortress",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Regional",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Angel Cartel Mainframe",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Regional",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Blood Raider Mainframe",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Regional",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Guristas Mainframe",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Regional",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Sansha Mainframe",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Regional",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Serpentis Mainframe",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Regional",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Angel Cartel Command Center",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Regional",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Blood Raider Command Center",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Regional",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Guristas Command Center",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Regional",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Sansha Command Center",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Regional",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Serpentis Command Center",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Regional",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Angel Cartel Data Processing Center",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Regional",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Blood Raider Data Processing Center",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Regional",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Guristas Data Processing Center",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Regional",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Sansha Data Processing Center",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Regional",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Serpentis Data Processing Center",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Regional",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Angel Cartel Data Mining Site (Diff III)",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Regional",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Blood Raider Data Mining Site (Diff III)",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Regional",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Guristas Data Mining Site (Diff III)",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Regional",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Sansha Data Mining Site (Diff III)",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Regional",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Serpentis Data Mining Site (Diff III)",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Regional",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Angel Cartel Data Terminal",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Regional",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Blood Raider Data Terminal",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Regional",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Guristas Data Terminal",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Regional",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Sansha Data Terminal",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Regional",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Serpentis Data Terminal",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Regional",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Angel Cartel Backup Server",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Regional",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Blood Raider Backup Server",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Regional",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Guristas Backup Server",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Regional",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Sansha Backup Server",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Regional",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Serpentis Backup Server",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Regional",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Angel Cartel Data Mining Site (Diff IV)",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Regional",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Blood Raider Data Mining Site (Diff IV)",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Regional",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Guristas Data Mining Site (Diff IV)",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Regional",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Sansha Data Mining Site (Diff IV)",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Regional",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Serpentis Data Mining Site (Diff IV)",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Regional",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Angel Cartel Secure Server",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Regional",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Blood Raider Secure Server",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Regional",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Guristas Secure Server",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Regional",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Sansha Secure Server",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Regional",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Regional Serpentis Secure Server",
+   "section": "data",
+   "secClass": "lowsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Regional",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Angel Cartel Excavation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Blood Raider Excavation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Guristas Excavation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Sansha Excavation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Serpentis Excavation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Angel Cartel Particle Accelerator",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Blood Raider Particle Accelerator",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Guristas Particle Accelerator",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Sansha Particle Accelerator",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Serpentis Particle Accelerator",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Angel Cartel Collision Site",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Blood Raider Collision Site",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Guristas Collision Site",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Sansha Collision Site",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Serpentis Collision Site",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Angel Cartel Mass Grave",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Blood Raider Mass Grave",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Guristas Mass Grave",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Sansha Mass Grave",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Serpentis Mass Grave",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Angel Cartel Lone Vessel",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Blood Raider Lone Vessel",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Guristas Lone Vessel",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Sansha Lone Vessel",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Serpentis Lone Vessel",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Angel Cartel Rock Formation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Remains"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Blood Raider Rock Formation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Remains"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Guristas Rock Formation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Remains"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Sansha Rock Formation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Remains"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Serpentis Rock Formation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Remains"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Angel Cartel Mining Installation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 4,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Blood Raider Mining Installation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 4,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Guristas Mining Installation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 4,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Sansha Mining Installation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 4,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Serpentis Mining Installation",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 4,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Angel Cartel Quarry",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 4,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Blood Raider Quarry",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 4,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Guristas Quarry",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 4,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Sansha Quarry",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 4,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Remains"
+    }
+   ]
+  },
+  {
+   "name": "Decayed Serpentis Quarry",
+   "section": "relic",
+   "secClass": "lowsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 4,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Remains"
+    }
+   ]
+  },
+  {
+   "name": "Central Angel Cartel Sparking Transmitter",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Central",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Mainframe"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Blood Raider Sparking Transmitter",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Central",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Mainframe"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Guristas Sparking Transmitter",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Central",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Mainframe"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Sansha Sparking Transmitter",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Central",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Mainframe"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Serpentis Sparking Transmitter",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Central",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Mainframe"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Angel Cartel Survey Site",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Central",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Mainframe"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Blood Raider Survey Site",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Central",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Mainframe"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Guristas Survey Site",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Central",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Mainframe"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Sansha Survey Site",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Central",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Mainframe"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Serpentis Survey Site",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Central",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Mainframe"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Angel Cartel Command Center",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Central",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Mainframe"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Blood Raider Command Center",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Central",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Mainframe"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Guristas Command Center",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Central",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Mainframe"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Sansha Command Center",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Central",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Mainframe"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Serpentis Command Center",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Central",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Mainframe"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Angel Cartel Data Mining Site",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Central",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Mainframe"
+    },
+    {
+     "count": 4,
+     "name": "Angel Cartel Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Blood Raider Data Mining Site",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Central",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Mainframe"
+    },
+    {
+     "count": 4,
+     "name": "Blood Raider Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Guristas Data Mining Site",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Central",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Mainframe"
+    },
+    {
+     "count": 4,
+     "name": "Guristas Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Sansha Data Mining Site",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Central",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Mainframe"
+    },
+    {
+     "count": 4,
+     "name": "Sansha Databank"
+    }
+   ]
+  },
+  {
+   "name": "Central Serpentis Data Mining Site",
+   "section": "data",
+   "secClass": "nullsec",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Central",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Com Tower"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Mainframe"
+    },
+    {
+     "count": 4,
+     "name": "Serpentis Databank"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Angel Cartel Monument Site",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Remains"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Blood Raider Monument Site",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Remains"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Guristas Monument Site",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Remains"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Sansha Monument Site",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Remains"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Serpentis Monument Site",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Remains"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Angel Cartel Temple Site",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Remains"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Blood Raider Temple Site",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Remains"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Guristas Temple Site",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Remains"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Sansha Temple Site",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Remains"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Serpentis Temple Site",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Remains"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Angel Cartel Science Outpost",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Angel Cartel Remains"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Blood Raider Science Outpost",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Blood Raider Remains"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Guristas Science Outpost",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Guristas Remains"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Sansha Science Outpost",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Sansha Remains"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Serpentis Science Outpost",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Serpentis Remains"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Angel Cartel Crystal Quarry",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Angel Cartel Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Remains"
+    },
+    {
+     "count": 3,
+     "name": "Angel Cartel Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Blood Raider Crystal Quarry",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Blood Raider Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Remains"
+    },
+    {
+     "count": 3,
+     "name": "Blood Raider Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Guristas Crystal Quarry",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Guristas Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Remains"
+    },
+    {
+     "count": 3,
+     "name": "Guristas Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Sansha Crystal Quarry",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Sansha Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Remains"
+    },
+    {
+     "count": 3,
+     "name": "Sansha Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Serpentis Crystal Quarry",
+   "section": "relic",
+   "secClass": "nullsec",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Serpentis Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Remains"
+    },
+    {
+     "count": 3,
+     "name": "Serpentis Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Lesser Angel Cartel Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Angel Cartel",
+   "tier": "Lesser",
+   "regions": [
+    "Heimatar",
+    "Metropolis",
+    "Molden Heath",
+    "Scalding Pass",
+    "Wicked Creek"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Angel Cartel Secure Depot"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Secure Lab"
+    }
+   ]
+  },
+  {
+   "name": "Lesser Blood Raider Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Blood Raider",
+   "tier": "Lesser",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "The Bleak Lands"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Blood Raider Secure Depot"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Secure Lab"
+    }
+   ]
+  },
+  {
+   "name": "Lesser Guristas Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Guristas",
+   "tier": "Lesser",
+   "regions": [
+    "Black Rise",
+    "Lonetrek",
+    "The Citadel",
+    "The Forge"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Guristas Secure Depot"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Secure Lab"
+    }
+   ]
+  },
+  {
+   "name": "Lesser Sansha Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Sansha",
+   "tier": "Lesser",
+   "regions": [
+    "Devoid",
+    "Domain",
+    "Khanid",
+    "Tash-Murkon"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Sansha Secure Depot"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Secure Lab"
+    }
+   ]
+  },
+  {
+   "name": "Lesser Serpentis Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Serpentis",
+   "tier": "Lesser",
+   "regions": [
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Serpentis Secure Depot"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Secure Lab"
+    }
+   ]
+  },
+  {
+   "name": "Standard Angel Cartel Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Angel Cartel",
+   "tier": "Standard",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Heimatar",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Metropolis",
+    "Molden Heath",
+    "Omist",
+    "Scalding Pass",
+    "Tenerifis",
+    "Wicked Creek"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Angel Cartel Secure Lab"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Secure Databank"
+    }
+   ]
+  },
+  {
+   "name": "Standard Blood Raider Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Blood Raider",
+   "tier": "Standard",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Blood Raider Secure Lab"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Secure Databank"
+    }
+   ]
+  },
+  {
+   "name": "Standard Guristas Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Guristas",
+   "tier": "Standard",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Guristas Secure Lab"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Secure Databank"
+    }
+   ]
+  },
+  {
+   "name": "Standard Sansha Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Sansha",
+   "tier": "Standard",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Sansha Secure Lab"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Secure Databank"
+    }
+   ]
+  },
+  {
+   "name": "Standard Serpentis Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Serpentis",
+   "tier": "Standard",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Serpentis Secure Lab"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Secure Databank"
+    }
+   ]
+  },
+  {
+   "name": "Improved Angel Cartel Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Angel Cartel",
+   "tier": "Improved",
+   "regions": [
+    "Cache",
+    "Curse",
+    "Detorid",
+    "Feythabolis",
+    "Great Wildlands",
+    "Immensea",
+    "Impass",
+    "Insmother",
+    "Omist",
+    "Tenerifis"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Secure Databank"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Secure Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Improved Blood Raider Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Blood Raider",
+   "tier": "Improved",
+   "regions": [
+    "Aridia",
+    "Black Rise",
+    "Devoid",
+    "Delve",
+    "Domain",
+    "Genesis",
+    "Kador",
+    "Khanid",
+    "Kor-Azor",
+    "Period Basis",
+    "Querious",
+    "The Bleak Lands"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Secure Databank"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Secure Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Improved Guristas Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Guristas",
+   "tier": "Improved",
+   "regions": [
+    "Black Rise",
+    "Branch",
+    "Deklein",
+    "Geminate",
+    "Lonetrek",
+    "Pure Blind",
+    "Tenal",
+    "The Citadel",
+    "The Forge",
+    "Tribute",
+    "Vale of the Silent",
+    "Venal"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Secure Databank"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Secure Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Improved Sansha Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Sansha",
+   "tier": "Improved",
+   "regions": [
+    "Catch",
+    "Devoid",
+    "Domain",
+    "Esoteria",
+    "Khanid",
+    "Paragon Soul",
+    "Providence",
+    "Stain",
+    "Tash-Murkon"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Secure Databank"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Secure Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Improved Serpentis Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Serpentis",
+   "tier": "Improved",
+   "regions": [
+    "Cloud Ring",
+    "Essence",
+    "Everyshore",
+    "Fade",
+    "Fountain",
+    "Outer Ring",
+    "Placid",
+    "Sinq Laison",
+    "Solitude",
+    "Syndicate",
+    "Verge Vendor"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Secure Databank"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Secure Mainframe"
+    }
+   ]
+  },
+  {
+   "name": "Superior Angel Cartel Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Angel Cartel",
+   "tier": "Superior",
+   "regions": [
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space",
+    "Class 4 WH Space",
+    "Class 5 WH Space",
+    "Class 6 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Secure Mainframe"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Secure Vault"
+    }
+   ]
+  },
+  {
+   "name": "Superior Blood Raider Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Blood Raider",
+   "tier": "Superior",
+   "regions": [
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space",
+    "Class 4 WH Space",
+    "Class 5 WH Space",
+    "Class 6 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Secure Mainframe"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Secure Vault"
+    }
+   ]
+  },
+  {
+   "name": "Superior Guristas Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Guristas",
+   "tier": "Superior",
+   "regions": [
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space",
+    "Class 4 WH Space",
+    "Class 5 WH Space",
+    "Class 6 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Secure Mainframe"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Secure Vault"
+    }
+   ]
+  },
+  {
+   "name": "Superior Sansha Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Sansha",
+   "tier": "Superior",
+   "regions": [
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space",
+    "Class 4 WH Space",
+    "Class 5 WH Space",
+    "Class 6 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Secure Mainframe"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Secure Vault"
+    }
+   ]
+  },
+  {
+   "name": "Superior Serpentis Covert Research Facility",
+   "section": "other",
+   "secClass": "any",
+   "siteType": "other",
+   "faction": "Serpentis",
+   "tier": "Superior",
+   "regions": [
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space",
+    "Class 4 WH Space",
+    "Class 5 WH Space",
+    "Class 6 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Secure Mainframe"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Secure Vault"
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Research Complex DA005",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Other",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "High-Security Containment Facility"
+    },
+    {
+     "count": 1,
+     "name": "Research and Development Laboratories"
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Research Complex DA015",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Other",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "High-Security Containment Facility"
+    },
+    {
+     "count": 1,
+     "name": "Research and Development Laboratories"
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Research Complex DA025",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Other",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "High-Security Containment Facility"
+    },
+    {
+     "count": 1,
+     "name": "Research and Development Laboratories"
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Research Complex DC007",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Other",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "High-Security Containment Facility"
+    },
+    {
+     "count": 1,
+     "name": "Research and Development Laboratories"
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Research Complex DC035",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Other",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "High-Security Containment Facility"
+    },
+    {
+     "count": 1,
+     "name": "Research and Development Laboratories"
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Research Complex DG003",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Other",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "High-Security Containment Facility"
+    },
+    {
+     "count": 1,
+     "name": "Research and Development Laboratories"
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Research Complex DG018",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Other",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "High-Security Containment Facility"
+    },
+    {
+     "count": 1,
+     "name": "Research and Development Laboratories"
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Research Complex DM083",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Other",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "High-Security Containment Facility"
+    },
+    {
+     "count": 1,
+     "name": "Research and Development Laboratories"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Rogue Drone Monument Site",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Rogue Drone",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Rogue Drone Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Rogue Drone Ship Remains"
+    },
+    {
+     "count": 1,
+     "name": "Rogue Drone Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Rogue Drone Temple Site",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Rogue Drone",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Rogue Drone Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Rogue Drone Ship Remains"
+    },
+    {
+     "count": 2,
+     "name": "Rogue Drone Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Rogue Drone Science Outpost",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Rogue Drone",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Rogue Drone Ship Remains"
+    },
+    {
+     "count": 2,
+     "name": "Rogue Drone Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Ruined Rogue Drone Crystal Quarry",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Rogue Drone",
+   "tier": "",
+   "regions": [
+    "Cobalt Edge",
+    "Etherium Reach",
+    "Kalevala Expanse",
+    "Malpais",
+    "Oasa",
+    "Outer Passage",
+    "Perrigen Falls",
+    "The Spire",
+    "Class 1 WH Space",
+    "Class 2 WH Space",
+    "Class 3 WH Space"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "Rogue Drone Rubble"
+    },
+    {
+     "count": 3,
+     "name": "Rogue Drone Ship Remains"
+    },
+    {
+     "count": 3,
+     "name": "Rogue Drone Ruins"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Mainframe",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Angel Cartel Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Mainframe",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Blood Raider Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Mainframe",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Guristas Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Mainframe",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Sansha Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Mainframe",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Serpentis Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Virus Test Site",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Angel Cartel Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Virus Test Site",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Blood Raider Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Virus Test Site",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Guristas Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Virus Test Site",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Sansha Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Virus Test Site",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 2,
+     "name": "Serpentis Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Data Processing Center",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Data Processing Center",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Data Processing Center",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Data Processing Center",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Data Processing Center",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Shattered Life-Support Unit",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Shattered Life-Support Unit",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Shattered Life-Support Unit",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Shattered Life-Support Unit",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Data Terminal",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Data Terminal",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Data Terminal",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Data Terminal",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Data Terminal",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Production Installation",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Production Installation",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Production Installation",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Production Installation",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Production Installation",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Backup Server",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Backup Server",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Backup Server",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Backup Server",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Backup Server",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Angel Cartel Minor Shipyard",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Angel Cartel",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Angel Cartel Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Blood Raider Minor Shipyard",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Blood Raider",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Blood Raider Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Guristas Minor Shipyard",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Guristas",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Guristas Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Sansha Minor Shipyard",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Sansha",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Sansha Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Local Serpentis Minor Shipyard",
+   "section": "data",
+   "secClass": "any",
+   "siteType": "data",
+   "faction": "Serpentis",
+   "tier": "Local",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Info Shard"
+    },
+    {
+     "count": 2,
+     "name": "Serpentis Com Tower"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Antiquated Outpost",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Antiquated Outpost",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Antiquated Outpost",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Antiquated Outpost",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Antiquated Outpost",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Excavation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Angel Cartel Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Excavation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Blood Raider Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Excavation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Guristas Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Excavation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Sansha Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Excavation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 3,
+     "name": "Serpentis Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Crystal Quarry",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Angel Cartel Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Crystal Quarry",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Blood Raider Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Crystal Quarry",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Guristas Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Crystal Quarry",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Sansha Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Crystal Quarry",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Serpentis Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Solar Harvesters",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Angel Cartel Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Solar Harvesters",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Blood Raider Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Solar Harvesters",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Guristas Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Solar Harvesters",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Sansha Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Solar Harvesters",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 4,
+     "name": "Serpentis Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Explosive Debris",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Angel Cartel Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Explosive Debris",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Blood Raider Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Explosive Debris",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Guristas Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Explosive Debris",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Sansha Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Explosive Debris",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Serpentis Debris"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Stone Formation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Stone Formation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Stone Formation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Stone Formation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Stone Formation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Abandoned Colony",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Abandoned Colony",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Abandoned Colony",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Abandoned Colony",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Abandoned Colony",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Angel Cartel Mining Installation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Angel Cartel",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Angel Cartel Debris"
+    },
+    {
+     "count": 1,
+     "name": "Angel Cartel Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Blood Raider Mining Installation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Blood Raider",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Blood Raider Debris"
+    },
+    {
+     "count": 1,
+     "name": "Blood Raider Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Guristas Mining Installation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Guristas",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Guristas Debris"
+    },
+    {
+     "count": 1,
+     "name": "Guristas Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Sansha Mining Installation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Sansha",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Sansha Debris"
+    },
+    {
+     "count": 1,
+     "name": "Sansha Rubble"
+    }
+   ]
+  },
+  {
+   "name": "Crumbling Serpentis Mining Installation",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Serpentis",
+   "tier": "",
+   "regions": [
+    "Exordium"
+   ],
+   "cans": [
+    {
+     "count": 5,
+     "name": "Serpentis Debris"
+    },
+    {
+     "count": 1,
+     "name": "Serpentis Rubble"
+    }
+   ]
+  },
+  {
+   "name": "SPECIAL",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Other",
+   "tier": "",
+   "regions": [],
+   "cans": []
+  },
+  {
+   "name": "AEGIS Capital Ship Security Facility",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "AEGIS",
+   "tier": "",
+   "regions": [
+    "All Low-Security Regions (Not restricted to any specific region or pirate faction)"
+   ],
+   "cans": [
+    {
+     "count": 1,
+     "name": "AEGIS Security Vault (Located in Room 2, guarantees 1x Electro-Neural Signaller and AEGIS databases)"
+    }
+   ]
+  },
+  {
+   "name": "Silent Battleground",
+   "section": "relic",
+   "secClass": "any",
+   "siteType": "relic",
+   "faction": "Other",
+   "tier": "",
+   "regions": [
+    "Shattered Wormhole Systems (C1",
+    "C2",
+    "and C3 class shattered systems only)"
+   ],
+   "cans": [
+    {
+     "count": 20,
+     "name": "Broken Sleeper Databank (Data)"
+    },
+    {
+     "count": 20,
+     "name": "Decrepit Sleeper Artifact (Relic)"
+    }
+   ]
+  }
+ ]
+}
