@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>EVE SSO is not configured</h1>
+<div class="panel">
+  <p>To enable login, register an application at
+    <a href="https://developers.eveonline.com/applications" style="color:var(--accent)">developers.eveonline.com</a>
+    with the callback URL <span class="kbd">{{ callback_url }}</span> and these scopes:</p>
+  <ul style="color:var(--muted)">
+    {% for s in scopes.split() %}<li>{{ s }}</li>{% endfor %}
+  </ul>
+  <p>Then start the server with:</p>
+  <pre class="kbd" style="display:block;padding:10px;white-space:pre-wrap">EVE_SSO_CLIENT_ID=... EVE_SSO_CLIENT_SECRET=... python3 app.py</pre>
+  <a class="btn" href="/">← Back home</a>
+</div>
+{% endblock %}

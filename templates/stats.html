@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Statistics — EVE Exploration Stats{% endblock %}
+{% block content %}
+<h1>Collected Statistics</h1>
+<p class="sub">Aggregated from all recorded observations.</p>
+
+<div class="grid cols-3" style="margin-top:16px">
+  <div class="panel statcard"><div class="num" id="stCosmic">–</div><div class="lbl">Unscanned signatures<br>(will appear as cosmic anomalies)</div></div>
+  <div class="panel statcard"><div class="num" id="stData">–</div><div class="lbl">Data sites found</div></div>
+  <div class="panel statcard"><div class="num" id="stRelic">–</div><div class="lbl">Relic sites found</div></div>
+</div>
+
+<div class="grid cols-2" style="margin-top:16px">
+  <div class="panel">
+    <h3>Site types collected (name → count)</h3>
+    <div id="topTypes" style="max-height:420px;overflow:auto"></div>
+  </div>
+  <div class="panel">
+    <h3>Per system</h3>
+    <table id="sysTable"><tr><th>System</th><th>Sec</th><th>Region</th><th>Visits</th><th>Data</th><th>Relic</th><th>Cosmic</th></tr></table>
+  </div>
+</div>
+
+<h2>Which exploration sites may appear at your current location?</h2>
+<div class="panel">
+  <div class="grid cols-3">
+    <div><label class="f">Region</label><input type="text" id="qRegion" list="qRegionList" placeholder="e.g. Black Rise"><datalist id="qRegionList"></datalist></div>
+    <div><label class="f">System security status</label>
+      <select id="qSec">
+        <option value="">— any —</option>
+        <option value="0.9">High-sec (0.5 … 1.0)</option>
+        <option value="0.2">Low-sec (0.1 … 0.4)</option>
+        <option value="-0.3">Null-sec (≤ 0.0)</option>
+      </select></div>
+    <div style="display:flex;align-items:flex-end;gap:14px">
+      <label style="font-size:13px;color:var(--muted)"><input type="checkbox" id="qWh"> Wormhole space</label>
+      <button class="btn primary" id="btnQuery">Show possible sites</button>
+    </div>
+  </div>
+  <div id="queryOut" style="margin-top:14px"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const $ = id => document.getElementById(id);
+
+fetch('/api/stats').then(r=>r.json()).then(d=>{
+  $('stCosmic').textContent = d.totals.unscanned_cosmic;
+  $('stData').textContent = d.totals.data_sites;
+  $('stRelic').textContent = d.totals.relic_sites;
+  const max = Math.max(1, ...d.top_site_types.map(t=>t[1]));
+  $('topTypes').innerHTML = d.top_site_types.length ? d.top_site_types.map(([n,c])=>`
+    <div style="display:flex;align-items:center;gap:8px;margin:4px 0">
+      <span style="flex:0 0 320px;font-size:12px">${n}</span>
+      <div style="flex:1;background:var(--panel2);border-radius:4px;height:14px">
+        <div style="width:${100*c/max}%;background:linear-gradient(90deg,#2563eb,#4ea1ff);height:14px;border-radius:4px"></div></div>
+      <b style="color:var(--gold)">${c}</b>
+    </div>`).join('') : '<i class="hint">No data yet — record some observations in the tracker.</i>';
+  const rows = d.systems.map(s=>`<tr><td>${s.system}</td>
+    <td>${(s.security===null||s.security==='')?'<span class="badge b-sec-wh">W</span>':(+s.security).toFixed(2)}</td>
+    <td>${s.region||'—'}</td><td>${s.visits}</td><td>${s.data}</td><td>${s.relic}</td><td>${s.cosmic}</td></tr>`).join('');
+  $('sysTable').insertAdjacentHTML('beforeend', rows || '<tr><td colspan=7><i>No systems visited yet.</i></td></tr>');
+});
+
+fetch('/api/reference').then(r=>r.json()).then(d=>{
+  $('qRegionList').innerHTML = d.regions.filter(r=>!r.startsWith('Class')&&!r.startsWith('All')).map(r=>`<option>${r}</option>`).join('');
+});
+
+$('btnQuery').onclick = async ()=>{
+  const p = new URLSearchParams();
+  if ($('qRegion').value.trim()) p.set('region', $('qRegion').value.trim());
+  if ($('qSec').value) p.set('security', $('qSec').value);
+  if ($('qWh').checked) p.set('wormhole','1');
+  if (!p.toString()) { $('queryOut').innerHTML='<i class="hint">Pick a region and/or security status first.</i>'; return; }
+  const d = await (await fetch('/api/possible_sites?'+p)).json();
+  let html='';
+  for (const [group, sites] of Object.entries(d.groups)) {
+    html += `<h3 style="color:var(--accent);margin:14px 0 6px">${group} — ${sites.length} entries</h3>
+      <table><tr><th>Site name</th><th>Faction</th><th>Tier</th><th>Containers inside</th></tr>` +
+      sites.map(s=>`<tr><td>${s.name}${s.restricted_to_region?' <span class="badge b-other">region-restricted</span>':''}</td>
+        <td>${s.faction}</td><td>${s.tier||'—'}</td>
+        <td style="color:var(--muted)">${s.cans.map(c=>c.count+'× '+c.name).join(', ')||'—'}</td></tr>`).join('') + '</table>';
+  }
+  $('queryOut').innerHTML = html || '<i>No matching sites in the repository table for these conditions.</i>';
+};
+</script>
+{% endblock %}

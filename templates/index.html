@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>EVE Online Exploration Site Statistics</h1>
+<p class="sub">Collect data on cosmic signatures across New Eden — powered by your own scans.</p>
+
+<div class="grid cols-3" style="margin-top:18px">
+  <div class="panel">
+    <h3>1 · Authenticate</h3>
+    <p>Log in with <b>EVE SSO</b>. The app requests permission to read your
+      <b>current location</b>, <b>active ship</b>, <b>corporation</b> and
+      <b>alliance</b> so every observation is attributed correctly.</p>
+    {% if logged_in %}
+      <a class="btn gold" href="/tracker">Open tracker as {{ character.name }}</a>
+    {% else %}
+      <a class="btn primary" href="/auth/login">Log in with EVE SSO</a>
+    {% endif %}
+  </div>
+  <div class="panel">
+    <h3>2 · Paste signatures</h3>
+    <p>Select everything in the in-game <b>scan window / overview</b>, copy it,
+      and paste directly into the tracker. Signatures are classified
+      automatically (data, relic, cosmic anomaly, wormhole, gas…).</p>
+    <a class="btn" href="/tracker">Go to paste area →</a>
+  </div>
+  <div class="panel">
+    <h3>3 · Browse stats</h3>
+    <p>See aggregated counts of each <b>relic</b> and <b>data</b> site type,
+      unscanned signatures that will appear as <b>cosmic anomalies</b>, and which
+      sites may spawn in your current region &amp; security status.</p>
+    <a class="btn" href="/stats">View statistics →</a>
+  </div>
+</div>
+
+<h2>Voice assistance</h2>
+<div class="panel">
+  <p>While you warp around, the tracker listens for a <b>new system entry</b>
+     (via ESI location polling) and gives <b>voice advice</b>:
+     <i>“You have entered &lt;system&gt;. Please paste the current number of
+     signatures.”</i> — so you never forget to log the scan-window count.
+     Your capsuleer's position on each site is tracked between pastes.</p>
+</div>
+
+<h2>Site reference (from repository table)</h2>
+<div class="panel">
+  <p id="refSummary">Loading reference database…</p>
+  <input type="text" id="refQ" placeholder="Search site name or region (e.g. 'Guristas Data Terminal', 'Black Rise')">
+  <div id="refResults" style="margin-top:10px"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let REF = null;
+fetch('/api/reference').then(r=>r.json()).then(d=>{
+  REF = d;
+  document.getElementById('refSummary').textContent =
+    d.sites.length + ' of ' + d.count + ' known site entries loaded from “EvE online sites.xlsx” (' + d.regions.length + ' regions/wh-classes referenced).';
+});
+let t;
+document.getElementById('refQ').addEventListener('input', e=>{
+  clearTimeout(t); t = setTimeout(()=>{
+    const q = e.target.value.trim();
+    if (!q || !REF) { document.getElementById('refResults').innerHTML=''; return; }
+    fetch('/api/reference?q='+encodeURIComponent(q)).then(r=>r.json()).then(d=>{
+      const rows = d.sites.slice(0,40).map(s=>`<tr>
+        <td>${s.name}</td>
+        <td><span class="badge b-${s.siteType==='data'?'data':s.siteType==='relic'?'relic':'other'}">${s.siteType}</span></td>
+        <td>${s.secClass}</td>
+        <td style="max-width:340px;color:var(--muted)">${s.regions.join(', ')}</td></tr>`).join('');
+      document.getElementById('refResults').innerHTML =
+        `<table><tr><th>Site</th><th>Type</th><th>Sec</th><th>Regions</th></tr>${rows}</table>`;
+    });
+  }, 250);
+});
+</script>
+{% endblock %}

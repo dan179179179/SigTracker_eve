@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% block title %}Site Tracker — EVE Exploration Stats{% endblock %}
+{% block content %}
+<h1>Exploration Tracker</h1>
+<p class="sub">Paste signatures from the in-game scan window. The tracker records your location on each site and speaks a reminder when you enter a new system.</p>
+
+{% if not logged_in %}
+<div class="panel" style="border-color:#7a5a12;margin-bottom:16px">
+  You are browsing without SSO login. <a class="btn primary small" href="/auth/login">Log in with EVE SSO</a>
+  to attach observations to your character, ship, corporation &amp; alliance. Manual location entry is available below.
+</div>
+{% endif %}
+
+<div id="voiceBanner"><span class="icon">🔊</span><span id="voiceMsg"></span></div>
+
+<div class="grid cols-2">
+  <div class="panel">
+    <h3>Capsuleer status</h3>
+    <div class="loc-chip" id="locChips">
+      <div class="item">System: <b id="locSystem">unknown</b> <span class="badge" id="locSec"></span></div>
+      <div class="item">Region: <b id="locRegion">—</b></div>
+      <div class="item">Ship: <b id="locShip">—</b></div>
+      <div class="item">Corp: <b>{{ character.corporation_name if logged_in else '—' }}</b></div>
+      <div class="item">Alliance: <b>{{ character.alliance_name if logged_in else '—' }}</b></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <label style="font-size:13px;color:var(--muted)"><input type="checkbox" id="autoPoll" checked> Auto-poll ESI location (every 30 s)</label>
+      <span class="spacer" style="flex:1"></span>
+      <button class="btn small" id="btnRefreshLoc">Refresh now</button>
+    </div>
+    <details style="margin-top:10px">
+      <summary style="cursor:pointer;color:var(--muted);font-size:13px">Manual override (if ESI scopes unavailable)</summary>
+      <div class="grid cols-2" style="margin-top:8px">
+        <div><label class="f">System name / id</label><input type="text" id="manSystem" placeholder="e.g. Old Man Star or 30005112"></div>
+        <div><label class="f">Security status (-1.0 … 1.0, blank = W-space)</label><input type="number" id="manSec" step="0.01" min="-1" max="1" placeholder="0.4"></div>
+        <div><label class="f">Region</label><input type="text" id="manRegion" list="regionList" placeholder="Curse"><datalist id="regionList"></datalist></div>
+        <div><label class="f">Ship (type name or id)</label><input type="text" id="manShip" placeholder="Manticore"></div>
+      </div>
+      <button class="btn small" id="btnManual" style="margin-top:8px">Apply manual location</button>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h3>Sites possible here <span style="color:var(--muted);font-weight:400;font-size:12px">(from repository table, by region + security)</span></h3>
+    <div id="possibleSites" style="max-height:260px;overflow:auto;font-size:13px">
+      Set a location first.
+    </div>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:16px">
+  <h3>Paste signatures from in-game scan window</h3>
+  <textarea class="paste" id="sigPaste" placeholder="Select all rows in the EVE scan window (or overview), copy (Ctrl+C) and paste here (Ctrl+V)…
+
+Example lines understood automatically:
+  D 22km   Data Site - Local Guristas Data Terminal
+  R 1.4km  Relic Site - Crumbling Angel Cartel Antiquated Outpost
+  Cosmic Anomaly - Serpentis Shipyard
+  Wormhole (L1) to K-space"></textarea>
+  <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center">
+    <label class="f" style="margin:0">Unscanned signatures remaining:
+      <input type="number" id="unscannedCount" min="0" value="0" style="width:80px;display:inline-block">
+    </label>
+    <span class="hint">These will appear as <b>cosmic anomalies</b> later.</span>
+    <span style="flex:1"></span>
+    <button class="btn gold" id="btnSubmit">Record observation</button>
+    <button class="btn" id="btnPreview">Preview classification</button>
+  </div>
+  <div id="preview" style="margin-top:12px"></div>
+</div>
+
+<div class="grid cols-2" style="margin-top:16px">
+  <div class="panel">
+    <h3>Position on current site</h3>
+    <p class="hint">Each recorded observation stores where you were (system + signature set). The timeline below shows how the site contents changed while you worked through it.</p>
+    <div id="siteTrack"></div>
+  </div>
+  <div class="panel">
+    <h3>Session log</h3>
+    <div id="log" style="max-height:320px;overflow:auto"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const state = {
+  sessionId: null,
+  loc: { system_id:null, system_name:null, security_status:null,
+         region_name:null, is_wormhole:false, ship_type_name:null },
+  lastSystem: null,
+};
+const $ = id => document.getElementById(id);
+
+function secBadge(sec, wh){
+  const el = $('locSec');
+  if (wh || sec === null || sec === undefined) { el.textContent='W-space'; el.className='badge b-sec-wh'; return; }
+  el.textContent = sec.toFixed(2);
+  el.className = 'badge ' + (sec >= 0.5 ? 'b-sec-hi' : sec > 0 ? 'b-sec-lo' : 'b-sec-nu');
+}
+
+function renderLoc(){
+  const L = state.loc;
+  $('locSystem').textContent = L.system_name || (L.system_id ?? 'unknown');
+  $('locRegion').textContent = L.region_name || (L.is_wormhole ? 'Wormhole space' : '—');
+  $('locShip').textContent = L.ship_type_name || '—';
+  secBadge(L.security_status, L.is_wormhole);
+  loadPossible();
+}
+
+/* ---------- voice advice (Web Speech API) ---------- */
+let voiceOn = true;
+function speak(text){
+  if (!voiceOn || !('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 1.03; u.pitch = 0.95;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+function voicePromptNewSystem(sysName){
+  const msg = `You have entered ${sysName || 'a new system'}. Please paste the current number of signatures from your scan window.`;
+  $('voiceBanner').style.display = 'flex';
+  $('voiceMsg').textContent = '🗣 ' + msg;
+  speak(msg);
+  setTimeout(()=>{ $('voiceBanner').style.display='none'; }, 15000);
+}
+
+/* ---------- location ---------- */
+async function refreshLocation(manual){
+  const body = {};
+  if (manual) {
+    const sid = $('manSystem').value.trim();
+    if (sid) {
+      if (/^\d+$/.test(sid)) body.system_id = parseInt(sid);
+      else body.system_name = sid;
+    }
+    if ($('manSec').value !== '') body.security_status = parseFloat($('manSec').value);
+    if ($('manRegion').value.trim()) body.region_name = $('manRegion').value.trim();
+    if ($('manShip').value.trim()) body.ship_type_name = $('manShip').value.trim();
+  }
+  const r = await fetch('/api/location', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  const d = await r.json();
+  // merge manual fields over ESI result when ESI gave nothing
+  const prevSys = state.lastSystem;
+  state.loc = Object.assign({
+    system_id: d.system_id ?? null,
+    system_name: d.system_name || (manual ? $('manSystem').value : null),
+    security_status: (d.security_status === null || d.security_status === undefined)
+        ? (manual && $('manSec').value !== '' ? parseFloat($('manSec').value) : null)
+        : d.security_status,
+    region_name: d.region_name || (manual ? $('manRegion').value : null),
+    is_wormhole: !!d.is_wormhole,
+    ship_type_name: d.ship_type_name || (manual ? $('manShip').value : null),
+  });
+  if (state.loc.security_status === null && !$('manSec').value && !d.is_wormhole && d.system_name) {
+    // unknown but k-space-ish: leave null → treated as any
+  }
+  const key = state.loc.system_name || state.loc.system_id;
+  if (key && key !== prevSys) {
+    state.lastSystem = key;
+    if (prevSys !== null) voicePromptNewSystem(state.loc.system_name);
+  }
+  renderLoc();
+  log(`Location updated: ${state.loc.system_name || '?'} (${state.loc.region_name || 'J-space'}) [${d.source}]`);
+}
+$('btnRefreshLoc').onclick = ()=>refreshLocation(false);
+$('btnManual').onclick = ()=>refreshLocation(true);
+setInterval(()=>{ if ($('autoPoll').checked) refreshLocation(false); }, 30000);
+
+/* ---------- possible sites for current location ---------- */
+async function loadPossible(){
+  const L = state.loc;
+  const p = new URLSearchParams();
+  if (L.region_name) p.set('region', L.region_name);
+  if (L.security_status !== null && L.security_status !== undefined) p.set('security', L.security_status);
+  if (L.is_wormhole) p.set('wormhole','1');
+  if (!p.toString()) { $('possibleSites').textContent = 'Set a location first.'; return; }
+  const d = await (await fetch('/api/possible_sites?'+p)).json();
+  let html = '';
+  for (const [group, sites] of Object.entries(d.groups)) {
+    html += `<div style="margin-bottom:8px"><b>${group}</b> (${sites.length})</div><ul style="margin:0 0 10px;padding-left:18px">`;
+    html += sites.slice(0,12).map(s=>`<li>${s.name}${s.tier?` <span class="badge b-other">${s.tier}</span>`:''}</li>`).join('');
+    if (sites.length > 12) html += `<li style="color:var(--muted)">…and ${sites.length-12} more</li>`;
+    html += '</ul>';
+  }
+  $('possibleSites').innerHTML = html || '<i>No matching sites in the table.</i>';
+}
+
+/* ---------- paste & classify ---------- */
+async function preview(){
+  const text = $('sigPaste').value;
+  if (!text.trim()) return;
+  const d = await (await fetch('/api/parse', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text})})).json();
+  const cls = t => ({'Data Site':'data','Relic Site':'relic','Cosmic Anomaly':'cosmic','Ghost Site':'ghost'}[t] || 'other');
+  let html = `<table><tr><th>Signature</th><th>Classified as</th></tr>` +
+    d.signatures.map(s=>`<tr><td>${s.raw}</td><td><span class="badge b-${cls(s.type)}">${s.type}</span></td></tr>`).join('') +
+    `</table><p class="hint">Parsed ${d.summary.total} signatures` +
+    Object.entries(d.summary).filter(([k])=>k!=='total').map(([k,v])=>` · ${k}: <b>${v}</b>`).join('') + '</p>';
+  $('preview').innerHTML = html;
+  return d;
+}
+$('btnPreview').onclick = preview;
+
+async function submit(){
+  const text = $('sigPaste').value;
+  if (!text.trim()) { alert('Paste the scan-window contents first.'); return; }
+  if (!state.sessionId) {
+    const s = await (await fetch('/api/session/start', {method:'POST'})).json();
+    state.sessionId = s.session_id;
+  }
+  const payload = {
+    session_id: state.sessionId,
+    text,
+    unscanned: parseInt($('unscannedCount').value || '0'),
+    system_id: state.loc.system_id, system_name: state.loc.system_name,
+    security_status: state.loc.security_status, region_name: state.loc.region_name,
+    is_wormhole: state.loc.is_wormhole, ship_type_name: state.loc.ship_type_name,
+  };
+  const d = await (await fetch('/api/observation', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})).json();
+  const c = d.counts;
+  log(`Recorded observation #${d.observation_id}: data=${c['Data Site']||0} relic=${c['Relic Site']||0} cosmic-unscanned=${payload.unscanned}`);
+  speak(`Observation saved. ${c['Data Site']||0} data sites, ${c['Relic Site']||0} relic sites.`);
+  $('sigPaste').value = '';
+  $('preview').innerHTML = '';
+  renderSiteTrack();
+}
+$('btnSubmit').onclick = submit;
+$('sigPaste').addEventListener('paste', ()=> setTimeout(preview, 150));
+
+/* ---------- position-on-site tracking ---------- */
+function renderSiteTrack(){
+  fetch('/api/stats').then(r=>r.json()).then(d=>{
+    const mine = d.recent.filter(o => !o.system_name || o.system_name === state.loc.system_name);
+    const rows = (mine.length?mine:d.recent).slice(0,10).map(o=>{
+      let sigs=[]; try{sigs=JSON.parse(o.detail||'[]')}catch(e){}
+      return `<div class="log-entry"><span class="t">${new Date(o.ts*1000).toLocaleTimeString()} · ${o.system_name||'?'} · ${o.ship_type_name||'ship?'}</span><br>
+        ${sigs.length} signatures: ${sigs.map(s=>`<span class="badge b-${({'Data Site':'data','Relic Site':'relic','Cosmic Anomaly':'cosmic','Ghost Site':'ghost'}[s.type]||'other')}">${s.raw}</span>`).join(' ') || '<i>none</i>'}</div>`;
+    }).join('');
+    $('siteTrack').innerHTML = rows || '<i class="hint">No observations yet for this system.</i>';
+  });
+}
+
+function log(msg){
+  const el = document.createElement('div');
+  el.className = 'log-entry';
+  el.innerHTML = `<span class="t">${new Date().toLocaleTimeString()}</span> ${msg}`;
+  $('log').prepend(el);
+}
+
+/* ---------- init ---------- */
+fetch('/api/reference').then(r=>r.json()).then(d=>{
+  $('regionList').innerHTML = d.regions.filter(r=>!r.startsWith('Class')&&!r.startsWith('All')).map(r=>`<option>${r}</option>`).join('');
+});
+refreshLocation(false);
+renderSiteTrack();
+</script>
+{% endblock %}
