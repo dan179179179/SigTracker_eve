@@ -618,21 +618,9 @@ def _sso_verify_token(access_token):
             "name": claims.get("name")}
 
 
-@app.route("/auth/callback")
-def auth_callback():
-    """SSO redirect target: validates state, swaps the code for a bearer
-    token and logs the authorized character in."""
-    if request.args.get("state") != session.pop("sso_state", None):
-        return render_template("login.html", value="",
-                               error="SSO state mismatch — please retry.",
-                               sso_error=None), 400
-    code = request.args.get("code")
-    if not code or request.args.get("error"):
-        return render_template(
-            "login.html", value="",
-            error=f"SSO authorization failed: "
-                  f"{request.args.get('error', 'no code received')}",
-            sso_error=None), 400
+def _sso_finish(code):
+    """Swap an authorization code for tokens (asking the user to paste the
+    code if needed) and log the authorized character in."""
     verifier = session.pop("sso_verifier", "")
     tok = _sso_exchange_token(code, verifier)
     if not tok or not tok.get("access_token"):
@@ -660,6 +648,50 @@ def auth_callback():
         c.commit()
         c.close()
     return redirect(url_for("tracker"))
+
+
+@app.route("/auth/callback")
+def auth_callback():
+    """SSO redirect target. If the browser delivered ?code= directly we use
+    it; otherwise (copy/paste flow) we ask the user to enter the code."""
+    if request.args.get("state") != session.pop("sso_state", None):
+        # A manually-entered code has no state param; only warn when a
+        # redirect was actually attempted with a mismatched/missing state.
+        if "code" in request.args or request.args.get("error"):
+            return render_template("login.html", value="",
+                                   error="SSO state mismatch — please retry.",
+                                   sso_error=None), 400
+    err = request.args.get("error")
+    code = request.args.get("code")
+    if err or not code:
+        # Ask the user for the authorization code instead of failing.
+        return render_template(
+            "login.html", value="", error=None, sso_error=None,
+            ask_code=True,
+            code_hint=("EVE SSO did not redirect back automatically"
+                       + (f" ({err})" if err else "") +
+                       ". If your browser shows a URL like "
+                       "localhost:5000/auth/callback?code=XXXX..., copy the "
+                       "value of the code parameter and paste it below."))
+    return _sso_finish(code.strip())
+
+
+@app.route("/auth/code", methods=["GET", "POST"])
+def auth_code():
+    """Manual entry of the EVE SSO authorization code (for users whose
+    browser cannot complete the redirect automatically)."""
+    if request.method == "GET":
+        return render_template("login.html", value="", error=None,
+                               sso_error=None, ask_code=True,
+                               code_hint="Paste the code from the SSO "
+                                         "redirect URL below.")
+    code = (request.form.get("code") or "").strip()
+    if not code:
+        return render_template("login.html", value="", error=None,
+                               sso_error=None, ask_code=True,
+                               code_hint="Please paste the authorization "
+                                         "code you received."), 400
+    return _sso_finish(code)
 
 # ---------------------------------------------------------------------------
 # Location snapshot (character name -> id -> system id -> system name,

@@ -6,6 +6,16 @@
   {% if sso_error %}
   <div class="error" style="color:#e5b567;margin:10px 0">{{ sso_error }}</div>
   {% endif %}
+  {% if ask_code %}
+  <div class="error" style="color:#e5b567;margin:10px 0">{{ code_hint }}</div>
+  <form method="post" action="/auth/code" style="margin:10px 0">
+    <label for="sso_code">EVE SSO authorization code</label>
+    <input id="sso_code" name="code" type="text" autocomplete="off"
+           placeholder="Paste the code from the redirect URL"
+           style="width:100%;padding:8px;margin:6px 0">
+    <button class="btn primary" type="submit">Authenticate</button>
+  </form>
+  {% else %}
   <p style="margin:0 0 14px">
     <a class="btn primary" href="/auth/login_sso"
        style="display:inline-block;text-decoration:none">Authorize with
@@ -16,6 +26,7 @@
      ESI (Authorization: Bearer …, X-Compatibility-Date: {{ '2026-11-19' }}).
      Alternatively just enter your character name below — no password
      required, but private location data will need manual entry.</p>
+  {% endif %}
   {% if error %}
   <div class="error" style="color:#e57373;margin:10px 0">{{ error }}</div>
   {% endif %}
