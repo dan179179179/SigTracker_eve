@@ -55,7 +55,14 @@ SSO_JWKS_URL = ("https://login.eveonline.com/jwt/jwks/"
                 "strategies/best")
 ESI_BASE = "https://esi.evetech.net/latest"
 
-app = Flask(__name__)
+# Point template/static folders at this file's directory so the app works
+# no matter which working directory it is launched from (fixes
+# TemplateNotFound: index.html when started from another folder on Windows).
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, "templates"),
+    static_folder=os.path.join(BASE_DIR, "static"),
+)
 app.secret_key = os.environ.get("SECRET_KEY", secrets.token_hex(32))
 
 # ---------------------------------------------------------------------------
