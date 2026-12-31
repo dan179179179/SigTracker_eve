@@ -11,11 +11,14 @@
        style="display:inline-block;text-decoration:none">Authorize with
        EVE Online SSO →</a>
   </p>
-  <p style="color:var(--muted)">The SSO login grants the app a bearer token
-     so it can read your character's current location and active ship via
-     ESI (Authorization: Bearer …, X-Compatibility-Date: {{ '2026-11-19' }}).
-     Alternatively just enter your character name below — no password
-     required, but private location data will need manual entry.</p>
+  <p style="color:var(--muted)">The private ESI endpoint
+     GET /characters/{character_id}/location/ is called with the
+     <b>Authorization</b> header taken from your input — nothing is hard-coded:
+     <code>Authorization: Bearer &lt;your token&gt;</code>,
+     <code>X-Compatibility-Date: {{ '2026-11-19' }}</code>.
+     Paste the token below (with or without the leading “Bearer ” prefix), or
+     use the SSO button above to obtain one automatically. Leaving it empty
+     works too, but private location data will need manual entry.</p>
   {% if error %}
   <div class="error" style="color:#e57373;margin:10px 0">{{ error }}</div>
   {% endif %}
@@ -23,6 +26,11 @@
     <label for="character_name">Character name</label><br>
     <input id="character_name" name="character_name" type="text"
            value="{{ value }}" placeholder="e.g. Dan Jorginson" autofocus
+           style="width:100%;padding:8px;margin:6px 0 14px">
+    <label for="access_token">Authorization — Bearer token (optional)</label><br>
+    <input id="access_token" name="access_token" type="text"
+           autocomplete="off" spellcheck="false" value="{{ token_value }}"
+           placeholder="Bearer 123…"
            style="width:100%;padding:8px;margin:6px 0 14px">
     <button class="btn primary" type="submit">Find my character →</button>
   </form>
