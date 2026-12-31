@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}EVE Exploration Site Stats{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav">
+  <span class="brand">⛏ EXPLO·STATS</span>
+  <a class="link {{ 'active' if request.path == '/' }}" href="/">Home</a>
+  <a class="link {{ 'active' if request.path == '/tracker' }}" href="/tracker">Tracker</a>
+  <a class="link {{ 'active' if request.path == '/stats' }}" href="/stats">Statistics</a>
+  <span class="spacer"></span>
+  {% if logged_in %}
+    <div class="charbox">
+      <b>{{ character.name }}</b><br>
+      {{ character.corporation_name or '—' }}{% if character.alliance_name %} · {{ character.alliance_name }}{% endif %}
+    </div>
+    <a class="btn small" href="/auth/logout">Log out</a>
+  {% else %}
+    <a class="btn primary" href="/auth/login">Log in with EVE SSO</a>
+  {% endif %}
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>EVE Online and all related material are property of CCP hf. This is a fan-made statistics tool.</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

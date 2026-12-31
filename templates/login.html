@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Log in · EVE Exploration Site Stats{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<div class="panel" style="max-width:480px">
+  <p style="color:var(--muted)">Enter your EVE Online character name. We look it
+     up via the public ESI API — no password required.</p>
+  {% if error %}
+  <div class="error" style="color:#e57373;margin:10px 0">{{ error }}</div>
+  {% endif %}
+  <form method="post" action="/auth/login">
+    <label for="character_name">Character name</label><br>
+    <input id="character_name" name="character_name" type="text"
+           value="{{ value }}" placeholder="e.g. Dan Jorginson" autofocus
+           style="width:100%;padding:8px;margin:6px 0 14px">
+    <button class="btn primary" type="submit">Find my character →</button>
+  </form>
+  <p style="margin-top:14px"><a href="/" style="color:var(--muted)">← Back home</a></p>
+</div>
+{% endblock %}
