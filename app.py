@@ -242,11 +242,24 @@ init_db()
 def esi_get(path, params=None):
     headers = {"Accept": "application/json",
                "User-Agent": "EveExplorationStats/1.0 (contact: local dev)"}
-    r = requests.get(ESI_BASE + path, headers=headers, params=params,
-                     timeout=15)
-    if r.status_code != 200:
-        return None
-    return r.json()
+    # ESI occasionally answers 5xx for perfectly valid public endpoints;
+    # a couple of quick retries keeps transient errors from blanking out
+    # the capsuleer status panel.
+    for attempt in range(3):
+        try:
+            r = requests.get(ESI_BASE + path, headers=headers, params=params,
+                             timeout=15)
+        except requests.RequestException:
+            if attempt == 2:
+                return None
+            time.sleep(0.4)
+            continue
+        if r.status_code == 200:
+            return r.json()
+        if r.status_code < 500 or attempt == 2:
+            return None
+        time.sleep(0.4)
+    return None
 
 
 def esi_post(url, payload):
@@ -467,12 +480,22 @@ def api_location():
         # 2. System id -> system name for display (via /universe/names/)
         hit = resolve_names([system_id]).get(system_id) or {}
         system_name = hit.get("name")
-        # Extra details (security status / region) from the systems endpoint
+        # Extra details (security status / constellation) from the systems
+        # endpoint; the region is derived via the constellation because ESI's
+        # /universe/systems/ response has no region_id field.
         sysinfo = esi_get(f"/universe/systems/{system_id}/") or {}
         security_status = sysinfo.get("security_status")
-        region_id = sysinfo.get("region_id")
+        constellation_id = sysinfo.get("constellation_id")
+        if constellation_id:
+            con = esi_get(f"/universe/constellations/{constellation_id}/") or {}
+            region_id = con.get("region_id")
+    # An unknown/null constellation means the system lives in J-space
+    # (wormhole space): those systems are not part of any known constellation.
+    is_wh = region_id == 10000043 or (isinstance(system_id, int)
+                                      and region_id is None)
+    if is_wh and region_id is None:
+        region_id = 10000043  # canonical id for Unknown Space (J-space)
     region = esi_get(f"/universe/regions/{region_id}/") if region_id else None
-    is_wh = region_id == 10000043  # 10000043 = Wormhole space
     result.update({
         "system_id": system_id,
         "system_name": system_name or body.get("system_name") \
@@ -496,6 +519,10 @@ def api_location():
                 result["region_name"] = "Wormhole space" if sec < 0.1 else None
         except (TypeError, ValueError):
             pass
+    # A manual W-space override (negative security in null-sec/wh systems)
+    # should also flip the wormhole flag used by the badge & site filters.
+    if not result["is_wormhole"] and result["region_name"] == "Wormhole space":
+        result["is_wormhole"] = True
     return jsonify(result)
 
 
