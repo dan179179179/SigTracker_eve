@@ -4,20 +4,23 @@
 <h1>Collected Statistics</h1>
 <p class="sub">Aggregated from all recorded observations.</p>
 
-<div class="grid cols-3" style="margin-top:16px">
+<div class="grid cols-3">
   <div class="panel statcard"><div class="num" id="stCosmic">–</div><div class="lbl">Unscanned signatures<br>(will appear as cosmic anomalies)</div></div>
   <div class="panel statcard"><div class="num" id="stData">–</div><div class="lbl">Data sites found</div></div>
   <div class="panel statcard"><div class="num" id="stRelic">–</div><div class="lbl">Relic sites found</div></div>
 </div>
 
-<div class="grid cols-2" style="margin-top:16px">
+<div class="grid cols-2">
   <div class="panel">
     <h3>Site types collected (name → count)</h3>
-    <div id="topTypes" style="max-height:420px;overflow:auto"></div>
+    <div id="topTypes" class="scroll-y h-lg"></div>
   </div>
   <div class="panel">
     <h3>Per system</h3>
-    <table id="sysTable"><tr><th>System</th><th>Sec</th><th>Region</th><th>Visits</th><th>Data</th><th>Relic</th><th>Cosmic</th></tr></table>
+    <table id="sysTable">
+      <thead><tr><th>System</th><th>Sec</th><th>Region</th><th class="num">Visits</th><th class="num">Data</th><th class="num">Relic</th><th class="num">Cosmic</th></tr></thead>
+      <tbody></tbody>
+    </table>
   </div>
 </div>
 
@@ -32,7 +35,7 @@
         <option value="0.2">Low-sec (0.1 … 0.4)</option>
         <option value="-0.3">Null-sec (≤ 0.0)</option>
       </select></div>
-    <div style="display:flex;align-items:flex-end;gap:14px">
+    <div class="row end" style="gap:14px">
       <label style="font-size:13px;color:var(--muted)"><input type="checkbox" id="qWh"> Wormhole space</label>
       <button class="btn primary" id="btnQuery">Show possible sites</button>
     </div>
@@ -59,8 +62,8 @@ fetch('/api/stats').then(r=>r.json()).then(d=>{
     </div>`).join('') : '<i class="hint">No data yet — record some observations in the tracker.</i>';
   const rows = d.systems.map(s=>`<tr><td>${s.system}</td>
     <td>${(s.security===null||s.security==='')?'<span class="badge b-sec-wh">W</span>':(+s.security).toFixed(2)}</td>
-    <td>${s.region||'—'}</td><td>${s.visits}</td><td>${s.data}</td><td>${s.relic}</td><td>${s.cosmic}</td></tr>`).join('');
-  $('sysTable').insertAdjacentHTML('beforeend', rows || '<tr><td colspan=7><i>No systems visited yet.</i></td></tr>');
+    <td>${s.region||'—'}</td><td class="num">${s.visits}</td><td class="num">${s.data}</td><td class="num">${s.relic}</td><td class="num">${s.cosmic}</td></tr>`).join('');
+  $('sysTable').querySelector('tbody').innerHTML = rows || '<tr><td colspan="7"><i>No systems visited yet.</i></td></tr>';
 });
 
 fetch('/api/reference').then(r=>r.json()).then(d=>{
@@ -77,10 +80,10 @@ $('btnQuery').onclick = async ()=>{
   let html='';
   for (const [group, sites] of Object.entries(d.groups)) {
     html += `<h3 style="color:var(--accent);margin:14px 0 6px">${group} — ${sites.length} entries</h3>
-      <table><tr><th>Site name</th><th>Faction</th><th>Tier</th><th>Containers inside</th></tr>` +
+      <table><thead><tr><th>Site name</th><th>Faction</th><th>Tier</th><th>Containers inside</th></tr></thead><tbody>` +
       sites.map(s=>`<tr><td>${s.name}${s.restricted_to_region?' <span class="badge b-other">region-restricted</span>':''}</td>
         <td>${s.faction}</td><td>${s.tier||'—'}</td>
-        <td style="color:var(--muted)">${s.cans.map(c=>c.count+'× '+c.name).join(', ')||'—'}</td></tr>`).join('') + '</table>';
+        <td style="color:var(--muted)">${s.cans.map(c=>c.count+'× '+c.name).join(', ')||'—'}</td></tr>`).join('') + '</tbody></table>';
   }
   $('queryOut').innerHTML = html || '<i>No matching sites in the repository table for these conditions.</i>';
 };

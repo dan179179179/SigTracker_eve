@@ -222,13 +222,9 @@ table {
   border-collapse: collapse;
   font-size: 13.5px;
 }
-th, td {
+thead th {
   text-align: left;
   padding: 7px 10px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-th {
   color: var(--muted);
   font-weight: 600;
   font-size: 12px;
@@ -237,8 +233,45 @@ th {
   background: rgba(27, 42, 68, .5);
   position: sticky;
   top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--border);
 }
-tbody tr:hover, table tr:hover { background: rgba(78, 161, 255, .06); }
+tbody td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(78, 161, 255, .06); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- layout utilities ---------- */
+.mt-0   { margin-top: 0; }
+.mt-16  { margin-top: 16px; }
+.mb-12  { margin-bottom: 12px; }
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.row.end { align-items: flex-end; }
+.grow { flex: 1; }
+.scroll-y { overflow-y: auto; }
+.h-sm { max-height: 260px; }
+.h-md { max-height: 320px; }
+.h-lg { max-height: 420px; }
+.f-small { font-size: 13px; }
+.muted-note {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.panel + .panel,
+.grid + .grid,
+.grid + .panel,
+.panel + .grid { margin-top: 16px; }
 
 /* ---------- badges ---------- */
 .badge {
