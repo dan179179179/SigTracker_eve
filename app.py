@@ -418,6 +418,21 @@ def auth_logout():
 # Location snapshot (uses ESI where token permits, falls back to client data)
 # ---------------------------------------------------------------------------
 
+def _resolve_system_by_name(name):
+    """Resolve a solar-system name typed by the user via ESI /universe/ids/."""
+    try:
+        r = requests.post(ESI_BASE + "/universe/ids/",
+                          json=[name], timeout=10)
+        if r.status_code != 200:
+            return None
+        for hit in r.json().get("systems", []):
+            if hit["name"].lower() == name.lower():
+                return hit["id"]
+    except Exception:
+        pass
+    return None
+
+
 @app.route("/api/location", methods=["GET", "POST"])
 def api_location():
     """Current location + ship. Prefer ESI; allow manual override so the
@@ -432,6 +447,12 @@ def api_location():
         loc = esi_get(f"/characters/{ch['id']}/location/", token=token)
         ship = esi_get(f"/characters/{ch['id']}/ship/", token=token)
     system_id = body.get("system_id") or _extract_system(loc)
+    manual = bool(body.get("manual"))
+    manual_sec = body.get("security_status")
+    manual_region = body.get("region_name")
+    manual_ship = body.get("ship_type_name")
+    if not system_id and body.get("system_name"):
+        system_id = _resolve_system_by_name(body["system_name"])
     ship_type_id = body.get("ship_type_id") or (ship or {}).get("ship_type_id")
     solar = esi_get(f"/universe/structures/{system_id}/") if isinstance(
         system_id, int) and system_id > 40_000_000 else None
@@ -440,19 +461,29 @@ def api_location():
     sysinfo = esi_get(f"/universe/systems/{system_id}/") if system_id else None
     region_id = (sysinfo or {}).get("region_id")
     region = esi_get(f"/universe/regions/{region_id}/") if region_id else None
+    is_wh = region_id == 10000043  # 10000043 = Wormhole space
     result.update({
         "system_id": system_id,
-        "system_name": (sysinfo or {}).get("name"),
+        "system_name": (sysinfo or {}).get("name") or body.get("system_name"),
         "security_status": (sysinfo or {}).get("security_status"),
         "region_id": region_id,
-        "region_name": (region or {}).get("name"),
-        "is_wormhole": region_id == 10000043,  # 10000043 = Wormhole space
+        "region_name": (region or {}).get("name") or manual_region,
+        "is_wormhole": is_wh,
         "ship_type_id": ship_type_id,
-        "ship_type_name": _type_name(ship_type_id),
-        "source": "esi" if (loc or ship) else "manual",
+        "ship_type_name": _type_name(ship_type_id) or manual_ship,
+        "source": "esi" if (loc or ship or sysinfo) else "manual",
     })
-    if result["is_wormhole"]:
+    if is_wh:
         result["security_status"] = None
+    # Manual overrides fill gaps where ESI has no data (no SSO / no scope)
+    if result["security_status"] is None and manual_sec is not None:
+        try:
+            sec = float(manual_sec)
+            result["security_status"] = sec
+            if result["region_name"] is None:
+                result["region_name"] = "Wormhole space" if sec < 0.1 else None
+        except (TypeError, ValueError):
+            pass
     return jsonify(result)
 
 
@@ -490,6 +521,37 @@ def _type_name(type_id):
 # ---------------------------------------------------------------------------
 # Possible-sites lookup (region + security status vs repository table)
 # ---------------------------------------------------------------------------
+
+SYSTEMS_FILE = os.path.join(BASE_DIR, "static", "systems.json")
+SYSTEMS = []
+if os.path.exists(SYSTEMS_FILE):
+    with open(SYSTEMS_FILE, encoding="utf-8") as fh:
+        SYSTEMS = json.load(fh)  # [id, name, sec, region_id, region_name]
+
+
+@app.route("/api/systems")
+def api_systems():
+    """Search solar systems by name prefix (for manual system selection)."""
+    q = (request.args.get("q") or "").strip().lower()
+    limit = min(int(request.args.get("limit", 30)), 100)
+    if not q:
+        return jsonify([])
+    out = []
+    for sid, name, sec, rid, rname in SYSTEMS:
+        if name.lower().startswith(q):
+            out.append({"system_id": int(sid), "system_name": name,
+                        "security_status": sec, "region_name": rname})
+            if len(out) >= limit:
+                break
+    if len(out) < limit:  # also include substring matches
+        for sid, name, sec, rid, rname in SYSTEMS:
+            if len(out) >= limit:
+                break
+            if q in name.lower() and not name.lower().startswith(q):
+                out.append({"system_id": int(sid), "system_name": name,
+                            "security_status": sec, "region_name": rname})
+    return jsonify(out)
+
 
 @app.route("/api/possible_sites")
 def api_possible_sites():
