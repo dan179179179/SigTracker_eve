@@ -3,8 +3,17 @@
 A web app for collecting statistics on EVE Online exploration sites.
 
 ## Features
-- **EVE SSO authentication** (OAuth2 + PKCE). Scopes requested at login:
-  current **location**, current **ship**, **corporation** and **alliance**.
+- **Character-name authentication** (no EVE SSO / OAuth). The user enters
+  their character name, which is then resolved entirely through the public
+  ESI API:
+  1. `POST https://esi.evetech.net/universe/ids` converts the character
+     **name → character ID**;
+  2. `GET https://esi.evetech.net/characters/{character_id}/location`
+     returns the character's current **system ID**;
+  3. `POST https://esi.evetech.net/universe/names` converts the system
+     **ID → system name**, which is displayed in the header and tracker.
+  (Note: ESI only exposes a character's location to its owner, so when the
+  lookup is unavailable the tracker falls back to manual system entry.)
 - **Signature paste**: paste rows directly from the in-game scan window /
   overview; signatures are parsed & classified automatically (data site,
   relic site, cosmic anomaly, wormhole, gas cloud, ghost components…).
@@ -25,20 +34,17 @@ A web app for collecting statistics on EVE Online exploration sites.
 ```bash
 pip install -r requirements.txt
 python build_sites.py          # regenerate static/sites.json from the xlsx
+python app.py                  # no environment variables needed
 ```
+Open http://localhost:5000 → click **“Identify by character name”**, enter
+your character name, then Home → Tracker → Statistics.
 
-Register an app at https://developers.eveonline.com/applications with
-callback `http://localhost:5000/auth/callback` and the scopes listed above, then:
-```bash
-EVE_SSO_CLIENT_ID=... EVE_SSO_CLIENT_SECRET=... python app.py
-```
-Open http://localhost:5000 — Home → Tracker → Statistics.
-
-Pages work without SSO too (manual location entry); login only enriches
-observations with character/ship/corp/alliance data pulled from ESI.
+Pages work without identification too (manual location entry); identifying
+only attaches observations to your character and pre-fills your current
+system from ESI.
 
 ## Layout
-- `app.py` – Flask server (SSO, ESI proxy, parse/classify, stats API)
+- `app.py` – Flask server (character-name auth via ESI, parse/classify, stats API)
 - `build_sites.py` – spreadsheet → JSON converter
-- `templates/` – index, tracker, stats pages
+- `templates/` – index, login, tracker, stats pages
 - `static/` – CSS + generated `sites.json`

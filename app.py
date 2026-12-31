@@ -2,10 +2,11 @@
 """
 Exploration Site Statistics Collector for EVE Online.
 
-- EVE SSO login (OAuth2 + PKCE) requesting scopes for:
-    * character location (current system / body)
-    * character ship (current active ship type)
-    * corporation & alliance membership
+- Simple authentication: the user enters their character name. The name is
+  resolved to a character ID via ESI POST /universe/ids/, the character's
+  current solar-system ID is fetched with GET /characters/{id}/location/ and
+  converted back to a system name with POST /universe/names/ for display.
+  (No EVE SSO / OAuth involved.)
 - Session tracking: pasted signatures from the in-game overview/scan window
   are parsed, classified (cosmic anomaly / data / relic / ghost ...) and the
   capsuleer's position on the site is tracked over time.
@@ -18,14 +19,12 @@ Exploration Site Statistics Collector for EVE Online.
   provided in the repository: 'EvE online sites.xlsx' -> static/sites.json).
 """
 
-import base64
 import json
 import os
 import re
 import secrets
 import sqlite3
 import time
-from urllib.parse import urlencode
 
 import requests
 from flask import (Flask, jsonify, redirect, render_template, request,
@@ -35,25 +34,11 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("EXPLORDB_PATH", os.path.join(BASE_DIR, "explor.db"))
 
 # ---------------------------------------------------------------------------
-# EVE SSO configuration  (register an app at https://developers.eveonline.com)
-# Scopes requested per the task: location, ship, corporation, alliance.
+# ESI endpoints (public API — no authentication required)
 # ---------------------------------------------------------------------------
-SSO_CLIENT_ID = os.environ.get("EVE_SSO_CLIENT_ID", "")
-SSO_CLIENT_SECRET = os.environ.get("EVE_SSO_CLIENT_SECRET", "")
-SSO_CALLBACK_URL = os.environ.get(
-    "EVE_SSO_CALLBACK_URL", "http://localhost:5000/auth/callback")
-SSO_SCOPES = [
-    "esi-characters.read_location.v1",
-    "esi-characters.read_ships.v1",
-    "esi-characters.read_corporation_roles.v1",
-    "esi-corporations.read_corporation_membership.v1",
-    "esi-alliances.read_contacts.v1",
-]
-SSO_AUTH_URL = "https://login.eveonline.com/v2/oauth/authorize/"
-SSO_TOKEN_URL = "https://login.eveonline.com/v2/oauth/token/"
-SSO_JWKS_URL = ("https://login.eveonline.com/jwt/jwks/"
-                "strategies/best")
 ESI_BASE = "https://esi.evetech.net/latest"
+ESI_IDS_URL = "https://esi.evetech.net/universe/ids"        # names -> ids
+ESI_NAMES_URL = "https://esi.evetech.net/universe/names"    # ids -> names
 
 # Point template/static folders at this file's directory so the app works
 # no matter which working directory it is launched from (fixes
@@ -254,11 +239,9 @@ init_db()
 # Helpers
 # ---------------------------------------------------------------------------
 
-def esi_get(path, token=None, params=None):
+def esi_get(path, params=None):
     headers = {"Accept": "application/json",
                "User-Agent": "EveExplorationStats/1.0 (contact: local dev)"}
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
     r = requests.get(ESI_BASE + path, headers=headers, params=params,
                      timeout=15)
     if r.status_code != 200:
@@ -266,28 +249,58 @@ def esi_get(path, token=None, params=None):
     return r.json()
 
 
-def refresh_sso_token():
-    tok = session.get("sso")
-    if not tok:
-        return None
-    if tok.get("expires_at", 0) - 30 > time.time():
-        return tok["access_token"]
-    data = {"grant_type": "refresh_token", "refresh_token": tok["refresh_token"]}
-    auth = requests.auth.HTTPBasicAuth(SSO_CLIENT_ID, SSO_CLIENT_SECRET)
+def esi_post(url, payload):
+    """POST a JSON body to an ESI endpoint (e.g. /universe/ids/,
+    /universe/names/). Returns parsed JSON or None on failure."""
+    headers = {"Accept": "application/json",
+               "Content-Type": "application/json",
+               "User-Agent": "EveExplorationStats/1.0 (contact: local dev)"}
     try:
-        r = requests.post(SSO_TOKEN_URL, data=data, auth=auth,
-                          headers={"Content-Type": "application/x-www-form-urlencoded"},
-                          timeout=15)
+        r = requests.post(url, headers=headers, json=payload, timeout=15)
     except requests.RequestException:
-        return tok["access_token"]
+        return None
     if r.status_code != 200:
-        return tok["access_token"]
-    j = r.json()
-    tok["access_token"] = j["access_token"]
-    tok["refresh_token"] = j.get("refresh_token", tok["refresh_token"])
-    tok["expires_at"] = time.time() + j.get("expires_in", 1199)
-    session["sso"] = tok
-    return tok["access_token"]
+        return None
+    return r.json()
+
+
+# ---------------------------------------------------------------------------
+# Authentication: character-name lookup via public ESI endpoints
+#   1. POST https://esi.evetech.net/universe/ids      name -> character_id
+#   2. GET  .../characters/{id}/location              character_id -> system_id
+#   3. POST https://esi.evetech.net/universe/names    system_id -> system name
+# ---------------------------------------------------------------------------
+
+def resolve_character_id(name):
+    """Convert a character name to a character ID using ESI /universe/ids/."""
+    data = esi_post(ESI_IDS_URL, [name]) or {}
+    for hit in data.get("characters", []):
+        if hit["name"].lower() == name.lower():
+            return hit["id"]
+    return None
+
+
+def fetch_character_location(character_id):
+    """Return the raw location payload for a character via ESI
+    /characters/{id}/location/. This endpoint normally requires the owner's
+    authorization; without it ESI answers 401/403/520 and we return None so
+    the caller can fall back to manual entry."""
+    return esi_get(f"/characters/{character_id}/location/")
+
+
+def resolve_names(ids):
+    """Convert a list of ESI IDs to names via /universe/names/.
+    Returns {id: {"name": ..., "category": ...}}."""
+    ids = [i for i in dict.fromkeys(ids) if isinstance(i, int)]
+    if not ids:
+        return {}
+    out = {}
+    try:
+        for item in esi_post(ESI_NAMES_URL, ids) or []:
+            out[item["id"]] = item
+    except (KeyError, TypeError):
+        pass
+    return out
 
 
 def current_character():
@@ -297,11 +310,10 @@ def current_character():
 @app.context_processor
 def inject_globals():
     return dict(logged_in=bool(current_character()),
-                character=current_character(),
-                sso_configured=bool(SSO_CLIENT_ID))
+                character=current_character())
 
 # ---------------------------------------------------------------------------
-# Auth routes
+# Auth routes (character-name based — no EVE SSO)
 # ---------------------------------------------------------------------------
 
 @app.route("/")
@@ -319,170 +331,163 @@ def stats_page():
     return render_template("stats.html")
 
 
-def _jwt_payload(token):
-    """Decode JWT claims without signature verification (display only)."""
-    try:
-        payload = token.split(".")[1]
-        payload += "=" * (-len(payload) % 4)
-        return json.loads(base64.urlsafe_b64decode(payload))
-    except Exception:
-        return {}
+def _login_character(name):
+    """Resolve *name* -> character id (/universe/ids/), fetch the current
+    system id (/characters/{id}/location/) and convert it to a system name
+    (/universe/names/). Returns the character dict or None if the name does
+    not match any known character."""
+    char_id = resolve_character_id(name)
+    if not char_id:
+        return None
+    character = {"id": char_id, "name": name.strip()}
 
+    # 1. Character id -> current solar-system id
+    loc = fetch_character_location(char_id) or {}
+    system_id = _extract_system(loc)
+    character["system_id"] = system_id
 
-@app.route("/auth/login")
-def auth_login():
-    if not SSO_CLIENT_ID:
-        return render_template("no_config.html",
-                               callback_url=SSO_CALLBACK_URL,
-                               scopes=" ".join(SSO_SCOPES)), 500
-    import base64
-    import hashlib
-    state = secrets.token_urlsafe(16)
-    verifier = secrets.token_urlsafe(64)[:128]
-    digest = hashlib.sha256(verifier.encode()).digest()
-    challenge = base64.urlsafe_b64encode(digest).rstrip(b"=").decode()
-    session["oauth_state"] = state
-    session["pkce_verifier"] = verifier
-    params = {
-        "response_type": "code",
-        "redirect_uri": SSO_CALLBACK_URL,
-        "client_id": SSO_CLIENT_ID,
-        "scope": " ".join(SSO_SCOPES),
-        "state": state,
-        "code_challenge": challenge,
-        "code_challenge_method": "S256",
-    }
-    return redirect(f"{SSO_AUTH_URL}?{urlencode(params)}")
+    # 2. System id -> system name for display (via /universe/names/)
+    if system_id:
+        names = resolve_names([system_id])
+        hit = names.get(system_id) or {}
+        character["system_name"] = hit.get("name")
 
-
-@app.route("/auth/callback")
-def auth_callback():
-    code = request.args.get("code")
-    state = request.args.get("state")
-    if not code or state != session.get("oauth_state"):
-        return "Invalid OAuth state", 400
-    auth = (SSO_CLIENT_ID, SSO_CLIENT_SECRET) if SSO_CLIENT_SECRET else None
-    data = {
-        "grant_type": "authorization_code",
-        "code": code,
-        "client_id": SSO_CLIENT_ID,
-        "code_verifier": session.get("pkce_verifier", ""),
-    }
-    headers = {"Content-Type": "application/x-www-form-urlencoded"}
-    r = requests.post(SSO_TOKEN_URL, data=data, auth=auth, headers=headers,
-                      timeout=15)
-    if r.status_code != 200:
-        return f"SSO token exchange failed: {r.text}", 500
-    tok = r.json()
-    access = tok["access_token"]
-    # Decode the JWT payload locally. NOTE: this reads claims without
-    # verifying the signature; a production deployment must validate the
-    # token against SSO_JWKS_URL first.
-    payload = _jwt_payload(access)
-    char_id = int(payload.get("sub", "CHARACTER:EVE:0").split(":")[-1])
-    char_name = payload.get("name", f"Character {char_id}")
-    session["sso"] = {"access_token": access,
-                      "refresh_token": tok.get("refresh_token"),
-                      "expires_at": time.time() + tok.get("expires_in", 1199)}
-    session["character"] = {"id": char_id, "name": char_name}
-
-    # Pull corporation / alliance info
-    corp = esi_get(f"/characters/{char_id}/corporation/", token=access) or {}
-    char_info = esi_get(f"/characters/{char_id}/", token=access) or {}
-    corp_id = corp.get("corporation_id")
-    corp_name = None
-    alliance_id = corp.get("alliance_id")
-    alliance_name = None
+    # Enrich with public corporation info (best effort; esi_get returns
+    # None on error so a missing/forbidden endpoint never breaks login)
+    corp_info = esi_get(f"/characters/{char_id}/corporation/") or {}
+    corp_id = corp_info.get("corporation_id")
     if corp_id:
-        cinfo = esi_get(f"/corporations/{corp_id}/") or {}
-        corp_name = cinfo.get("ticker") and \
-            f"{cinfo['name']} [{cinfo['ticker']}]" or cinfo.get("name")
-        alliance_id = cinfo.get("alliance_id", alliance_id)
-    if alliance_id:
-        ainfo = esi_get(f"/alliances/{alliance_id}/") or {}
-        alliance_name = ainfo.get("name")
-    session["character"].update({
-        "corporation_id": corp_id, "corporation_name": corp_name,
-        "alliance_id": alliance_id, "alliance_name": alliance_name,
-        "birthday": char_info.get("birthday"),
-    })
+        corp_names = resolve_names([corp_id])
+        character["corporation_id"] = corp_id
+        character["corporation_name"] = (corp_names.get(corp_id) or {}).get(
+            "name")
+    return character
+
+
+def _wants_json():
+    return request.is_json or \
+        request.accept_mimetypes.best == "application/json"
+
+
+@app.route("/auth/login", methods=["GET", "POST"])
+def auth_login():
+    """Ask the user for their character name and look it up via ESI."""
+    if request.method == "GET":
+        return render_template("login.html", error=None, value="")
+    name = (request.form.get("character_name")
+            or (request.get_json(silent=True) or {}).get("character_name")
+            or "").strip()
+    if not name:
+        error = "Please enter your character name."
+        if _wants_json():
+            return jsonify({"ok": False, "error": error}), 400
+        return render_template("login.html", error=error, value=name), 400
+    try:
+        character = _login_character(name)
+    except requests.RequestException:
+        character = None
+        error = ("Could not reach the ESI API. Please try again in a "
+                 "moment.")
+        if _wants_json():
+            return jsonify({"ok": False, "error": error}), 502
+        return render_template("login.html", error=error, value=name), 502
+    if not character:
+        error = (f"No EVE Online character named “{name}” was found via "
+                 "ESI /universe/ids/. Check the spelling and try again.")
+        if _wants_json():
+            return jsonify({"ok": False, "error": error}), 404
+        return render_template("login.html", error=error, value=name), 404
+
+    session["character"] = character
     c = db()
     c.execute("INSERT OR REPLACE INTO characters VALUES (?,?,?,?,?,?,?)",
-              (char_id, char_name, corp_id, corp_name, alliance_id,
-               alliance_name, time.time()))
+              (character["id"], character["name"],
+               character.get("corporation_id"),
+               character.get("corporation_name"),
+               None, None, time.time()))
     c.commit()
     c.close()
+    if _wants_json():
+        return jsonify({"ok": True, "character": character})
     return redirect(url_for("tracker"))
 
 
 @app.route("/auth/logout")
 def auth_logout():
-    session.pop("sso", None)
     session.pop("character", None)
     return redirect(url_for("index"))
 
 # ---------------------------------------------------------------------------
-# Location snapshot (uses ESI where token permits, falls back to client data)
+# Location snapshot (character name -> id -> system id -> system name,
+# via public ESI; falls back to manual/client data)
 # ---------------------------------------------------------------------------
 
 def _resolve_system_by_name(name):
     """Resolve a solar-system name typed by the user via ESI /universe/ids/."""
-    try:
-        r = requests.post(ESI_BASE + "/universe/ids/",
-                          json=[name], timeout=10)
-        if r.status_code != 200:
-            return None
-        for hit in r.json().get("systems", []):
-            if hit["name"].lower() == name.lower():
-                return hit["id"]
-    except Exception:
-        pass
+    data = esi_post(ESI_IDS_URL, [name]) or {}
+    for hit in data.get("systems", []):
+        if hit["name"].lower() == name.lower():
+            return hit["id"]
     return None
 
 
 @app.route("/api/location", methods=["GET", "POST"])
 def api_location():
-    """Current location + ship. Prefer ESI; allow manual override so the
-    tracker keeps working even without full token scopes."""
-    ch = current_character()
-    result = {"character": ch}
+    """Current location + ship.
+
+    Flow: character name -> character id (/universe/ids/) -> current system
+    id (/characters/{id}/location/) -> system name (/universe/names/).
+    Manual overrides are supported so the tracker keeps working when ESI
+    does not expose the location publicly."""
+    ch = current_character() or {}
+    result = {"character": ch or None}
     body = request.get_json(silent=True) or {}
-    token = refresh_sso_token() if ch else None
     loc = None
     ship = None
-    if ch and token:
-        loc = esi_get(f"/characters/{ch['id']}/location/", token=token)
-        ship = esi_get(f"/characters/{ch['id']}/ship/", token=token)
+    if ch.get("id"):
+        # 1. Character id -> current system id
+        loc = fetch_character_location(ch["id"])
     system_id = body.get("system_id") or _extract_system(loc)
-    manual = bool(body.get("manual"))
     manual_sec = body.get("security_status")
     manual_region = body.get("region_name")
     manual_ship = body.get("ship_type_name")
     if not system_id and body.get("system_name"):
         system_id = _resolve_system_by_name(body["system_name"])
+    elif not system_id and ch.get("system_id"):
+        system_id = ch["system_id"]
     ship_type_id = body.get("ship_type_id") or (ship or {}).get("ship_type_id")
     solar = esi_get(f"/universe/structures/{system_id}/") if isinstance(
         system_id, int) and system_id > 40_000_000 else None
     if solar:
         system_id = solar["system_id"]
-    sysinfo = esi_get(f"/universe/systems/{system_id}/") if system_id else None
-    region_id = (sysinfo or {}).get("region_id")
+    system_name = None
+    security_status = None
+    region_id = None
+    if isinstance(system_id, int):
+        # 2. System id -> system name for display (via /universe/names/)
+        hit = resolve_names([system_id]).get(system_id) or {}
+        system_name = hit.get("name")
+        # Extra details (security status / region) from the systems endpoint
+        sysinfo = esi_get(f"/universe/systems/{system_id}/") or {}
+        security_status = sysinfo.get("security_status")
+        region_id = sysinfo.get("region_id")
     region = esi_get(f"/universe/regions/{region_id}/") if region_id else None
     is_wh = region_id == 10000043  # 10000043 = Wormhole space
     result.update({
         "system_id": system_id,
-        "system_name": (sysinfo or {}).get("name") or body.get("system_name"),
-        "security_status": (sysinfo or {}).get("security_status"),
+        "system_name": system_name or body.get("system_name") \
+            or ch.get("system_name"),
+        "security_status": security_status,
         "region_id": region_id,
         "region_name": (region or {}).get("name") or manual_region,
         "is_wormhole": is_wh,
         "ship_type_id": ship_type_id,
         "ship_type_name": _type_name(ship_type_id) or manual_ship,
-        "source": "esi" if (loc or ship or sysinfo) else "manual",
+        "source": "esi" if loc else "manual",
     })
     if is_wh:
         result["security_status"] = None
-    # Manual overrides fill gaps where ESI has no data (no SSO / no scope)
+    # Manual overrides fill gaps where ESI has no public data
     if result["security_status"] is None and manual_sec is not None:
         try:
             sec = float(manual_sec)
@@ -515,13 +520,8 @@ def _type_name(type_id):
         return None
     if type_id in _TYPE_CACHE:
         return _TYPE_CACHE[type_id]
-    try:
-        names = requests.post(ESI_BASE + "/universe/names/",
-                              json=[{"id": type_id, "category": "inventory_type"}],
-                              timeout=10).json()
-        name = names[0]["name"] if names else None
-    except Exception:
-        name = None
+    hit = resolve_names([type_id]).get(type_id) or {}
+    name = hit.get("name")
     _TYPE_CACHE[type_id] = name
     return name
 
