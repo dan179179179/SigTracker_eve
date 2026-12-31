@@ -1,1 +1,2 @@
-explor.db
+__pycache__/
+*.pyc
