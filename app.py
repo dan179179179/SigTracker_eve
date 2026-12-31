@@ -25,6 +25,7 @@ import re
 import secrets
 import sqlite3
 import time
+from urllib.parse import urlencode
 
 import requests
 from flask import (Flask, jsonify, redirect, render_template, request,
@@ -39,6 +40,39 @@ DB_PATH = os.environ.get("EXPLORDB_PATH", os.path.join(BASE_DIR, "explor.db"))
 ESI_BASE = "https://esi.evetech.net/latest"
 ESI_IDS_URL = "https://esi.evetech.net/universe/ids"        # names -> ids
 ESI_NAMES_URL = "https://esi.evetech.net/universe/names"    # ids -> names
+
+# ESI compatibility date used on authenticated calls (per the sample
+# integration: header X-Compatibility-Date: 2026-11-19).
+ESI_COMPAT_DATE = os.environ.get("ESI_COMPAT_DATE", "2026-11-19")
+
+# ---------------------------------------------------------------------------
+# EVE SSO (OAuth2 authorization-code flow with PKCE) — used to obtain an
+# access token so private endpoints like GET /characters/{id}/location/
+# can be called with:  Authorization: Bearer <token>
+# Register your app at https://developers.eveonline.com and set the env vars
+# (with callback URL http://localhost:5000/auth/callback):
+#   EVE_CLIENT_ID / EVE_CALLBACK_URL
+# ---------------------------------------------------------------------------
+SSO_AUTHORIZE_URL = "https://login.eveonline.com/v2/oauth/authorize/"
+SSO_TOKEN_URL = "https://login.eveonline.com/v2/oauth/token/"
+SSO_CLIENT_ID = os.environ.get("EVE_CLIENT_ID", "")
+SSO_CALLBACK_URL = os.environ.get(
+    "EVE_CALLBACK_URL", "http://localhost:5000/auth/callback")
+SSO_SCOPES = ["esi-characters.read_contacts.v1",
+              "esi-location.read_location.v1",
+              "esi-location.read_ship_type.v1",
+              "esi-search.search_structures.v1",
+              "esi-skills.read_skills.v1"]
+
+
+def _pkce_pair():
+    """Return (verifier, challenge) for the SSO PKCE extension."""
+    verifier = secrets.token_urlsafe(64)[:128]
+    import base64
+    import hashlib
+    digest = hashlib.sha256(verifier.encode("ascii")).digest()
+    challenge = base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
+    return verifier, challenge
 
 # Point template/static folders at this file's directory so the app works
 # no matter which working directory it is launched from (fixes
@@ -277,6 +311,76 @@ def esi_post(url, payload):
     return r.json()
 
 
+def _sso_headers():
+    """Headers for an authenticated ESI call using the stored SSO access
+    token — mirrors the sample integration:
+
+        Authorization: Bearer <access_token>
+        X-Compatibility-Date: 2026-11-19
+        Accept: application/json
+
+    Returns None when the user has not authorized via EVE SSO yet."""
+    tok = session.get("sso") or {}
+    token = tok.get("access_token")
+    if not token:
+        return None
+    # Refresh the token if it is about to expire and we have a refresh token.
+    if tok.get("refresh_token") and tok.get("expires_at", 0) - 30 < time.time():
+        refreshed = _sso_refresh(tok["refresh_token"])
+        if refreshed:
+            token = refreshed["access_token"]
+    return {
+        "Accept": "application/json",
+        "Accept-Language": "",
+        "Authorization": f"Bearer {token}",
+        "X-Compatibility-Date": ESI_COMPAT_DATE,
+        "User-Agent": "EveExplorationStats/1.0 (contact: local dev)",
+    }
+
+
+def _sso_refresh(refresh_token):
+    """Exchange a refresh token for a new access token at the SSO token
+    endpoint. Updates the session; returns the token dict or None."""
+    try:
+        r = requests.post(
+            SSO_TOKEN_URL,
+            headers={"Content-Type": "application/x-www-form-urlencoded",
+                     "User-Agent": "EveExplorationStats/1.0"},
+            data={"grant_type": "refresh_token",
+                  "refresh_token": refresh_token},
+            auth=(SSO_CLIENT_ID, "") if SSO_CLIENT_ID else None,
+            timeout=15)
+    except requests.RequestException:
+        return None
+    if r.status_code != 200:
+        return None
+    d = r.json()
+    tok = session.get("sso") or {}
+    tok.update({"access_token": d.get("access_token"),
+                "refresh_token": d.get("refresh_token", refresh_token),
+                "expires_at": time.time() + int(d.get("expires_in", 1199))})
+    session["sso"] = tok
+    return tok
+
+
+def esi_get_auth(path, params=None):
+    """Authenticated GET against ESI (Bearer token from EVE SSO).
+    Returns (status_code, payload_or_None)."""
+    headers = _sso_headers()
+    if headers is None:
+        return (None, None)  # not logged in via SSO
+    url = f"https://esi.evetech.net{path}"
+    try:
+        r = requests.get(url, headers=headers, params=params, timeout=15)
+    except requests.RequestException:
+        return (None, None)
+    try:
+        payload = r.json() if r.status_code == 200 else None
+    except ValueError:
+        payload = None
+    return (r.status_code, payload)
+
+
 # ---------------------------------------------------------------------------
 # Authentication: character-name lookup via public ESI endpoints
 #   1. POST https://esi.evetech.net/universe/ids      name -> character_id
@@ -295,10 +399,21 @@ def resolve_character_id(name):
 
 def fetch_character_location(character_id):
     """Return the raw location payload for a character via ESI
-    /characters/{id}/location/. This endpoint normally requires the owner's
-    authorization; without it ESI answers 401/403/520 and we return None so
-    the caller can fall back to manual entry."""
-    return esi_get(f"/characters/{character_id}/location/")
+    GET /characters/{id}/location/  (compat date 2026-11-19).
+
+    This endpoint requires the character owner's authorization, so it is
+    called with the EVE SSO bearer token obtained through /auth/login:
+
+        Authorization: Bearer <access_token>
+        X-Compatibility-Date: 2026-11-19
+
+    Without an SSO token (or on 401/403) we return None so callers can fall
+    back to manual entry."""
+    status, payload = esi_get_auth(f"/latest/characters/{character_id}/"
+                                   f"location/")
+    if status == 200 and isinstance(payload, dict):
+        return payload
+    return None
 
 
 def resolve_names(ids):
@@ -428,7 +543,123 @@ def auth_login():
 @app.route("/auth/logout")
 def auth_logout():
     session.pop("character", None)
+    session.pop("sso", None)
     return redirect(url_for("index"))
+
+
+# ---------------------------------------------------------------------------
+# EVE SSO (OAuth2 authorization-code + PKCE): asks the user to authorize the
+# app at login.eveonline.com, then stores the bearer token used by
+# GET /characters/{id}/location/ and GET /characters/{id}/ship/.
+# ---------------------------------------------------------------------------
+
+@app.route("/auth/login_sso")
+def auth_login_sso():
+    """Send the user to the EVE SSO authorization page (asks for
+    authorization of the location/ship scopes)."""
+    if not SSO_CLIENT_ID:
+        return render_template(
+            "login.html", error=None, value="",
+            sso_error=("EVE SSO is not configured. Set the EVE_CLIENT_ID "
+                       "environment variable (register the app at "
+                       "developers.eveonline.com with callback "
+                       f"{SSO_CALLBACK_URL}) and restart. You can still log "
+                       "in with your character name below."))
+    state = secrets.token_urlsafe(16)
+    verifier, challenge = _pkce_pair()
+    session["sso_state"] = state
+    session["sso_verifier"] = verifier
+    params = {
+        "response_type": "code",
+        "redirect_uri": SSO_CALLBACK_URL,
+        "client_id": SSO_CLIENT_ID,
+        "scope": " ".join(SSO_SCOPES),
+        "state": state,
+        "code_challenge": challenge,
+        "code_challenge_method": "S256",
+    }
+    return redirect(f"{SSO_AUTHORIZE_URL}?{urlencode(params)}")
+
+
+def _sso_exchange_token(code, verifier):
+    """Exchange the authorization code for access/refresh tokens."""
+    try:
+        r = requests.post(
+            SSO_TOKEN_URL,
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            data={"grant_type": "authorization_code",
+                  "code": code,
+                  "client_id": SSO_CLIENT_ID,
+                  "code_verifier": verifier},
+            timeout=15)
+    except requests.RequestException:
+        return None
+    if r.status_code != 200:
+        return None
+    d = r.json()
+    return {"access_token": d.get("access_token"),
+            "refresh_token": d.get("refresh_token"),
+            "expires_at": time.time() + int(d.get("expires_in", 1199))}
+
+
+def _sso_verify_token(access_token):
+    """Validate the JWT locally; returns {character_id, character_name}."""
+    try:
+        import base64
+        payload_b64 = access_token.split(".")[1]
+        payload_b64 += "=" * (-len(payload_b64) % 4)
+        claims = json.loads(base64.urlsafe_b64decode(payload_b64))
+    except (ValueError, IndexError, AttributeError, json.JSONDecodeError):
+        return None
+    if claims.get("scp") and \
+            "esi-location.read_location.v1" not in claims["scp"]:
+        return None
+    return {"id": claims.get("sub", "").replace("CHARACTER:EVE:", ""),
+            "name": claims.get("name")}
+
+
+@app.route("/auth/callback")
+def auth_callback():
+    """SSO redirect target: validates state, swaps the code for a bearer
+    token and logs the authorized character in."""
+    if request.args.get("state") != session.pop("sso_state", None):
+        return render_template("login.html", value="",
+                               error="SSO state mismatch — please retry.",
+                               sso_error=None), 400
+    code = request.args.get("code")
+    if not code or request.args.get("error"):
+        return render_template(
+            "login.html", value="",
+            error=f"SSO authorization failed: "
+                  f"{request.args.get('error', 'no code received')}",
+            sso_error=None), 400
+    verifier = session.pop("sso_verifier", "")
+    tok = _sso_exchange_token(code, verifier)
+    if not tok or not tok.get("access_token"):
+        return render_template("login.html", value="",
+                               error="Could not exchange the SSO code for "
+                                     "an access token.", sso_error=None), 502
+    who = _sso_verify_token(tok["access_token"])
+    session["sso"] = tok
+    if who and who.get("id"):
+        char_id = int(who["id"])
+        name = who.get("name") or ""
+        # Reuse the name-based enrichment (public ESI calls) now that an
+        # SSO token exists so /characters/{id}/location/ succeeds.
+        character = _login_character(name) if name else None
+        if not character:
+            character = {"id": char_id, "name": name}
+        character["id"] = char_id
+        session["character"] = character
+        c = db()
+        c.execute("INSERT OR REPLACE INTO characters VALUES (?,?,?,?,?,?,?)",
+                  (character["id"], character.get("name"),
+                   character.get("corporation_id"),
+                   character.get("corporation_name"),
+                   None, None, time.time()))
+        c.commit()
+        c.close()
+    return redirect(url_for("tracker"))
 
 # ---------------------------------------------------------------------------
 # Location snapshot (character name -> id -> system id -> system name,
@@ -458,8 +689,13 @@ def api_location():
     loc = None
     ship = None
     if ch.get("id"):
-        # 1. Character id -> current system id
+        # 1. Character id -> current system id (Bearer token from EVE SSO;
+        #    returns None when the user has not authorized via SSO)
         loc = fetch_character_location(ch["id"])
+        # Ship: GET /characters/{id}/ship/ (scope esi-location.read_ship_type)
+        s_status, ship = esi_get_auth(f"/latest/characters/{ch['id']}/ship/")
+        if s_status != 200:
+            ship = None
     system_id = body.get("system_id") or _extract_system(loc)
     manual_sec = body.get("security_status")
     manual_region = body.get("region_name")
@@ -507,6 +743,7 @@ def api_location():
         "ship_type_id": ship_type_id,
         "ship_type_name": _type_name(ship_type_id) or manual_ship,
         "source": "esi" if loc else "manual",
+        "sso": bool((session.get("sso") or {}).get("access_token")),
     })
     if is_wh:
         result["security_status"] = None
