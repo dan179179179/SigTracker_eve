@@ -1396,6 +1396,28 @@ def _sig_key(s):
     return (s.get("code") or "").strip().upper()
 
 
+def _percent_value(s):
+    """Numeric scan percentage of a pasted row (-1 when unknown)."""
+    m = re.search(r"([\d.]+)\s?%", str(s.get("percent") or ""))
+    if not m:
+        m = re.search(r"([\d.]+)\s?%", str(s.get("raw") or ""))
+    try:
+        return float(m.group(1)) if m else -1.0
+    except ValueError:
+        return -1.0
+
+
+def _is_ignorable_site(s):
+    """Wormholes, combat sites and gas sites are never scanned down — they
+    must not keep a system marked incomplete once all real sigs are done."""
+    t = (s.get("type") or "").lower()
+    kind = (s.get("kind") or "").lower()
+    name = (s.get("name") or s.get("raw") or "").lower()
+    return ("wormhole" in t or "gas" in t or t == "combat site"
+            or "combat site" in kind or "gas site" in kind
+            or "combat site" in name or "gas cloud" in name)
+
+
 def _scan_row_payload(r):
     try:
         detail = json.loads(r["detail"] or "[]")
@@ -1435,16 +1457,26 @@ def api_system_scan():
     now = time.time()
 
     c = db()
-    row = c.execute(
+    prev_row = c.execute(
         "SELECT * FROM system_scans WHERE completed = 0 AND ("
         " system_id IS NOT NULL AND system_id = ?"
         " OR (? IS NOT NULL AND system_name = ?))"
         " ORDER BY updated_ts DESC LIMIT 1",
         (sys_id, sys_name, sys_name)).fetchone()
 
-    if row is None:
+    if prev_row is None:
         # ---- first paste in this system: count & record ----
-        detail = [dict(s, status="unscanned") for s in sigs]
+        # Wormholes, combat sites and gas sites are not explorable
+        # signatures — they are never tracked or scanned down.
+        sigs = [s for s in sigs if not _is_ignorable_site(s)]
+        detail = []
+        for s in sigs:
+            e = dict(s, status="unscanned")
+            if _percent_value(e) >= 100.0:
+                # already fully scanned when the system was first pasted
+                e["status"] = "scanned"
+                e["scanned_ts"] = now
+            detail.append(e)
         cur = c.execute(
             "INSERT INTO system_scans (session_id, character_id, system_id,"
             " system_name, security, region_name, is_wormhole,"
@@ -1455,24 +1487,36 @@ def api_system_scan():
              b.get("security_status"), b.get("region_name"),
              1 if b.get("is_wormhole") else 0, b.get("ship_type_name"),
              len(sigs), now, now, len(sigs), json.dumps(detail)))
+        remaining = sum(1 for s in detail if s.get("status") != "scanned")
+        completed = 1 if sigs and remaining == 0 else 0
+        completed_ts = now if completed else None
+        c.execute("UPDATE system_scans SET completed = ?, completed_ts = ?,"
+                  " remaining_unscanned = ? WHERE id = ?",
+                  (completed, completed_ts, remaining, cur.lastrowid))
         scan_id = cur.lastrowid
-        completed_ts = None
         replaced, gone, added = [], [], []
     else:
         # ---- follow-up paste: replace unscanned by scanned-down ones ----
-        detail = json.loads(row["detail"] or "[]")
+        detail = json.loads(prev_row["detail"] or "[]")
         prev = {(_sig_key(s) or s.get("raw", "")).upper(): s for s in detail}
         pasted_keys = {(_sig_key(s) or s.get("raw", "")).upper() for s in sigs}
 
+        new_pcts = {(_sig_key(s) or s.get("raw", "")).upper(): _percent_value(s)
+                    for s in sigs}
         replaced, gone = [], []
         for s in detail:
             k = (_sig_key(s) or s.get("raw", "")).upper()
-            if s.get("status") == "unscanned" and k not in pasted_keys:
+            pct = new_pcts.get(k, -1.0)
+            if s.get("status") == "unscanned" and (pct >= 100.0
+                                                   or k not in pasted_keys):
+                # scanned down: the last column reached 100% (or the row
+                # disappeared from the scan window altogether)
                 s["status"] = "scanned"
                 s["scanned_ts"] = now
                 replaced.append(k)
-            elif s.get("status") == "scanned" and k in pasted_keys:
-                # reappeared although previously scanned — back to pending
+            elif s.get("status") == "scanned" and k in pasted_keys \
+                    and 0 <= pct < 100.0:
+                # reappeared below 100% although previously scanned — pending
                 s["status"] = "unscanned"
                 s.pop("scanned_ts", None)
         seen = set(prev)
@@ -1481,6 +1525,9 @@ def api_system_scan():
             k = (_sig_key(s) or s.get("raw", "")).upper()
             if k not in seen:
                 entry = dict(s, status="unscanned", first_seen=now)
+                if _percent_value(entry) >= 100.0:
+                    entry["status"] = "scanned"
+                    entry["scanned_ts"] = now
                 detail.append(entry)
                 added.append(k)
         # update snapshot fields of entries still present
@@ -1495,18 +1542,22 @@ def api_system_scan():
                     break
         gone = [k for k in replaced if k not in pasted_keys]
 
+        # Remove any wormholes / combat sites / gas sites from the record;
+        # only real (data/relic/...) signatures count towards completion.
+        detail = [s for s in detail if not _is_ignorable_site(s)]
+
         remaining = sum(1 for s in detail if s.get("status") != "scanned")
         completed = 1 if remaining == 0 else 0
-        completed_ts = now if completed and not row["completed"] \
-            else row["completed_ts"]
+        completed_ts = now if completed and not prev_row["completed"] \
+            else prev_row["completed_ts"]
         c.execute(
             "UPDATE system_scans SET total_pastes = total_pastes + 1,"
             " updated_ts = ?, remaining_unscanned = ?, completed = ?,"
             " completed_ts = ?, detail = ?, ship_type_name = COALESCE(?, ship_type_name)"
             " WHERE id = ?",
             (now, remaining, completed, completed_ts, json.dumps(detail),
-             b.get("ship_type_name"), row["id"]))
-        scan_id = row["id"]
+             b.get("ship_type_name"), prev_row["id"]))
+        scan_id = prev_row["id"]
 
     row = c.execute("SELECT * FROM system_scans WHERE id = ?",
                     (scan_id,)).fetchone()
@@ -1518,7 +1569,9 @@ def api_system_scan():
         "scan_id": scan_id,
         "parsed": len(sigs),
         "replaced": replaced, "gone": gone, "added": added,
-        "just_completed": completed_ts is not None,
+        "just_completed": bool(completed_ts)
+                          and not (prev_row["completed"]
+                                   if prev_row is not None else False),
     })
     return jsonify(payload)
 
