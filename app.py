@@ -50,6 +50,17 @@ PUBLIC_PATHS = {"/auth/login", "/auth/logout", "/auth/token", "/health"}
 # Only members of this alliance (resolved through the ESI history endpoints
 # below) are allowed past the landing page into the site itself.
 REQUIRED_ALLIANCE = os.environ.get("REQUIRED_ALLIANCE", "EvE-Scout Enclave")
+# Character that gets the extra admin panel (all statistics visible).
+ADMIN_CHARACTER = os.environ.get("ADMIN_CHARACTER", "Rebellion Amak")
+
+
+def is_admin_character(character):
+    """True when the identified capsuleer is the designated admin character.
+    Comparison ignores surrounding whitespace and letter case."""
+    if not character:
+        return False
+    name = (character.get("name") or "").strip()
+    return bool(name) and name.lower() == ADMIN_CHARACTER.strip().lower()
 
 # ESI compatibility date used on authenticated calls (per the sample
 # integration: header X-Compatibility-Date: 2026-11-19).
@@ -760,7 +771,9 @@ def current_character():
 @app.context_processor
 def inject_globals():
     return dict(logged_in=bool(current_character()),
-                character=current_character())
+                character=current_character(),
+                is_admin=is_admin_character(current_character()),
+                required_alliance=REQUIRED_ALLIANCE)
 
 # ---------------------------------------------------------------------------
 # Auth routes (character-name based — no EVE SSO)
@@ -1542,6 +1555,156 @@ def api_system_scans():
     return jsonify({"scans": [_scan_row_payload(r) for r in rows]})
 
 
+# ---------------------------------------------------------------------------
+# Admin panel — visible only to ADMIN_CHARACTER ("Rebellion Amak")
+# ---------------------------------------------------------------------------
+
+def _require_admin():
+    """Abort with 403 unless the identified character is the admin one."""
+    if not is_admin_character(current_character()):
+        return (jsonify({"ok": False,
+                         "error": "admin access required"}), 403)
+    return None
+
+
+@app.route("/admin")
+def admin_panel():
+    """Special admin statistics panel (only for ADMIN_CHARACTER)."""
+    if not is_admin_character(current_character()):
+        return render_template("no_config.html",
+                               callback_url="—", scopes="—"), 403
+    return render_template("admin.html")
+
+
+@app.route("/api/admin/overview")
+def api_admin_overview():
+    """Aggregated overview of everything the site has recorded."""
+    deny = _require_admin()
+    if deny:
+        return deny
+    c = db()
+    characters = [dict(r) for r in c.execute(
+        "SELECT * FROM characters ORDER BY last_login DESC NULLS LAST"
+        " LIMIT 200").fetchall()]
+    sessions = [dict(r) for r in c.execute(
+        "SELECT id, character_id, character_name, started_at, ended_at,"
+        " (COALESCE(ended_at, STRFTIME('%s','now')) - started_at)"
+        " AS duration FROM sessions ORDER BY started_at DESC"
+        " LIMIT 200").fetchall()]
+    obs_totals = c.execute(
+        "SELECT COUNT(*) AS observations,"
+        " COALESCE(SUM(unscanned),0) AS unscanned_cosmic,"
+        " COALESCE(SUM(scanned_data),0) AS data_sites,"
+        " COALESCE(SUM(scanned_relic),0) AS relic_sites,"
+        " COALESCE(SUM(scanned_ghost),0) AS ghost_components,"
+        " COALESCE(SUM(total_signatures),0) AS total_signatures,"
+        " MIN(ts) AS first_ts, MAX(ts) AS last_ts"
+        " FROM observations").fetchone()
+    scan_totals = c.execute(
+        "SELECT COUNT(*) AS scans,"
+        " SUM(completed) AS completed,"
+        " SUM(1 - completed) AS in_progress,"
+        " COALESCE(SUM(initial_count),0) AS initial_signatures,"
+        " COALESCE(SUM(total_pastes),0) AS pastes,"
+        " COALESCE(SUM(CASE WHEN completed = 1 THEN 1 ELSE 0 END),0)"
+        " AS done2, MAX(updated_ts) AS last_ts FROM system_scans").fetchone()
+    site_entry_totals = c.execute(
+        "SELECT COUNT(*) AS entries,"
+        " COUNT(DISTINCT sig_name) AS distinct_names,"
+        " SUM(cleared) AS cleared FROM site_entries").fetchone()
+    per_sig_type = [(r["sig_type"], r["n"]) for r in c.execute(
+        "SELECT sig_type, COUNT(*) AS n FROM site_entries"
+        " GROUP BY sig_type ORDER BY n DESC").fetchall()]
+    per_character = [dict(r) for r in c.execute(
+        "SELECT COALESCE(s.character_name,"
+        " CAST(o.character_id AS TEXT)) AS name,"
+        " COUNT(*) AS observations,"
+        " COALESCE(SUM(o.scanned_data),0) AS data,"
+        " COALESCE(SUM(o.scanned_relic),0) AS relic,"
+        " COALESCE(SUM(o.unscanned),0) AS cosmic,"
+        " MAX(o.ts) AS last_ts FROM observations o"
+        " LEFT JOIN sessions s ON s.id = o.session_id"
+        " GROUP BY COALESCE(s.character_name,"
+        " CAST(o.character_id AS TEXT))"
+        " ORDER BY observations DESC").fetchall()]
+    c.close()
+    return jsonify({
+        "ok": True,
+        "admin_character": ADMIN_CHARACTER,
+        "totals": dict(obs_totals),
+        "system_scans": dict(scan_totals),
+        "site_entries": dict(site_entry_totals),
+        "per_signature_type": per_sig_type,
+        "per_character": per_character,
+        "characters": characters,
+        "sessions": sessions,
+    })
+
+
+@app.route("/api/admin/observations")
+def api_admin_observations():
+    """Every recorded observation (full detail) — admin only."""
+    deny = _require_admin()
+    if deny:
+        return deny
+    limit = min(int(request.args.get("limit", 500)), 2000)
+    c = db()
+    rows = c.execute("SELECT * FROM observations ORDER BY ts DESC LIMIT ?",
+                     (limit,)).fetchall()
+    out = []
+    for r in rows:
+        d = dict(r)
+        try:
+            d["detail"] = json.loads(d.get("detail") or "[]")
+        except (json.JSONDecodeError, TypeError):
+            pass
+        try:
+            d["other_types"] = json.loads(d.get("other_types") or "{}")
+        except (json.JSONDecodeError, TypeError):
+            pass
+        out.append(d)
+    c.close()
+    return jsonify({"observations": out})
+
+
+@app.route("/api/admin/system_scans")
+def api_admin_system_scans():
+    """All system-scan records with full per-signature detail — admin only."""
+    deny = _require_admin()
+    if deny:
+        return deny
+    c = db()
+    rows = c.execute("SELECT * FROM system_scans ORDER BY updated_ts DESC"
+                     " LIMIT 500").fetchall()
+    c.close()
+    return jsonify({"scans": [_scan_row_payload(r) for r in rows]})
+
+
+@app.route("/api/admin/site_entries")
+def api_admin_site_entries():
+    """Known signature/site names with sighting counts — admin only."""
+    deny = _require_admin()
+    if deny:
+        return deny
+    q = (request.args.get("q") or "").lower()
+    c = db()
+    sql = ("SELECT sig_name, sig_type, COUNT(*) AS sightings,"
+           " MIN(first_seen) AS first_seen, MAX(last_seen) AS last_seen,"
+           " MAX(cleared) AS cleared FROM site_entries"
+           " GROUP BY sig_name, sig_type")
+    rows = c.execute(sql).fetchall()
+    c.close()
+    out = []
+    for r in rows:
+        d = dict(r)
+        key = f"{d['sig_name']} {d['sig_type']}".lower()
+        if q and q not in key:
+            continue
+        out.append(d)
+    out.sort(key=lambda d: -d["sightings"])
+    return jsonify({"entries": out[:600]})
+
+
 @app.route("/api/observation", methods=["POST"])
 def api_observation():
     """Store one snapshot: where the capsuleer is on the site + what the
@@ -1706,7 +1869,20 @@ def inject_style():
 # ---------------------------------------------------------------------------
 
 EXPORT_DIR = os.path.join(BASE_DIR, "static", "export")
-_EXPORT_PAGES = ["/", "/tracker", "/stats", "/auth/login"]
+_EXPORT_PAGES = ["/", "/tracker", "/stats", "/admin", "/auth/login"]
+
+
+def _render_export_page(path):
+    """Render *path* for the static export.  Pages behind the alliance gate
+    are rendered with a viewer session so the snapshot contains real content
+    (the live routes still enforce the real checks); /admin additionally uses
+    the admin character so the admin page is exported too."""
+    client = app.test_client()
+    if path not in ("/auth/login",):
+        with client.session_transaction() as ss:
+            ss["character"] = {"id": 0, "name": ADMIN_CHARACTER,
+                               "alliance_name": REQUIRED_ALLIANCE}
+    return client.get(path).get_data(as_text=True)
 
 
 def build_static_export():
@@ -1716,8 +1892,7 @@ def build_static_export():
     client = app.test_client()
     for path in _EXPORT_PAGES:
         with app.test_request_context(path):
-            resp = client.get(path)
-            html = resp.get_data(as_text=True)
+            html = _render_export_page(path)
             name = ("index" if path == "/" else
                     path.strip("/").replace("/", "_")) + ".html"
             out = os.path.join(EXPORT_DIR, name)

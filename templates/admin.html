@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — EVE Exploration Stats{% endblock %}
+{% block content %}
+<h1>🛡 Admin Panel</h1>
+<p class="sub">Full statistics for every character, session and scan recorded
+by the system. Visible only to <b>{{ character.name if character else '—' }}</b>.</p>
+
+<div class="grid cols-4">
+  <div class="panel statcard"><div class="num" id="adObs">–</div><div class="lbl">Observations</div></div>
+  <div class="panel statcard"><div class="num" id="adChars">–</div><div class="lbl">Known characters</div></div>
+  <div class="panel statcard"><div class="num" id="adScans">–</div><div class="lbl">System scans (done / total)</div></div>
+  <div class="panel statcard"><div class="num" id="adPastes">–</div><div class="lbl">Signature pastes processed</div></div>
+</div>
+
+<div class="grid cols-4">
+  <div class="panel statcard"><div class="num" id="adData">–</div><div class="lbl">Data sites</div></div>
+  <div class="panel statcard"><div class="num" id="adRelic">–</div><div class="lbl">Relic sites</div></div>
+  <div class="panel statcard"><div class="num" id="adGhost">–</div><div class="lbl">Ghost components</div></div>
+  <div class="panel statcard"><div class="num" id="adCosmic">–</div><div class="lbl">Unscanned cosmic signatures</div></div>
+</div>
+
+<div class="grid cols-2">
+  <div class="panel">
+    <h3>Signature types seen (site_entries)</h3>
+    <div id="adSigTypes" class="scroll-y h-md"></div>
+  </div>
+  <div class="panel">
+    <h3>Per character (from observations)</h3>
+    <table id="adCharTable">
+      <thead><tr><th>Character</th><th class="num">Obs.</th><th class="num">Data</th><th class="num">Relic</th><th class="num">Cosmic</th><th>Last seen</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid cols-2">
+  <div class="panel">
+    <h3>Characters (logins)</h3>
+    <table id="adLogins">
+      <thead><tr><th>Name</th><th>Corporation</th><th>Alliance</th><th>Last login</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h3>Sessions</h3>
+    <table id="adSessions">
+      <thead><tr><th>#</th><th>Character</th><th>Started</th><th>Duration</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>System scan records</h3>
+  <table id="adScanTable">
+    <thead><tr><th>System</th><th>Sec</th><th>Region</th><th>Ship</th><th class="num">Initial</th><th class="num">Remaining</th><th class="num">Pastes</th><th>Status</th><th>Updated</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="panel">
+  <h3>Site / signature name registry</h3>
+  <input type="text" id="adEntryQ" placeholder="Filter by name or type…" style="max-width:320px">
+  <table id="adEntries" style="margin-top:10px">
+    <thead><tr><th>Name</th><th>Type</th><th class="num">Sightings</th><th>First seen</th><th>Last seen</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="panel">
+  <h3>Recent observations (full detail)</h3>
+  <div id="adObsList" class="scroll-y h-lg"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ts  = t => t ? new Date(t*1000).toLocaleString() : '—';
+const dur = s => { if (s==null) return '—'; s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60); return (h?h+'h ':'')+m+'m'; };
+
+fetch('/api/admin/overview').then(r=>r.json()).then(d=>{
+  if (!d.ok) return;
+  $('adObs').textContent    = d.totals.observations ?? 0;
+  $('adChars').textContent  = d.characters.length;
+  const sc = d.system_scans || {};
+  $('adScans').textContent  = (sc.completed ?? 0) + ' / ' + (sc.scans ?? 0);
+  $('adPastes').textContent = sc.pastes ?? 0;
+  $('adData').textContent   = d.totals.data_sites ?? 0;
+  $('adRelic').textContent  = d.totals.relic_sites ?? 0;
+  $('adGhost').textContent  = d.totals.ghost_components ?? 0;
+  $('adCosmic').textContent = d.totals.unscanned_cosmic ?? 0;
+
+  const max = Math.max(1, ...d.per_signature_type.map(t=>t[1]));
+  $('adSigTypes').innerHTML = d.per_signature_type.length
+    ? d.per_signature_type.map(([n,c])=>`<div class="type-row">
+        <span class="name">${esc(n||'?')}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${100*c/max}%"></div></div>
+        <b class="cnt">${c}</b></div>`).join('')
+    : '<div class="empty">No signature entries yet.</div>';
+
+  $('adCharTable').querySelector('tbody').innerHTML = d.per_character.map(c=>
+    `<tr><td>${esc(c.name)}</td><td class="num">${c.observations}</td><td class="num">${c.data}</td>
+     <td class="num">${c.relic}</td><td class="num">${c.cosmic}</td><td>${ts(c.last_ts)}</td></tr>`
+  ).join('') || '<tr><td colspan="6"><div class="empty">No observations yet.</div></td></tr>';
+
+  $('adLogins').querySelector('tbody').innerHTML = d.characters.map(ch=>
+    `<tr><td>${esc(ch.name)}</td><td>${esc(ch.corporation_name)||'—'}</td>
+     <td>${esc(ch.alliance_name)||'—'}</td><td>${ts(ch.last_ts ?? ch.last_login)}</td></tr>`
+  ).join('') || '<tr><td colspan="4"><div class="empty">No logins recorded.</div></td></tr>';
+
+  $('adSessions').querySelector('tbody').innerHTML = d.sessions.map(s=>
+    `<tr><td>${s.id}</td><td>${esc(s.character_name)||'—'}</td><td>${ts(s.started_at)}</td><td>${dur(s.duration)}</td></tr>`
+  ).join('') || '<tr><td colspan="4"><div class="empty">No sessions recorded.</div></td></tr>';
+});
+
+fetch('/api/admin/system_scans').then(r=>r.json()).then(d=>{
+  $('adScanTable').querySelector('tbody').innerHTML = d.scans.map(s=>
+    `<tr><td>${esc(s.system_name)||s.system_id||'—'}</td>
+     <td>${(s.security===null||s.security===undefined)?'<span class="badge b-sec-wh">W</span>':(+s.security).toFixed(2)}</td>
+     <td>${esc(s.region_name)||'—'}</td><td>${esc(s.ship_type_name)||'—'}</td>
+     <td class="num">${s.initial_count??'—'}</td><td class="num">${s.remaining_unscanned??'—'}</td>
+     <td class="num">${s.total_pastes??0}</td>
+     <td>${s.completed?'<span class="badge b-done">done</span>':'<span class="badge b-active">in progress</span>'}</td>
+     <td>${ts(s.updated_ts)}</td></tr>`
+  ).join('') || '<tr><td colspan="9"><div class="empty">No system scans recorded yet.</div></td></tr>';
+});
+
+let adEntriesAll = [];
+function renderEntries(){
+  const q = $('adEntryQ').value.trim().toLowerCase();
+  const rows = adEntriesAll.filter(e=>!q || (e.sig_name+' '+e.sig_type).toLowerCase().includes(q));
+  $('adEntries').querySelector('tbody').innerHTML = rows.map(e=>
+    `<tr><td>${esc(e.sig_name)}</td><td>${esc(e.sig_type)}</td><td class="num">${e.sightings}</td>
+     <td>${ts(e.first_seen)}</td><td>${ts(e.last_seen)}</td></tr>`
+  ).join('') || '<tr><td colspan="5"><div class="empty">No matching entries.</div></td></tr>';
+}
+fetch('/api/admin/site_entries').then(r=>r.json()).then(d=>{ adEntriesAll = d.entries; renderEntries(); });
+$('adEntryQ').addEventListener('input', renderEntries);
+
+fetch('/api/admin/observations').then(r=>r.json()).then(d=>{
+  $('adObsList').innerHTML = d.observations.map(o=>{
+    let sigs = o.detail;
+    if (typeof sigs === 'string') { try { sigs = JSON.parse(sigs); } catch(e){ sigs = []; } }
+    const chips = (sigs||[]).map(s=>`<span class="badge" title="${esc(s.raw||s.name||'')}">${esc(s.name||s.raw||'?')}</span>`).join(' ');
+    return `<div class="panel" style="margin-bottom:8px">
+      <b>${esc(o.system_name)||o.system_id||'?'}</b>
+      ${o.region_name?'· '+esc(o.region_name):''} · ${esc(o.ship_type_name)||'—'} · ${ts(o.ts)}<br>
+      <span class="sub">${o.total_signatures} sigs · data ${o.scanned_data} · relic ${o.scanned_relic} · ghost ${o.scanned_ghost} · unscanned ${o.unscanned}</span><br>
+      <div style="margin-top:4px">${chips||'<span class="empty">no signature detail</span>'}</div>
+    </div>`;
+  }).join('') || '<div class="empty">No observations recorded yet.</div>';
+});
+</script>
+{% endblock %}
