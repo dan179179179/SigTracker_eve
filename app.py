@@ -1428,7 +1428,8 @@ def _is_ignorable_site(s):
 
 
 # ---------------------------------------------------------------------------
-# Data-site -> cans mapping (from 'EvE online sites.xlsx' via sites.json)
+# Data- & relic-site -> cans mapping (from 'EvE online sites.xlsx' via
+# sites.json)
 # ---------------------------------------------------------------------------
 
 def _norm_site_text(t):
@@ -1444,31 +1445,76 @@ def _site_core_name(name):
     return n
 
 
-_DATA_SITES = [s for s in SITE_DB.get("sites", [])
-               if s.get("siteType") == "data" and s.get("cans")]
-_DATA_SITE_NAMES = {}
-for _ds in _DATA_SITES:
-    _DATA_SITE_NAMES.setdefault(_norm_site_text(_ds["name"]), _ds)
+# Both explorable site families carry cans in the spreadsheet, so data and
+# relic sites are matched the same way; the tables are kept per site type so
+# a "Data Site - ..." line never resolves to a relic row (and vice versa).
+_CANNED_SITE_TYPES = ("data", "relic")
+_CANNED_SITES = {t: {} for t in _CANNED_SITE_TYPES}
+for _ds in SITE_DB.get("sites", []):
+    _kind = _ds.get("siteType")
+    if _kind in _CANNED_SITE_TYPES and _ds.get("cans"):
+        _CANNED_SITES[_kind].setdefault(_norm_site_text(_ds["name"]), _ds)
+
+# Backwards-compatible aliases for the data-site table / matcher.
+_DATA_SITE_NAMES = _CANNED_SITES["data"]
+_RELIC_SITE_NAMES = _CANNED_SITES["relic"]
 
 
-def match_data_site(sig):
-    """Find the spreadsheet row describing a scanned data site so its cans
-    can be listed. Returns the site dict (with 'cans') or None."""
+def _site_kind_of(sig):
+    """'data' / 'relic' for a scanned signature, '' when neither."""
+    kind = (sig.get("kind") or "").strip().lower()
+    if kind in _CANNED_SITE_TYPES:
+        return kind
+    name = (sig.get("name") or sig.get("raw") or "").strip().lower()
+    if name.startswith("data"):
+        return "data"
+    if name.startswith("relic"):
+        return "relic"
+    label = (sig.get("type") or "").strip().lower()
+    if label == "data site":
+        return "data"
+    if label == "relic site":
+        return "relic"
+    return ""
+
+
+def match_loot_site(sig, prefer=None):
+    """Find the spreadsheet row describing a scanned data *or* relic site so
+    its cans can be listed. Returns the site dict (with 'cans') or None."""
     text = " ".join(filter(None, [sig.get("name"), sig.get("raw")]))
     core = _site_core_name(text)
     if not core:
         return None
-    exact = _DATA_SITE_NAMES.get(core)
-    if exact is not None:
-        return exact
-    # In-game names sometimes carry extra words (tier prefixes, "Site ..."):
-    # accept a containment match against the documented sheet names.
-    best = None
-    for key, site in _DATA_SITE_NAMES.items():
-        if key == core or key in core or core in key:
-            if best is None or len(key) > len(_norm_site_text(best["name"])):
-                best = site
-    return best
+    wanted = prefer if prefer in _CANNED_SITE_TYPES else ""
+    if not wanted:
+        wanted = _site_kind_of(sig)
+    order = ([wanted] + [t for t in _CANNED_SITE_TYPES if t != wanted]
+             if wanted else list(_CANNED_SITE_TYPES))
+    for t in order:
+        names = _CANNED_SITES.get(t) or {}
+        exact = names.get(core)
+        if exact is not None:
+            return exact
+        # In-game names sometimes carry extra words (tier prefixes,
+        # "Site ..."): accept a containment match against the sheet names.
+        best = None
+        for key, site in names.items():
+            if key == core or key in core or core in key:
+                if best is None or len(key) > len(_norm_site_text(best["name"])):
+                    best = site
+        if best is not None:
+            return best
+    return None
+
+
+def match_data_site(sig):
+    """Legacy helper: data-site lookup (see :func:`match_loot_site`)."""
+    return match_loot_site(sig, prefer="data")
+
+
+def match_relic_site(sig):
+    """Relic-site lookup (see :func:`match_loot_site`)."""
+    return match_loot_site(sig, prefer="relic")
 
 
 def _can_rows(cans):
@@ -1512,7 +1558,8 @@ def _scan_row_payload(r, include_loot=True):
         detail = []
     if include_loot:
         # Attach any loot already recorded for these signatures so the UI
-        # can show which scanned data sites still need their cans filled in.
+        # can show which scanned data/relic sites still need their cans
+        # filled in.
         lc = db()
         loot_rows = lc.execute("SELECT * FROM site_loot WHERE scan_id = ?",
                                (r["id"],)).fetchall()
@@ -1546,8 +1593,8 @@ def api_system_scan():
     Every following paste replaces still-unscanned signatures by the ones
     that are scanned down (last column reaching 100%); once nothing
     unscanned is left the record is finalised, wormholes / combat sites /
-    gas sites are dropped and the remaining scanned data sites become
-    loot-entry targets (see /api/site_loot).
+    gas sites are dropped and the remaining scanned data *and* relic sites
+    become loot-entry targets (see /api/site_loot).
     """
     ch = current_character() or {}
     b = request.get_json(silent=True) or {}
@@ -1567,10 +1614,11 @@ def api_system_scan():
         (sys_id, sys_name, sys_name)).fetchone()
 
     def _site_cans(d):
-        """Cans documented for a signature in the spreadsheet (data sites)."""
-        if (d.get("type") or "").lower() != "data site":
+        """Cans documented for a signature in the spreadsheet (data and
+        relic sites both drop cans once the site is scanned down)."""
+        if _site_kind_of(d) not in _CANNED_SITE_TYPES:
             return []
-        sheet = match_data_site(d)
+        sheet = match_loot_site(d)
         return _can_rows(sheet.get("cans") if sheet else [])
 
     def _attach_loot(rows_detail):
@@ -1616,13 +1664,16 @@ def api_system_scan():
              len(sigs), now, now, len(sigs), json.dumps(detail)))
         scan_id = cur.lastrowid
         # Once every real signature is scanned down the wormholes, combat
-        # sites and gas sites are removed from the record and the data-site
-        # cans (from the spreadsheet) become available for loot entry.
+        # sites and gas sites are removed from the record and the data- and
+        # relic-site cans (from the spreadsheet) become available for loot
+        # entry.
         remaining = sum(1 for s in detail if s.get("status") != "scanned")
         completed = 1 if sigs and remaining == 0 else 0
         completed_ts = now if completed else None
         if completed:
             detail = [s for s in detail if not _is_ignorable_site(s)]
+            # Drop the cans of every scanned data *and* relic site so loot
+            # can be pasted per can.
             for s in detail:
                 if s.get("status") == "scanned" and not s.get("cans"):
                     s["cans"] = _site_cans(s)
@@ -1689,8 +1740,9 @@ def api_system_scan():
         just_done = bool(completed) and not prev_row["completed"]
         completed_ts = now if just_done else prev_row["completed_ts"]
         if completed:
-            # Fully scanned down: every scanned data site gets the list of
-            # its cans from the spreadsheet so loot can be entered per can.
+            # Fully scanned down: every scanned data / relic site gets the
+            # list of its cans from the spreadsheet so loot can be entered
+            # per can.
             for s in detail:
                 if s.get("status") == "scanned" and not s.get("cans"):
                     s["cans"] = _site_cans(s)
@@ -1754,11 +1806,12 @@ def api_system_scans():
 
 
 # ---------------------------------------------------------------------------
-# Data-site loot entry (available once the system is fully scanned down)
+# Data- & relic-site loot entry (once the system is fully scanned down)
 # ---------------------------------------------------------------------------
 
 def _find_scan(c, scan_id=None, sig_key=None, code=None):
-    """Resolve a scanned data signature to its site_loot row + parent scan."""
+    """Resolve a scanned data/relic signature to its site_loot row and
+    the parent scan."""
     if not scan_id and not code:
         return None, None, None
     q = ("SELECT * FROM site_loot WHERE (? IS NULL OR scan_id = ?)"
@@ -1775,8 +1828,9 @@ def _find_scan(c, scan_id=None, sig_key=None, code=None):
 
 @app.route("/api/site_loot", methods=["GET"])
 def api_site_loot_get():
-    """Cans of one scanned data site (from the spreadsheet) plus whatever
-    loot has already been saved for them — feeds the drop-down menu."""
+    """Cans of one scanned data or relic site (from the spreadsheet) plus
+    whatever loot has already been saved for them — feeds the drop-down
+    menu."""
     c = db()
     row, scan, _ = _find_scan(c, request.args.get("scan_id", type=int),
                               request.args.get("sig_key"),
@@ -1793,7 +1847,7 @@ def api_site_loot_get():
 
 @app.route("/api/site_loot", methods=["POST"])
 def api_site_loot_post():
-    """Save the loot pasted into the cans of one scanned data site.
+    """Save the loot pasted into the cans of one scanned data/relic site.
 
     Body: {scan_id, sig_key|code, cans:[{idx,name,loot}, ...]}
     The record is marked complete (saved) as soon as every can of the site
@@ -1826,7 +1880,7 @@ def api_site_loot_post():
         if _sig_ident(d) == key:
             sig = d
             break
-    sheet = match_data_site(sig or {})
+    sheet = match_loot_site(sig or {})
     template = _can_rows(sheet.get("cans") if sheet else [])
 
     submitted = b.get("cans") or []
