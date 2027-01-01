@@ -246,6 +246,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -287,6 +288,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -332,6 +334,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -372,6 +375,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -412,6 +416,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -457,6 +462,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -498,6 +504,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -543,6 +550,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -583,6 +591,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -623,6 +632,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -668,6 +678,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -709,6 +720,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -754,6 +766,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -794,6 +807,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -834,6 +848,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -879,6 +894,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -920,6 +936,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -965,6 +982,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -1005,6 +1023,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -1045,6 +1064,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -1090,6 +1110,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -1135,6 +1156,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -1184,6 +1206,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -1228,6 +1251,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -1272,6 +1296,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -1321,6 +1346,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -1366,6 +1392,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -1415,6 +1442,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -1459,6 +1487,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -1503,6 +1532,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -1552,6 +1582,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -1597,6 +1628,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -1646,6 +1678,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -1690,6 +1723,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -1734,6 +1768,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -1783,6 +1818,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -1828,6 +1864,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -1877,6 +1914,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -1921,6 +1959,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -1965,6 +2004,7 @@
    "group": "High-Security Space Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -2014,6 +2054,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -2055,6 +2096,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -2100,6 +2142,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -2140,6 +2183,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -2180,6 +2224,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -2225,6 +2270,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -2266,6 +2312,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -2311,6 +2358,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -2351,6 +2399,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -2391,6 +2440,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -2436,6 +2486,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -2477,6 +2528,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -2522,6 +2574,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -2562,6 +2615,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -2602,6 +2656,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -2647,6 +2702,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -2688,6 +2744,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -2733,6 +2790,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -2773,6 +2831,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -2813,6 +2872,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -2858,6 +2918,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -2899,6 +2960,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -2944,6 +3006,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -2984,6 +3047,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -3024,6 +3088,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -3069,6 +3134,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -3114,6 +3180,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -3163,6 +3230,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -3207,6 +3275,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -3251,6 +3320,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -3300,6 +3370,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -3345,6 +3416,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -3394,6 +3466,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -3438,6 +3511,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -3482,6 +3556,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -3531,6 +3606,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -3576,6 +3652,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -3625,6 +3702,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -3669,6 +3747,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -3713,6 +3792,7 @@
    "group": "High-Security Space Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -3762,6 +3842,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Regional",
    "regions": [
@@ -3821,6 +3902,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Regional",
    "regions": [
@@ -3877,6 +3959,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Regional",
    "regions": [
@@ -3933,6 +4016,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Regional",
    "regions": [
@@ -3986,6 +4070,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Regional",
    "regions": [
@@ -4041,6 +4126,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Regional",
    "regions": [
@@ -4100,6 +4186,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Regional",
    "regions": [
@@ -4156,6 +4243,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Regional",
    "regions": [
@@ -4212,6 +4300,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Regional",
    "regions": [
@@ -4265,6 +4354,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Regional",
    "regions": [
@@ -4320,6 +4410,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Regional",
    "regions": [
@@ -4379,6 +4470,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Regional",
    "regions": [
@@ -4435,6 +4527,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Regional",
    "regions": [
@@ -4491,6 +4584,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Regional",
    "regions": [
@@ -4544,6 +4638,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Regional",
    "regions": [
@@ -4599,6 +4694,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Regional",
    "regions": [
@@ -4658,6 +4754,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Regional",
    "regions": [
@@ -4714,6 +4811,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Regional",
    "regions": [
@@ -4770,6 +4868,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Regional",
    "regions": [
@@ -4823,6 +4922,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Regional",
    "regions": [
@@ -4878,6 +4978,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Regional",
    "regions": [
@@ -4937,6 +5038,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Regional",
    "regions": [
@@ -4993,6 +5095,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Regional",
    "regions": [
@@ -5049,6 +5152,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Regional",
    "regions": [
@@ -5102,6 +5206,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Regional",
    "regions": [
@@ -5157,6 +5262,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Regional",
    "regions": [
@@ -5216,6 +5322,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Regional",
    "regions": [
@@ -5272,6 +5379,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Regional",
    "regions": [
@@ -5328,6 +5436,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Regional",
    "regions": [
@@ -5381,6 +5490,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Regional",
    "regions": [
@@ -5436,6 +5546,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Regional",
    "regions": [
@@ -5495,6 +5606,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Regional",
    "regions": [
@@ -5551,6 +5663,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Regional",
    "regions": [
@@ -5607,6 +5720,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Regional",
    "regions": [
@@ -5660,6 +5774,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Regional",
    "regions": [
@@ -5715,6 +5830,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Regional",
    "regions": [
@@ -5774,6 +5890,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Regional",
    "regions": [
@@ -5830,6 +5947,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Regional",
    "regions": [
@@ -5886,6 +6004,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Regional",
    "regions": [
@@ -5939,6 +6058,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Regional",
    "regions": [
@@ -5994,6 +6114,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Regional",
    "regions": [
@@ -6053,6 +6174,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Regional",
    "regions": [
@@ -6109,6 +6231,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Regional",
    "regions": [
@@ -6165,6 +6288,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Regional",
    "regions": [
@@ -6218,6 +6342,7 @@
    "group": "Low-Security Space Data Sites",
    "secClass": "lowsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Regional",
    "regions": [
@@ -6273,6 +6398,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Decayed",
    "regions": [
@@ -6332,6 +6458,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Decayed",
    "regions": [
@@ -6388,6 +6515,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Decayed",
    "regions": [
@@ -6444,6 +6572,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Decayed",
    "regions": [
@@ -6497,6 +6626,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Decayed",
    "regions": [
@@ -6552,6 +6682,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Decayed",
    "regions": [
@@ -6611,6 +6742,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Decayed",
    "regions": [
@@ -6667,6 +6799,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Decayed",
    "regions": [
@@ -6723,6 +6856,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Decayed",
    "regions": [
@@ -6776,6 +6910,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Decayed",
    "regions": [
@@ -6831,6 +6966,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Decayed",
    "regions": [
@@ -6890,6 +7026,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Decayed",
    "regions": [
@@ -6946,6 +7083,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Decayed",
    "regions": [
@@ -7002,6 +7140,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Decayed",
    "regions": [
@@ -7055,6 +7194,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Decayed",
    "regions": [
@@ -7110,6 +7250,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Decayed",
    "regions": [
@@ -7169,6 +7310,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Decayed",
    "regions": [
@@ -7225,6 +7367,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Decayed",
    "regions": [
@@ -7281,6 +7424,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Decayed",
    "regions": [
@@ -7334,6 +7478,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Decayed",
    "regions": [
@@ -7389,6 +7534,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Decayed",
    "regions": [
@@ -7448,6 +7594,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Decayed",
    "regions": [
@@ -7504,6 +7651,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Decayed",
    "regions": [
@@ -7560,6 +7708,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Decayed",
    "regions": [
@@ -7613,6 +7762,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Decayed",
    "regions": [
@@ -7668,6 +7818,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Decayed",
    "regions": [
@@ -7727,6 +7878,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Decayed",
    "regions": [
@@ -7783,6 +7935,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Decayed",
    "regions": [
@@ -7839,6 +7992,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Decayed",
    "regions": [
@@ -7892,6 +8046,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Decayed",
    "regions": [
@@ -7947,6 +8102,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Decayed",
    "regions": [
@@ -8006,6 +8162,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Decayed",
    "regions": [
@@ -8062,6 +8219,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Decayed",
    "regions": [
@@ -8118,6 +8276,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Decayed",
    "regions": [
@@ -8171,6 +8330,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Decayed",
    "regions": [
@@ -8226,6 +8386,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Decayed",
    "regions": [
@@ -8285,6 +8446,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Decayed",
    "regions": [
@@ -8341,6 +8503,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Decayed",
    "regions": [
@@ -8397,6 +8560,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Decayed",
    "regions": [
@@ -8450,6 +8614,7 @@
    "group": "Low-Security Space Relic Sites",
    "secClass": "lowsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Decayed",
    "regions": [
@@ -8505,6 +8670,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Central",
    "regions": [
@@ -8564,6 +8730,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Central",
    "regions": [
@@ -8620,6 +8787,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Central",
    "regions": [
@@ -8676,6 +8844,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Central",
    "regions": [
@@ -8729,6 +8898,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Central",
    "regions": [
@@ -8784,6 +8954,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Central",
    "regions": [
@@ -8843,6 +9014,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Central",
    "regions": [
@@ -8899,6 +9071,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Central",
    "regions": [
@@ -8955,6 +9128,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Central",
    "regions": [
@@ -9008,6 +9182,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Central",
    "regions": [
@@ -9063,6 +9238,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Central",
    "regions": [
@@ -9122,6 +9298,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Central",
    "regions": [
@@ -9178,6 +9355,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Central",
    "regions": [
@@ -9234,6 +9412,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Central",
    "regions": [
@@ -9287,6 +9466,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Central",
    "regions": [
@@ -9342,6 +9522,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Central",
    "regions": [
@@ -9401,6 +9582,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Central",
    "regions": [
@@ -9457,6 +9639,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Central",
    "regions": [
@@ -9513,6 +9696,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Central",
    "regions": [
@@ -9566,6 +9750,7 @@
    "group": "Null-Sec & Wormhole Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Central",
    "regions": [
@@ -9621,6 +9806,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Ruined",
    "regions": [
@@ -9680,6 +9866,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Ruined",
    "regions": [
@@ -9736,6 +9923,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Ruined",
    "regions": [
@@ -9792,6 +9980,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Ruined",
    "regions": [
@@ -9845,6 +10034,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Ruined",
    "regions": [
@@ -9900,6 +10090,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Ruined",
    "regions": [
@@ -9959,6 +10150,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Ruined",
    "regions": [
@@ -10015,6 +10207,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Ruined",
    "regions": [
@@ -10071,6 +10264,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Ruined",
    "regions": [
@@ -10124,6 +10318,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Ruined",
    "regions": [
@@ -10179,6 +10374,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Ruined",
    "regions": [
@@ -10234,6 +10430,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Ruined",
    "regions": [
@@ -10286,6 +10483,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Ruined",
    "regions": [
@@ -10338,6 +10536,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Ruined",
    "regions": [
@@ -10387,6 +10586,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Ruined",
    "regions": [
@@ -10438,6 +10638,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Ruined",
    "regions": [
@@ -10497,6 +10698,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Ruined",
    "regions": [
@@ -10553,6 +10755,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Ruined",
    "regions": [
@@ -10609,6 +10812,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Ruined",
    "regions": [
@@ -10662,6 +10866,7 @@
    "group": "Null-Sec & Wormhole Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Ruined",
    "regions": [
@@ -10717,6 +10922,7 @@
    "group": "Lesser (High-Sec) Ghost Sites",
    "secClass": "highsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Lesser",
    "regions": [
@@ -10746,6 +10952,7 @@
    "group": "Lesser (High-Sec) Ghost Sites",
    "secClass": "highsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Lesser",
    "regions": [
@@ -10779,6 +10986,7 @@
    "group": "Lesser (High-Sec) Ghost Sites",
    "secClass": "highsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Lesser",
    "regions": [
@@ -10807,6 +11015,7 @@
    "group": "Lesser (High-Sec) Ghost Sites",
    "secClass": "highsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Lesser",
    "regions": [
@@ -10835,6 +11044,7 @@
    "group": "Lesser (High-Sec) Ghost Sites",
    "secClass": "highsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Lesser",
    "regions": [
@@ -10868,6 +11078,7 @@
    "group": "Standard (Low-Sec) Ghost Sites",
    "secClass": "lowsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Standard",
    "regions": [
@@ -10907,6 +11118,7 @@
    "group": "Standard (Low-Sec) Ghost Sites",
    "secClass": "lowsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Standard",
    "regions": [
@@ -10943,6 +11155,7 @@
    "group": "Standard (Low-Sec) Ghost Sites",
    "secClass": "lowsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Standard",
    "regions": [
@@ -10979,6 +11192,7 @@
    "group": "Standard (Low-Sec) Ghost Sites",
    "secClass": "lowsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Standard",
    "regions": [
@@ -11012,6 +11226,7 @@
    "group": "Standard (Low-Sec) Ghost Sites",
    "secClass": "lowsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Standard",
    "regions": [
@@ -11047,6 +11262,7 @@
    "group": "Improved (Null-Sec) Ghost Sites",
    "secClass": "nullsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Improved",
    "regions": [
@@ -11081,6 +11297,7 @@
    "group": "Improved (Null-Sec) Ghost Sites",
    "secClass": "nullsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Improved",
    "regions": [
@@ -11117,6 +11334,7 @@
    "group": "Improved (Null-Sec) Ghost Sites",
    "secClass": "nullsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Improved",
    "regions": [
@@ -11153,6 +11371,7 @@
    "group": "Improved (Null-Sec) Ghost Sites",
    "secClass": "nullsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Improved",
    "regions": [
@@ -11186,6 +11405,7 @@
    "group": "Improved (Null-Sec) Ghost Sites",
    "secClass": "nullsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Improved",
    "regions": [
@@ -11221,6 +11441,7 @@
    "group": "Superior (Wormhole) Ghost Sites",
    "secClass": "nullsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Superior",
    "regions": [],
@@ -11275,6 +11496,7 @@
    "group": "Superior (Wormhole) Ghost Sites",
    "secClass": "nullsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Superior",
    "regions": [],
@@ -11329,6 +11551,7 @@
    "group": "Superior (Wormhole) Ghost Sites",
    "secClass": "nullsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Superior",
    "regions": [],
@@ -11383,6 +11606,7 @@
    "group": "Superior (Wormhole) Ghost Sites",
    "secClass": "nullsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Superior",
    "regions": [],
@@ -11437,6 +11661,7 @@
    "group": "Superior (Wormhole) Ghost Sites",
    "secClass": "nullsec",
    "siteType": "other",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Superior",
    "regions": [],
@@ -11491,6 +11716,7 @@
    "group": "Drone Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Other",
    "tier": "Abandoned",
    "regions": [
@@ -11523,6 +11749,7 @@
    "group": "Drone Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Other",
    "tier": "Abandoned",
    "regions": [
@@ -11555,6 +11782,7 @@
    "group": "Drone Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Other",
    "tier": "Abandoned",
    "regions": [
@@ -11587,6 +11815,7 @@
    "group": "Drone Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Other",
    "tier": "Abandoned",
    "regions": [
@@ -11619,6 +11848,7 @@
    "group": "Drone Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Other",
    "tier": "Abandoned",
    "regions": [
@@ -11651,6 +11881,7 @@
    "group": "Drone Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Other",
    "tier": "Abandoned",
    "regions": [
@@ -11683,6 +11914,7 @@
    "group": "Drone Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Other",
    "tier": "Abandoned",
    "regions": [
@@ -11715,6 +11947,7 @@
    "group": "Drone Data Sites",
    "secClass": "nullsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Other",
    "tier": "Abandoned",
    "regions": [
@@ -11747,6 +11980,7 @@
    "group": "Drone Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Rogue Drone",
    "tier": "Ruined",
    "regions": [
@@ -11799,6 +12033,7 @@
    "group": "Drone Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Rogue Drone",
    "tier": "Ruined",
    "regions": [
@@ -11851,6 +12086,7 @@
    "group": "Drone Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Rogue Drone",
    "tier": "Ruined",
    "regions": [
@@ -11899,6 +12135,7 @@
    "group": "Drone Relic Sites",
    "secClass": "nullsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Rogue Drone",
    "tier": "Ruined",
    "regions": [
@@ -11951,6 +12188,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -11972,6 +12210,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -11993,6 +12232,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -12014,6 +12254,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -12035,6 +12276,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -12056,6 +12298,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -12077,6 +12320,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -12098,6 +12342,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -12119,6 +12364,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -12140,6 +12386,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -12161,6 +12408,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -12182,6 +12430,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -12203,6 +12452,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -12224,6 +12474,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -12245,6 +12496,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -12266,6 +12518,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -12287,6 +12540,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -12308,6 +12562,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -12329,6 +12584,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -12350,6 +12606,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -12371,6 +12628,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -12396,6 +12654,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -12421,6 +12680,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -12446,6 +12706,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -12471,6 +12732,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -12496,6 +12758,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -12521,6 +12784,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -12546,6 +12810,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -12571,6 +12836,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -12596,6 +12862,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -12621,6 +12888,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -12646,6 +12914,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -12671,6 +12940,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -12696,6 +12966,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -12721,6 +12992,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -12746,6 +13018,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Local",
    "regions": [
@@ -12771,6 +13044,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Local",
    "regions": [
@@ -12796,6 +13070,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Local",
    "regions": [
@@ -12821,6 +13096,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Local",
    "regions": [
@@ -12846,6 +13122,7 @@
    "group": "High-Security Style Data Sites",
    "secClass": "highsec",
    "siteType": "data",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Local",
    "regions": [
@@ -12871,6 +13148,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -12892,6 +13170,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -12913,6 +13192,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -12934,6 +13214,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -12955,6 +13236,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -12976,6 +13258,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -12997,6 +13280,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -13018,6 +13302,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -13039,6 +13324,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -13060,6 +13346,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -13081,6 +13368,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -13102,6 +13390,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -13123,6 +13412,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -13144,6 +13434,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -13165,6 +13456,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -13186,6 +13478,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -13207,6 +13500,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -13228,6 +13522,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -13249,6 +13544,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -13270,6 +13566,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -13291,6 +13588,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -13312,6 +13610,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -13333,6 +13632,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -13354,6 +13654,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -13375,6 +13676,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -13396,6 +13698,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -13421,6 +13724,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -13446,6 +13750,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -13471,6 +13776,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -13496,6 +13802,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -13521,6 +13828,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -13546,6 +13854,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -13571,6 +13880,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -13596,6 +13906,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -13621,6 +13932,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -13646,6 +13958,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Angel Cartel",
    "tier": "Crumbling",
    "regions": [
@@ -13671,6 +13984,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Blood Raider",
    "tier": "Crumbling",
    "regions": [
@@ -13696,6 +14010,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Guristas",
    "tier": "Crumbling",
    "regions": [
@@ -13721,6 +14036,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sansha",
    "tier": "Crumbling",
    "regions": [
@@ -13746,6 +14062,7 @@
    "group": "High-Security Style Relic Sites",
    "secClass": "highsec",
    "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Serpentis",
    "tier": "Crumbling",
    "regions": [
@@ -13770,7 +14087,8 @@
    "section": "relic",
    "group": "Special",
    "secClass": "lowsec",
-   "siteType": "special",
+   "siteType": "data",
+   "isGhostComponent": true,
    "faction": "AEGIS",
    "tier": "",
    "regions": [
@@ -13856,7 +14174,8 @@
    "section": "relic",
    "group": "Special",
    "secClass": "any",
-   "siteType": "special",
+   "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sleeper",
    "tier": "",
    "regions": [],
@@ -13915,7 +14234,8 @@
    "section": "relic",
    "group": "Sleeper Caches",
    "secClass": "any",
-   "siteType": "cache",
+   "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sleeper",
    "tier": "Limited",
    "regions": [
@@ -14004,7 +14324,8 @@
    "section": "relic",
    "group": "Sleeper Caches",
    "secClass": "any",
-   "siteType": "cache",
+   "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sleeper",
    "tier": "Standard",
    "regions": [
@@ -14084,7 +14405,8 @@
    "section": "relic",
    "group": "Sleeper Caches",
    "secClass": "any",
-   "siteType": "cache",
+   "siteType": "relic",
+   "isGhostComponent": false,
    "faction": "Sleeper",
    "tier": "Superior",
    "regions": [

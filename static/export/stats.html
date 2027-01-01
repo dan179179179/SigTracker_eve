@@ -615,7 +615,7 @@ $('btnQuery').onclick = async ()=>{
     html += `<h3 style="color:var(--accent);margin:14px 0 6px">${group} — ${types.length} types</h3>
       <table><thead><tr><th>Site type</th><th>Possible factions</th><th>Variants</th><th>Containers inside</th></tr></thead><tbody>` +
       // Site name column shows only the type; faction / tier live in tag columns.
-      types.map(s=>`<tr><td>${s.name}${s.restricted_to_region?' <span class="badge b-other">region-restricted</span>':''}</td>
+      types.map(s=>`<tr><td>${s.name}${s.ghost?' <span class="badge b-ghost">Ghost site</span>':''}${s.restricted_to_region?' <span class="badge b-other">region-restricted</span>':''}</td>
         <td>${tags(s.facets)}</td><td>${tags(s.tiers)}</td>
         <td style="color:var(--muted)">${s.cans.map(c=>c.count+'× '+c.name+(c.note?' ('+c.note+')':'')).join(', ')||'—'}</td></tr>`).join('') + '</tbody></table>';
   }

@@ -119,8 +119,10 @@ SEC_LABELS = {"highsec": "High-Sec (≥0.5)", "lowsec": "Low-Sec (0.1–0.4)",
               "j-space": "Wormhole space", "any": "Any"}
 
 KIND_LABELS = {"data": "Data site", "relic": "Relic site",
-               "ghost": "Ghost-site component", "cache": "Sleeper cache",
-               "special": "Special site", "other": "Other site"}
+               "ghost": "Ghost-site component", "cache": "Relic site",
+               "special": "Relic site", "other": "Other site"}
+# Display order of the groups in /api/possible_sites.
+KIND_ORDER = ["data", "relic", "ghost", "other"]
 
 
 def _site_in_region(site, region):
@@ -1024,11 +1026,16 @@ def api_possible_sites():
         facet = next((f for f in bucket if f["name"].lower() == name.lower()), None)
         if facet is None:
             facet = {"name": name, "facets": [], "tiers": [],
-                     "cans": [], "sites": 0,
+                     "cans": [], "sites": 0, "ghost": False,
                      "restricted_to_region": bool(region) and _site_in_region(s, region)
                                             and not s.get("everywhere")}
             bucket.append(facet)
         facet["sites"] += 1
+        # Ghost-site components (Covert Research Facilities, AEGIS Capital
+        # Ship Security Facility) are listed under "Data site" but still get
+        # a "Ghost site" tag so the origin of the site stays visible.
+        if s.get("isGhostComponent"):
+            facet["ghost"] = True
         if s["faction"] and s["faction"] not in facet["facets"]:
             facet["facets"].append(s["faction"])
         if tier and tier not in facet["tiers"]:
@@ -1036,6 +1043,10 @@ def api_possible_sites():
         for c in s["cans"]:
             if not any(c["name"] == e["name"] for e in facet["cans"]):
                 facet["cans"].append(c)
+    # Deterministic group order: Data site, Relic site, then the rest.
+    grouped = dict(sorted(
+        grouped.items(),
+        key=lambda kv: KIND_ORDER.index(kv[0]) if kv[0] in KIND_ORDER else 99))
     # Systems from the "Silent Battleground" sheet so the tracker can flag
     # when the pilot is currently sitting in one of them.
     sb_systems = [{"name": s["name"], "system_id": s.get("system_id")}
