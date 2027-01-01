@@ -72,6 +72,11 @@ Example lines understood automatically:
   <div id="preview" style="margin-top:12px"></div>
 </div>
 
+<div class="panel">
+  <h3>System scan progress <span class="muted-note">(first paste counts the signatures, later pastes mark scanned-down ones; recorded when fully scanned)</span></h3>
+  <div id="scanProgress"><div class="empty">Paste the signature list of the current system to start tracking.</div></div>
+</div>
+
 <div class="grid cols-2">
   <div class="panel">
     <h3>Position on current site</h3>
@@ -183,6 +188,7 @@ async function refreshLocation(manual){
     if (prevSys !== null) voicePromptNewSystem(state.loc.system_name);
   }
   renderLoc();
+  loadCurrentScan();
   log(`Location updated: ${state.loc.system_name || '?'} (${state.loc.region_name || 'J-space'}) [${d.source}]`);
 }
 $('btnRefreshLoc').onclick = ()=>refreshLocation(false);
@@ -299,9 +305,78 @@ async function submit(){
   $('sigPaste').value = '';
   $('preview').innerHTML = '';
   renderSiteTrack();
+  // ---- system scan-progress tracking (paste-by-paste replacement) ----
+  try {
+    const sc = await (await fetch('/api/system_scan', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})).json();
+    if (sc && !sc.error) updateScanProgress(sc);
+  } catch(e){ /* progress panel is best-effort */ }
 }
 $('btnSubmit').onclick = submit;
 $('sigPaste').addEventListener('paste', ()=> setTimeout(preview, 150));
+
+/* ---------- system scan progress (signature replacement tracking) ----------
+   First paste in a system records how many signatures it holds. Each later
+   paste marks the signatures that disappeared from the scan window as
+   scanned-down; when nothing unscanned remains the record is finalised. */
+function esc(t){ return String(t??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function renderScanPanel(scan){
+  const box = $('scanProgress');
+  if (!scan) { box.innerHTML = '<div class="empty">Paste the signature list of the current system to start tracking.</div>'; return; }
+  const sigs = scan.signatures || [];
+  const total = scan.initial_count ?? sigs.length;
+  const scanned = sigs.filter(s=>s.status==='scanned').length;
+  const remaining = scan.remaining_unscanned ?? (total - scanned);
+  const pct = total ? Math.round(100*scanned/total) : 0;
+  const badges = sigs.map(s=>{
+    const cls = ({'Data Site':'data','Relic Site':'relic','Cosmic Anomaly':'cosmic','Ghost Site':'ghost','Wormhole':'other'}[s.type]||'other');
+    const label = [s.code, s.name || s.raw].filter(Boolean).join(' ');
+    return `<span class="badge b-${cls}" style="${s.status==='scanned'?'opacity:.45;text-decoration:line-through':''}" title="${esc(s.kind||'')} ${esc(s.percent||'')} ${esc(s.distance||'')}">${esc(label)}</span>`;
+  }).join(' ');
+  const done = scan.completed
+    ? `<b style="color:var(--good,#7ec97e)">✔ Fully scanned down</b> at ${new Date((scan.completed_ts||scan.updated_ts)*1000).toLocaleTimeString()}`
+    : `${remaining} unscanned left`;
+  box.innerHTML = `
+    <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">
+      <b>${esc(scan.system_name || scan.system_id || '?')}</b>
+      <span class="hint">${esc(scan.region_name||'')} · initial count <b>${total}</b> · pastes <b>${scan.total_pastes}</b> · scanned <b>${scanned}/${total}</b></span>
+      <span class="grow"></span><span>${done}</span>
+    </div>
+    <div style="background:rgba(255,255,255,.08);border-radius:6px;height:10px;margin:8px 0;overflow:hidden">
+      <div style="width:${pct}%;height:100%;background:var(--gold,#d4a94c);transition:width .3s"></div>
+    </div>
+    <div>${badges || '<i class="hint">no signatures recorded</i>'}</div>`;
+}
+
+function updateScanProgress(sc){
+  renderScanPanel(sc);
+  const total = sc.initial_count ?? (sc.signatures||[]).length;
+  if (sc.replaced && sc.replaced.length)
+    log(`Scan progress ${sc.system_name}: ${sc.replaced.length} signature(s) scanned down (${sc.remaining_unscanned}/${total} still unscanned).`);
+  if (sc.added && sc.added.length)
+    log(`Scan progress ${sc.system_name}: ${sc.added.length} new signature(s) appeared (${sc.added.join(', ')}).`);
+  if (sc.just_completed){
+    const types = {};
+    (sc.signatures||[]).forEach(s=>{ types[s.type]=(types[s.type]||0)+1; });
+    const tTxt = Object.entries(types).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(', ');
+    log(`<b>System ${esc(sc.system_name)} fully scanned down:</b> ${total} signatures recorded — ${esc(tTxt)}.`);
+    speak(`System ${sc.system_name} fully scanned. ${total} signatures recorded.`);
+  } else if (!sc.completed) {
+    speak(`${sc.remaining_unscanned} signatures still unscanned in ${sc.system_name}.`);
+  }
+}
+
+async function loadCurrentScan(){
+  const L = state.loc;
+  const p = new URLSearchParams();
+  if (L.system_id) p.set('system_id', L.system_id);
+  else if (L.system_name) p.set('system', L.system_name);
+  if (!p.toString()) return;
+  try {
+    const d = await (await fetch('/api/system_scan/current?'+p)).json();
+    renderScanPanel(d.scan);
+  } catch(e){}
+}
 
 /* ---------- position-on-site tracking ---------- */
 function renderSiteTrack(){
@@ -331,5 +406,6 @@ fetch('/api/reference').then(r=>r.json()).then(d=>{
 });
 refreshLocation(false);
 renderSiteTrack();
+loadCurrentScan();
 </script>
 {% endblock %}

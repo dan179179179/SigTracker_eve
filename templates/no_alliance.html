@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Alliance required — EVE Exploration Stats{% endblock %}
+{% block content %}
+<h1>Alliance membership required</h1>
+<div class="panel">
+  <p>This site is limited to members of
+     <b>{{ required_alliance }}</b>.</p>
+  {% if character and character.name %}
+  <p style="color:var(--muted)">Identified as <b>{{ character.name }}</b>
+     — alliance: <b>{{ character.alliance_name or 'none' }}</b>.</p>
+  {% else %}
+  <p style="color:var(--muted)">No character identified.</p>
+  {% endif %}
+  <a class="btn" href="/auth/logout">Log out</a>
+  <a class="btn" href="/">← Back home</a>
+</div>
+{% endblock %}

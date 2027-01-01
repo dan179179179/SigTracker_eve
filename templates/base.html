@@ -22,6 +22,9 @@
   <a class="link {{ 'active' if request.path == '/' }}" href="/">Home</a>
   <a class="link {{ 'active' if request.path == '/tracker' }}" href="/tracker">Tracker</a>
   <a class="link {{ 'active' if request.path == '/stats' }}" href="/stats">Statistics</a>
+  {% if is_admin %}
+  <a class="link admin {{ 'active' if request.path == '/admin' }}" href="/admin">🛡 Admin</a>
+  {% endif %}
   <span class="spacer"></span>
   {% if logged_in %}
     <div class="charbox">
