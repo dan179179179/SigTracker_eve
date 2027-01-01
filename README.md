@@ -34,6 +34,16 @@ A web app for collecting statistics on EVE Online exploration sites.
   sites — the tracker flags you when you enter one of those systems.
 
 ## Setup
+
+### One-command launch
+```bash
+./launch.sh
+```
+`launch.sh` runs every step below automatically (git pull → pip install →
+build_sites.py → app.py). Override the interpreter with `PYTHON=... ./launch.sh`
+or the port with `PORT=8080 ./launch.sh`.
+
+### Manual steps
 ```bash
 cd  _PRG
 cd SigTracker_eve
@@ -50,6 +60,7 @@ only attaches observations to your character and pre-fills your current
 system from ESI.
 
 ## Layout
+- `launch.sh` – one-command launcher (runs all Setup steps and starts the app)
 - `app.py` – Flask server (character-name auth via ESI, parse/classify, stats API)
 - `build_sites.py` – spreadsheet → JSON converter
 - `templates/` – index, login, tracker, stats pages
