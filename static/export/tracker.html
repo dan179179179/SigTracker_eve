@@ -1,0 +1,789 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1220">
+<title>Site Tracker — EVE Exploration Stats</title>
+<style>
+/* ============================================================
+   EXPLO·STATS — EVE Exploration Site Statistics
+   Global stylesheet (dark, EVE-inspired capsuleer HUD)
+
+   NOTE: app.py inlines this file into every rendered page
+   (<style> tag injected via the `style_tag` template variable),
+   so pages can never appear as unstyled raw HTML. The external
+   /static/style.css link is kept as a fallback for static copies.
+   ============================================================ */
+
+:root {
+  --bg:        #0a1220;
+  --bg2:       #0d1727;
+  --panel:     #131f33;
+  --panel2:    #1b2a44;
+  --border:    #263a5e;
+  --border-soft: rgba(38, 58, 94, .6);
+  --text:      #dce6f5;
+  --muted:     #8fa3c2;
+  --accent:    #4ea1ff;
+  --accent-2:  #2563eb;
+  --gold:      #f0c869;
+  --green:     #4ade80;
+  --red:       #e57373;
+  --orange:    #e5b567;
+  --violet:    #c99bff;
+  --radius:    12px;
+  --shadow:    0 6px 24px rgba(0, 0, 0, .42);
+  --glow:      0 0 0 1px rgba(78, 161, 255, .18), 0 0 18px rgba(37, 99, 235, .18);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 560px at 85% -12%, rgba(37, 99, 235, .20), transparent 60%),
+    radial-gradient(900px 460px at 4% 112%, rgba(240, 200, 105, .08), transparent 60%),
+    linear-gradient(rgba(143, 163, 194, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 163, 194, .035) 1px, transparent 1px),
+    var(--bg);
+  background-size: auto, auto, 44px 44px, 44px 44px, auto;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection { background: rgba(78, 161, 255, .35); }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 22px 52px;
+}
+
+/* ---------- typography ---------- */
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  margin: 6px 0 8px;
+  padding-bottom: 10px;
+  position: relative;
+  background: linear-gradient(90deg, var(--text), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h1::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 120px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+h2 {
+  font-size: 20px;
+  margin: 32px 0 12px;
+  color: var(--text);
+  letter-spacing: .3px;
+}
+h3 {
+  font-size: 14px;
+  margin: 0 0 12px;
+  color: var(--accent);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h3::before {
+  content: "";
+  width: 4px; height: 15px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 8px rgba(78, 161, 255, .6);
+  flex: none;
+}
+p.sub { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+p  { margin: 0 0 10px; }
+a  { color: var(--accent); text-decoration: none; }
+a:hover { color: #7dbcff; text-decoration: underline; }
+code, pre {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+}
+kbd, .kbd {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--gold);
+}
+.hint { color: var(--muted); font-size: 12.5px; }
+ul { padding-left: 20px; }
+li { margin: 3px 0; }
+
+/* ---------- navigation ---------- */
+header.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 11px 22px;
+  background: rgba(10, 18, 32, .88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 18px rgba(0, 0, 0, .45);
+}
+.brand {
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 16px;
+  color: var(--gold);
+  margin-right: 16px;
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(240, 200, 105, .35);
+}
+header.nav .link {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: background .15s, color .15s, border-color .15s;
+}
+header.nav .link:hover {
+  background: var(--panel2);
+  color: var(--text);
+  text-decoration: none;
+}
+header.nav .link.active {
+  background: rgba(37, 99, 235, .16);
+  border-color: rgba(78, 161, 255, .45);
+  color: var(--accent);
+  font-weight: 600;
+}
+header.nav .spacer { flex: 1; }
+.charbox {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.35;
+  text-align: right;
+  padding: 4px 14px;
+  border-right: 1px solid var(--border);
+  margin-right: 8px;
+}
+.charbox b { color: var(--text); font-size: 13.5px; }
+
+footer {
+  padding: 18px 22px 26px;
+  text-align: center;
+  color: #5f7398;
+  font-size: 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+/* ---------- panels & grids ---------- */
+.panel {
+  background:
+    linear-gradient(180deg, rgba(78, 161, 255, .045), transparent 90px),
+    linear-gradient(180deg, var(--panel), var(--bg2));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 17px 19px;
+  box-shadow: var(--shadow);
+  transition: border-color .18s, box-shadow .18s;
+}
+.panel:hover { border-color: #33507f; }
+.grid { display: grid; gap: 16px; }
+.cols-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.cols-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+.statcard { text-align: center; padding: 22px 14px; position: relative; overflow: hidden; }
+.statcard::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: .55;
+}
+.statcard .num {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 20px rgba(240, 200, 105, .3);
+}
+.statcard .lbl { color: var(--muted); font-size: 12.5px; margin-top: 7px; letter-spacing: .3px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  background: linear-gradient(180deg, var(--panel2), #16233a);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 17px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter .15s, transform .05s, background .15s, box-shadow .15s;
+}
+.btn:hover {
+  filter: brightness(1.2);
+  text-decoration: none;
+  box-shadow: var(--glow);
+}
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary {
+  background: linear-gradient(180deg, var(--accent-2), #1d4fbf);
+  border-color: #2f6ae0;
+  color: #fff;
+  font-weight: 600;
+}
+.btn.gold {
+  background: linear-gradient(180deg, #8a6d2b, #6b5320);
+  border-color: #a8842f;
+  color: #ffe9b0;
+  font-weight: 600;
+}
+.btn.small { padding: 5px 11px; font-size: 12.5px; }
+
+/* ---------- forms / inputs ---------- */
+input[type=text], input[type=number], input[type=password], select, textarea {
+  width: 100%;
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:hover, select:hover, textarea:hover { border-color: #33507f; }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(78, 161, 255, .16);
+}
+input::placeholder, textarea::placeholder { color: #5f7398; }
+label { font-size: 13.5px; color: var(--muted); }
+label.f { display: block; margin: 8px 0 4px; font-size: 12px; color: var(--muted);
+          letter-spacing: .5px; text-transform: uppercase; font-weight: 600; }
+input[type=checkbox] { accent-color: var(--accent); width: auto; }
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+         linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+         background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+         background-size: 5px 5px;
+         background-repeat: no-repeat; }
+
+textarea.paste {
+  min-height: 170px;
+  resize: vertical;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+/* ---------- tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+thead th {
+  text-align: left;
+  padding: 8px 10px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  background: rgba(27, 42, 68, .65);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: rgba(27, 42, 68, .22); }
+tbody tr:hover { background: rgba(78, 161, 255, .07); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- layout utilities ---------- */
+.mt-0   { margin-top: 0; }
+.mt-16  { margin-top: 16px; }
+.mb-12  { margin-bottom: 12px; }
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.row.end { align-items: flex-end; }
+.grow { flex: 1; }
+.scroll-y { overflow-y: auto; overscroll-behavior: contain; }
+.h-sm { max-height: 260px; }
+.h-md { max-height: 320px; }
+.h-lg { max-height: 420px; }
+.f-small { font-size: 13px; }
+.muted-note {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.panel + .panel,
+.grid + .grid,
+.grid + .panel,
+.panel + .grid { margin-top: 16px; }
+
+/* ---------- badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.b-data   { background: rgba(37, 99, 235, .18);  color: #7dbcff; border-color: rgba(78, 161, 255, .4); }
+.b-relic  { background: rgba(168, 85, 247, .16); color: var(--violet); border-color: rgba(168, 85, 247, .4); }
+.b-cosmic { background: rgba(240, 200, 105, .14);color: var(--gold); border-color: rgba(240, 200, 105, .4); }
+.b-ghost  { background: rgba(148, 163, 184, .14);color: #b6c4da; border-color: rgba(148, 163, 184, .35); }
+.b-other  { background: rgba(143, 163, 194, .12);color: var(--muted); border-color: var(--border); }
+.b-sec-hi { background: rgba(74, 222, 128, .14); color: var(--green); border-color: rgba(74, 222, 128, .4); }
+.b-sec-lo { background: rgba(240, 200, 105, .14);color: var(--gold); border-color: rgba(240, 200, 105, .4); }
+.b-sec-nu { background: rgba(229, 115, 115, .14);color: var(--red); border-color: rgba(229, 115, 115, .4); }
+.b-sec-wh { background: rgba(168, 85, 247, .16); color: var(--violet); border-color: rgba(168, 85, 247, .4); }
+
+/* ---------- tracker specifics ---------- */
+.loc-chip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.loc-chip .item { color: var(--muted); }
+.loc-chip .item b { color: var(--text); }
+.loc-chip .badge { margin-left: 4px; }
+
+.log-entry {
+  border-left: 3px solid var(--accent-2);
+  background: rgba(27, 42, 68, .35);
+  border-radius: 0 8px 8px 0;
+  padding: 7px 12px;
+  margin: 6px 0;
+  font-size: 13px;
+}
+.log-entry .t { color: var(--muted); font-size: 11.5px; font-family: ui-monospace, Consolas, monospace; }
+
+#voiceBanner {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, rgba(240, 200, 105, .16), rgba(240, 200, 105, .04));
+  border: 1px solid rgba(240, 200, 105, .45);
+  border-radius: var(--radius);
+  color: var(--gold);
+  font-size: 14px;
+  animation: fadeSlide .35s ease-out;
+}
+#voiceBanner .icon { font-size: 18px; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.error {
+  color: var(--red);
+  background: rgba(229, 115, 115, .1);
+  border: 1px solid rgba(229, 115, 115, .35);
+  border-radius: 8px;
+  padding: 9px 13px;
+  margin: 10px 0;
+  font-size: 13.5px;
+}
+
+details summary { color: var(--muted); cursor: pointer; }
+details[open] summary { color: var(--accent); margin-bottom: 4px; }
+
+/* login page */
+.login-panel { max-width: 520px; }
+.login-panel form input { margin-bottom: 12px; }
+
+/* warning panel (tracker, not-logged-in notice) */
+.panel.warn {
+  border-color: rgba(240, 200, 105, .45);
+  background:
+    linear-gradient(180deg, rgba(240, 200, 105, .07), transparent 70%),
+    linear-gradient(180deg, var(--panel), var(--bg2));
+}
+
+/* progress bars (statistics page) */
+.bar-track {
+  flex: 1;
+  background: var(--panel2);
+  border: 1px solid var(--border-soft);
+  border-radius: 5px;
+  height: 14px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  box-shadow: 0 0 10px rgba(78, 161, 255, .45);
+  transition: width .5s ease-out;
+}
+.type-row { display: flex; align-items: center; gap: 10px; margin: 5px 0; }
+.type-row .name { flex: 0 0 min(320px, 46%); font-size: 12.5px; color: var(--muted);
+                  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.type-row .cnt { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums;
+                 min-width: 2ch; text-align: right; }
+
+/* empty-state hint */
+.empty {
+  color: var(--muted);
+  font-style: italic;
+  padding: 14px 6px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: rgba(27, 42, 68, .18);
+}
+
+/* scrollbars (WebKit) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--panel2); border-radius: 6px; border: 2px solid var(--bg2); }
+::-webkit-scrollbar-thumb:hover { background: #2a4066; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 720px) {
+  header.nav { padding: 10px 14px; }
+  .charbox { display: none; }
+  main { padding: 18px 14px 40px; }
+  h1 { font-size: 22px; }
+  .statcard .num { font-size: 27px; }
+  .type-row .name { flex-basis: 42%; }
+}
+
+</style>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav">
+  <span class="brand">⛏ EXPLO·STATS</span>
+  <a class="link " href="/">Home</a>
+  <a class="link active" href="/tracker">Tracker</a>
+  <a class="link " href="/stats">Statistics</a>
+  <span class="spacer"></span>
+  
+    <a class="btn primary small" href="/auth/login">Identify by character name</a>
+  
+</header>
+<main>
+
+<h1>Exploration Tracker</h1>
+<p class="sub">Paste signatures from the in-game scan window. The tracker records your location on each site and speaks a reminder when you enter a new system.</p>
+
+
+<div class="panel warn mb-12">
+  You are browsing without identification. <a class="btn primary small" href="/auth/login">Identify by character name</a>
+  to attach observations to your character, ship, corporation &amp; alliance. Manual location entry is available below.
+</div>
+
+
+<div id="voiceBanner"><span class="icon">🔊</span><span id="voiceMsg"></span></div>
+
+<div class="grid cols-2">
+  <div class="panel">
+    <h3>Capsuleer status</h3>
+    <div class="loc-chip" id="locChips">
+      <div class="item">System: <b id="locSystem">unknown</b> <span class="badge" id="locSec"></span></div>
+      <div class="item">Region: <b id="locRegion">—</b></div>
+      <div class="item">Ship: <b id="locShip">—</b></div>
+      <div class="item">Corp: <b>—</b></div>
+      <div class="item">Alliance: <b>—</b></div>
+    </div>
+    <div class="row" style="gap:8px">
+      <label class="f-small" style="color:var(--muted)"><input type="checkbox" id="autoPoll" checked> Auto-poll ESI location (every 30 s)</label>
+      <span class="grow"></span>
+      <button class="btn small" id="btnRefreshLoc">Refresh now</button>
+    </div>
+    <details style="margin-top:10px">
+      <summary class="f-small" style="cursor:pointer;color:var(--muted)">Manual override (if ESI scopes unavailable)</summary>
+      <div class="grid cols-2" style="margin-top:8px">
+        <div><label class="f">System name / id</label><input type="text" id="manSystem" placeholder="e.g. Old Man Star or 30005112"></div>
+        <div><label class="f">Security status (-1.0 … 1.0, blank = W-space)</label><input type="number" id="manSec" step="0.01" min="-1" max="1" placeholder="0.4"></div>
+        <div><label class="f">Region</label><input type="text" id="manRegion" list="regionList" placeholder="Curse"><datalist id="regionList"></datalist></div>
+        <div><label class="f">Ship (type name or id)</label><input type="text" id="manShip" placeholder="Manticore"></div>
+      </div>
+      <button class="btn small" id="btnManual" style="margin-top:8px">Apply manual location</button>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h3>Sites possible here <span class="muted-note">(from repository table, by region + security)</span></h3>
+    <div id="possibleSites" class="scroll-y h-sm f-small">
+      Set a location first.
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Paste signatures from in-game scan window</h3>
+  <textarea class="paste" id="sigPaste" placeholder="Select all rows in the EVE scan window (or overview), copy (Ctrl+C) and paste here (Ctrl+V)…
+
+Example lines understood automatically:
+  D 22km   Data Site - Local Guristas Data Terminal
+  R 1.4km  Relic Site - Crumbling Angel Cartel Antiquated Outpost
+  Cosmic Anomaly - Serpentis Shipyard
+  Wormhole (L1) to K-space"></textarea>
+  <div class="row" style="margin-top:10px">
+    <label class="f" style="margin:0">Unscanned signatures remaining:
+      <input type="number" id="unscannedCount" min="0" value="0" style="width:80px;display:inline-block">
+    </label>
+    <span class="hint">These will appear as <b>cosmic anomalies</b> later.</span>
+    <span class="grow"></span>
+    <button class="btn gold" id="btnSubmit">Record observation</button>
+    <button class="btn" id="btnPreview">Preview classification</button>
+  </div>
+  <div id="preview" style="margin-top:12px"></div>
+</div>
+
+<div class="grid cols-2">
+  <div class="panel">
+    <h3>Position on current site</h3>
+    <p class="hint">Each recorded observation stores where you were (system + signature set). The timeline below shows how the site contents changed while you worked through it.</p>
+    <div id="siteTrack"></div>
+  </div>
+  <div class="panel">
+    <h3>Session log</h3>
+    <div id="log" class="scroll-y h-md"></div>
+  </div>
+</div>
+
+</main>
+<footer>EVE Online and all related material are property of CCP hf. This is a fan-made statistics tool.</footer>
+
+<script>
+const state = {
+  sessionId: null,
+  loc: { system_id:null, system_name:null, security_status:null,
+         region_name:null, is_wormhole:false, ship_type_name:null },
+  lastSystem: null,
+};
+const $ = id => document.getElementById(id);
+
+function secBadge(sec, wh){
+  const el = $('locSec');
+  if (wh || sec === null || sec === undefined) { el.textContent='W-space'; el.className='badge b-sec-wh'; return; }
+  el.textContent = sec.toFixed(2);
+  el.className = 'badge ' + (sec >= 0.5 ? 'b-sec-hi' : sec > 0 ? 'b-sec-lo' : 'b-sec-nu');
+}
+
+function renderLoc(){
+  const L = state.loc;
+  $('locSystem').textContent = L.system_name || (L.system_id ?? 'unknown');
+  $('locRegion').textContent = L.region_name || (L.is_wormhole ? 'Wormhole space' : '—');
+  $('locShip').textContent = L.ship_type_name || '—';
+  secBadge(L.security_status, L.is_wormhole);
+  loadPossible();
+}
+
+/* ---------- voice advice (Web Speech API) ---------- */
+let voiceOn = true;
+function speak(text){
+  if (!voiceOn || !('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 1.03; u.pitch = 0.95;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+function voicePromptNewSystem(sysName){
+  const msg = `You have entered ${sysName || 'a new system'}. Please paste the current number of signatures from your scan window.`;
+  $('voiceBanner').style.display = 'flex';
+  $('voiceMsg').textContent = '🗣 ' + msg;
+  speak(msg);
+  setTimeout(()=>{ $('voiceBanner').style.display='none'; }, 15000);
+}
+
+/* ---------- location ---------- */
+async function refreshLocation(manual){
+  const body = {};
+  if (manual) {
+    const sid = $('manSystem').value.trim();
+    if (sid) {
+      if (/^\d+$/.test(sid)) body.system_id = parseInt(sid);
+      else body.system_name = sid;
+    }
+    if ($('manSec').value !== '') body.security_status = parseFloat($('manSec').value);
+    if ($('manRegion').value.trim()) body.region_name = $('manRegion').value.trim();
+    if ($('manShip').value.trim()) body.ship_type_name = $('manShip').value.trim();
+  }
+  const r = await fetch('/api/location', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  const d = await r.json();
+  // merge manual fields over ESI result when ESI gave nothing
+  const prevSys = state.lastSystem;
+  state.loc = Object.assign({
+    system_id: d.system_id ?? null,
+    system_name: d.system_name || (manual ? $('manSystem').value : null),
+    security_status: (d.security_status === null || d.security_status === undefined)
+        ? (manual && $('manSec').value !== '' ? parseFloat($('manSec').value) : null)
+        : d.security_status,
+    region_name: d.region_name || (manual ? $('manRegion').value : null),
+    is_wormhole: !!d.is_wormhole,
+    ship_type_name: d.ship_type_name || (manual ? $('manShip').value : null),
+  });
+  if (state.loc.security_status === null && !$('manSec').value && !d.is_wormhole && d.system_name) {
+    // unknown but k-space-ish: leave null → treated as any
+  }
+  const key = state.loc.system_name || state.loc.system_id;
+  if (key && key !== prevSys) {
+    state.lastSystem = key;
+    if (prevSys !== null) voicePromptNewSystem(state.loc.system_name);
+  }
+  renderLoc();
+  log(`Location updated: ${state.loc.system_name || '?'} (${state.loc.region_name || 'J-space'}) [${d.source}]`);
+}
+$('btnRefreshLoc').onclick = ()=>refreshLocation(false);
+$('btnManual').onclick = ()=>refreshLocation(true);
+setInterval(()=>{ if ($('autoPoll').checked) refreshLocation(false); }, 30000);
+
+/* ---------- possible sites for current location ---------- */
+async function loadPossible(){
+  const L = state.loc;
+  const p = new URLSearchParams();
+  if (L.region_name) p.set('region', L.region_name);
+  if (L.security_status !== null && L.security_status !== undefined) p.set('security', L.security_status);
+  if (L.is_wormhole) p.set('wormhole','1');
+  if (!p.toString()) { $('possibleSites').textContent = 'Set a location first.'; return; }
+  const d = await (await fetch('/api/possible_sites?'+p)).json();
+  let html = '';
+  for (const [group, sites] of Object.entries(d.groups)) {
+    html += `<div style="margin-bottom:8px"><b>${group}</b> (${sites.length})</div><ul style="margin:0 0 10px;padding-left:18px">`;
+    html += sites.slice(0,12).map(s=>`<li>${s.name}${s.tier?` <span class="badge b-other">${s.tier}</span>`:''}</li>`).join('');
+    if (sites.length > 12) html += `<li style="color:var(--muted)">…and ${sites.length-12} more</li>`;
+    html += '</ul>';
+  }
+  $('possibleSites').innerHTML = html || '<div class="empty">No matching sites in the table.</div>';
+}
+
+/* ---------- paste & classify ---------- */
+async function preview(){
+  const text = $('sigPaste').value;
+  if (!text.trim()) return;
+  const d = await (await fetch('/api/parse', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text})})).json();
+  const cls = t => ({'Data Site':'data','Relic Site':'relic','Cosmic Anomaly':'cosmic','Ghost Site':'ghost'}[t] || 'other');
+  let html = `<table><thead><tr><th>Signature</th><th>Classified as</th></tr></thead><tbody>` +
+    (d.signatures.length ? d.signatures.map(s=>`<tr><td>${s.raw}</td><td><span class="badge b-${cls(s.type)}">${s.type}</span></td></tr>`).join('')
+                         : '<tr><td colspan="2"><div class="empty">Nothing recognised in the pasted text.</div></td></tr>') +
+    `</tbody></table><p class="hint">Parsed ${d.summary.total} signatures` +
+    Object.entries(d.summary).filter(([k])=>k!=='total').map(([k,v])=>` · ${k}: <b>${v}</b>`).join('') + '</p>';
+  $('preview').innerHTML = html;
+  return d;
+}
+$('btnPreview').onclick = preview;
+
+async function submit(){
+  const text = $('sigPaste').value;
+  if (!text.trim()) { alert('Paste the scan-window contents first.'); return; }
+  if (!state.sessionId) {
+    const s = await (await fetch('/api/session/start', {method:'POST'})).json();
+    state.sessionId = s.session_id;
+  }
+  const payload = {
+    session_id: state.sessionId,
+    text,
+    unscanned: parseInt($('unscannedCount').value || '0'),
+    system_id: state.loc.system_id, system_name: state.loc.system_name,
+    security_status: state.loc.security_status, region_name: state.loc.region_name,
+    is_wormhole: state.loc.is_wormhole, ship_type_name: state.loc.ship_type_name,
+  };
+  const d = await (await fetch('/api/observation', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})).json();
+  const c = d.counts;
+  log(`Recorded observation #${d.observation_id}: data=${c['Data Site']||0} relic=${c['Relic Site']||0} cosmic-unscanned=${payload.unscanned}`);
+  speak(`Observation saved. ${c['Data Site']||0} data sites, ${c['Relic Site']||0} relic sites.`);
+  $('sigPaste').value = '';
+  $('preview').innerHTML = '';
+  renderSiteTrack();
+}
+$('btnSubmit').onclick = submit;
+$('sigPaste').addEventListener('paste', ()=> setTimeout(preview, 150));
+
+/* ---------- position-on-site tracking ---------- */
+function renderSiteTrack(){
+  fetch('/api/stats').then(r=>r.json()).then(d=>{
+    const mine = d.recent.filter(o => !o.system_name || o.system_name === state.loc.system_name);
+    const rows = (mine.length?mine:d.recent).slice(0,10).map(o=>{
+      let sigs=[]; try{sigs=JSON.parse(o.detail||'[]')}catch(e){}
+      return `<div class="log-entry"><span class="t">${new Date(o.ts*1000).toLocaleTimeString()} · ${o.system_name||'?'} · ${o.ship_type_name||'ship?'}</span><br>
+        ${sigs.length} signatures: ${sigs.map(s=>`<span class="badge b-${({'Data Site':'data','Relic Site':'relic','Cosmic Anomaly':'cosmic','Ghost Site':'ghost'}[s.type]||'other')}">${s.raw}</span>`).join(' ') || '<i>none</i>'}</div>`;
+    }).join('');
+    $('siteTrack').innerHTML = rows || '<div class="empty">No observations yet for this system.</div>';
+  });
+}
+
+function log(msg){
+  const el = document.createElement('div');
+  el.className = 'log-entry';
+  el.innerHTML = `<span class="t">${new Date().toLocaleTimeString()}</span> ${msg}`;
+  $('log').prepend(el);
+}
+
+/* ---------- init ---------- */
+fetch('/api/reference').then(r=>r.json()).then(d=>{
+  $('regionList').innerHTML = d.regions.filter(r=>!r.startsWith('Class')&&!r.startsWith('All')).map(r=>`<option>${r}</option>`).join('');
+});
+refreshLocation(false);
+renderSiteTrack();
+</script>
+
+</body>
+</html>
