@@ -97,6 +97,11 @@ if not os.path.exists(SITES_FILE):
 with open(SITES_FILE, encoding="utf-8") as fh:
     SITE_DB = json.load(fh)
 
+# Sites that are not tied to a region but to one individual wormhole system
+# (the spreadsheet lists them on the "Silent Battleground" sheet).
+BATTLEGROUND_SYSTEMS = {s["name"].upper(): s
+                        for s in SITE_DB.get("silentBattlegroundSystems", [])}
+
 
 def sec_bucket(sec_status):
     """Map a numeric security status to a bucket used by the sheet sections."""
@@ -114,23 +119,40 @@ SEC_LABELS = {"highsec": "High-Sec (≥0.5)", "lowsec": "Low-Sec (0.1–0.4)",
               "j-space": "Wormhole space", "any": "Any"}
 
 KIND_LABELS = {"data": "Data site", "relic": "Relic site",
-               "ghost": "Ghost-site component", "other": "Special site"}
+               "ghost": "Ghost-site component", "cache": "Sleeper cache",
+               "special": "Special site", "other": "Other site"}
+
+
+def _site_in_region(site, region):
+    """Does this spreadsheet row list the given region / wormhole system?"""
+    if site.get("everywhere"):
+        return True
+    needle = region.strip().lower()
+    if any(needle == r.strip().lower() for r in site.get("regions", [])):
+        return True
+    if any(needle == w.strip().lower() for w in site.get("wormholes", [])):
+        return True
+    # tolerate the legacy "All Low-Security"-style catch-all entries
+    return any("all low-security" in r.lower() for r in site.get("regions", []))
 
 
 def possible_sites(region=None, sec_status=None, is_wormhole=False):
-    """Return sites that may appear for the given region + security status."""
+    """Return sites that may appear for the given region + security status.
+
+    The reworked spreadsheet stores the security class per row ("security"
+    column) and lists wormhole systems explicitly instead of the old
+    "Class N WH Space" placeholders, so both are matched here.
+    """
     bucket = "wormhole" if is_wormhole else sec_bucket(sec_status)
     out = []
     for s in SITE_DB["sites"]:
         sc = s["secClass"]
-        regions = s["regions"]
-        region_match = True
         if region:
-            region_match = (region in regions or
-                            any("All Low-Security" in r for r in regions))
+            if not _site_in_region(s, region):
+                continue
         if is_wormhole:
-            sec_match = sc in ("wormhole", "nullsec", "any") or \
-                any(r.startswith("Class") or r == "J-space" for r in regions)
+            sec_match = (sc in ("wormhole", "nullsec", "any")
+                         or bool(s.get("wormholes")) or s.get("everywhere"))
         elif bucket == "nullsec":
             sec_match = sc in ("nullsec", "any")
         elif bucket == "lowsec":
@@ -139,7 +161,7 @@ def possible_sites(region=None, sec_status=None, is_wormhole=False):
             sec_match = sc in ("highsec", "any")
         else:
             sec_match = True
-        if region_match and sec_match:
+        if sec_match:
             out.append(s)
     return out
 
