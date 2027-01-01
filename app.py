@@ -1044,15 +1044,21 @@ def api_possible_sites():
     system = request.args.get("system")
     sec_status = float(sec) if sec not in (None, "", "null") else None
     sites = possible_sites(region or None, sec_status, wh, system or None)
-    # Group by site *type* only: the display name never mentions the faction
-    # or tier (e.g. "Local Angel Cartel Mainframe" -> "Mainframe"); instead
-    # every faction that can produce a site of that type is attached as a
-    # tag ("facets").  When several tiers of the same base site are possible
-    # (Lesser/Standard/Improved/... Covert Research Facility) they collapse
-    # into one entry whose tags list the possible variants.
+    # ------------------------------------------------------------------
+    # What the front-end shows: one card per *site type*, grouped into the
+    # two real exploration categories, listing only the factions whose
+    # versions of that site can spawn here.
+    #   * Special / timer sites (Silent Battleground, the Sleeper Caches)
+    #     and ghost-site components (Covert Research Facilities, the AEGIS
+    #     Capital Ship Security Facility) are folded into relic / data —
+    #     there is no separate "special" or "ghost" group any more.
+    #   * Tier prefixes ("Local", "Lesser", ...) are stripped from the name;
+    #     the tiers survive only as the faction label's tooltip/title.
+    # ------------------------------------------------------------------
     grouped = {}
     for s in sites:
-        key = KIND_LABELS.get(s["siteType"], s["siteType"])
+        kind = normalise_site(dict(s))["siteType"]
+        key = KIND_LABELS.get(kind, kind)
         bucket = grouped.setdefault(key, [])
         name = s["name"]
         tier = s["tier"] or ""
@@ -1075,18 +1081,23 @@ def api_possible_sites():
                                             and not s.get("everywhere")}
             bucket.append(facet)
         facet["sites"] += 1
-        # Ghost-site components (Covert Research Facilities, AEGIS Capital
-        # Ship Security Facility) are listed under "Data site" but still get
-        # a "Ghost site" tag so the origin of the site stays visible.
+        # Ghost-site components stay tagged so their origin is still visible,
+        # but they live inside the "Data site" group.
         if s.get("isGhostComponent"):
             facet["ghost"] = True
-        if s["faction"] and s["faction"] not in facet["facets"]:
-            facet["facets"].append(s["faction"])
+        if faction and faction not in facet["facets"]:
+            facet["facets"].append(faction)
         if tier and tier not in facet["tiers"]:
             facet["tiers"].append(tier)
         for c in s["cans"]:
             if not any(c["name"] == e["name"] for e in facet["cans"]):
                 facet["cans"].append(c)
+    # The UI only lists which factions can spawn a site type, so the faction
+    # list is sorted alphabetically and the tier variants are kept purely as
+    # tooltip hints (no separate "variants" column any more).
+    for bucket in grouped.values():
+        for facet in bucket:
+            facet["facets"] = sorted(facet["facets"], key=str.lower)
     # Deterministic group order: Data site, Relic site, then the rest.
     grouped = dict(sorted(
         grouped.items(),
