@@ -722,6 +722,9 @@ async function loadPossible(){
   if (L.region_name) p.set('region', L.region_name);
   if (L.security_status !== null && L.security_status !== undefined) p.set('security', L.security_status);
   if (L.is_wormhole) p.set('wormhole','1');
+  // Pass the current system so system-restricted sites (Silent Battleground)
+  // only show up when actually inside one of the sheet's systems.
+  if (L.system_name) p.set('system', L.system_name);
   if (!p.toString()) { $('possibleSites').textContent = 'Set a location first.'; return; }
   const d = await (await fetch('/api/possible_sites?'+p)).json();
   if (Array.isArray(d.silentBattlegroundSystems)) state.sbSystems = d.silentBattlegroundSystems;

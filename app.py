@@ -136,16 +136,32 @@ def _site_in_region(site, region):
     return any("all low-security" in r.lower() for r in site.get("regions", []))
 
 
-def possible_sites(region=None, sec_status=None, is_wormhole=False):
+def possible_sites(region=None, sec_status=None, is_wormhole=False, system=None):
     """Return sites that may appear for the given region + security status.
 
     The reworked spreadsheet stores the security class per row ("security"
     column) and lists wormhole systems explicitly instead of the old
     "Class N WH Space" placeholders, so both are matched here.
+
+    ``system`` is the name (or id) of the current star system; it is used to
+    gate systems-restricted sites such as the Silent Battleground, which the
+    spreadsheet's "Silent Battleground" sheet only lists for 33 wormhole
+    systems.
     """
     bucket = "wormhole" if is_wormhole else sec_bucket(sec_status)
+    sys_key = (system or "").strip().upper()
+    # Is the pilot currently sitting in one of the systems listed on the
+    # "Silent Battleground" sheet of the spreadsheet?
+    in_battleground = sys_key in BATTLEGROUND_SYSTEMS
     out = []
     for s in SITE_DB["sites"]:
+        # Sites tied to specific individual systems (e.g. the Silent
+        # Battleground) are only possible while in one of those systems —
+        # never merely because the region/security bucket matches.
+        if s.get("restricted_to_systems"):
+            allowed = {w.strip().upper() for w in s.get("wormholes", [])}
+            if not sys_key or sys_key not in allowed:
+                continue
         sc = s["secClass"]
         if region:
             if not _site_in_region(s, region):
@@ -979,8 +995,9 @@ def api_possible_sites():
     region = request.args.get("region")
     sec = request.args.get("security")
     wh = request.args.get("wormhole") == "1"
+    system = request.args.get("system")
     sec_status = float(sec) if sec not in (None, "", "null") else None
-    sites = possible_sites(region or None, sec_status, wh)
+    sites = possible_sites(region or None, sec_status, wh, system or None)
     grouped = {}
     for s in sites:
         key = KIND_LABELS.get(s["siteType"], s["siteType"])
