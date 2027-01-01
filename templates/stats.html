@@ -77,11 +77,13 @@ $('btnQuery').onclick = async ()=>{
   if (!p.toString()) { $('queryOut').innerHTML='<div class="empty">Pick a region and/or security status first.</div>'; return; }
   const d = await (await fetch('/api/possible_sites?'+p)).json();
   let html='';
-  for (const [group, sites] of Object.entries(d.groups)) {
-    html += `<h3 style="color:var(--accent);margin:14px 0 6px">${group} — ${sites.length} entries</h3>
-      <table><thead><tr><th>Site name</th><th>Faction</th><th>Tier</th><th>Containers inside</th></tr></thead><tbody>` +
-      sites.map(s=>`<tr><td>${s.name}${s.restricted_to_region?' <span class="badge b-other">region-restricted</span>':''}</td>
-        <td>${s.faction}</td><td>${s.tier||'—'}</td>
+  const tags = arr => arr.length ? arr.map(f=>`<span class="badge b-faction">${f}</span>`).join(' ') : '—';
+  for (const [group, types] of Object.entries(d.groups)) {
+    html += `<h3 style="color:var(--accent);margin:14px 0 6px">${group} — ${types.length} types</h3>
+      <table><thead><tr><th>Site type</th><th>Possible factions</th><th>Variants</th><th>Containers inside</th></tr></thead><tbody>` +
+      // Site name column shows only the type; faction / tier live in tag columns.
+      types.map(s=>`<tr><td>${s.name}${s.restricted_to_region?' <span class="badge b-other">region-restricted</span>':''}</td>
+        <td>${tags(s.facets)}</td><td>${tags(s.tiers)}</td>
         <td style="color:var(--muted)">${s.cans.map(c=>c.count+'× '+c.name+(c.note?' ('+c.note+')':'')).join(', ')||'—'}</td></tr>`).join('') + '</tbody></table>';
   }
   $('queryOut').innerHTML = html || '<div class="empty">No matching sites in the repository table for these conditions.</div>';

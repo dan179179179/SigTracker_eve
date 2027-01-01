@@ -998,15 +998,44 @@ def api_possible_sites():
     system = request.args.get("system")
     sec_status = float(sec) if sec not in (None, "", "null") else None
     sites = possible_sites(region or None, sec_status, wh, system or None)
+    # Group by site *type* only: the display name never mentions the faction
+    # or tier (e.g. "Local Angel Cartel Mainframe" -> "Mainframe"); instead
+    # every faction that can produce a site of that type is attached as a
+    # tag ("facets").  When several tiers of the same base site are possible
+    # (Lesser/Standard/Improved/... Covert Research Facility) they collapse
+    # into one entry whose tags list the possible variants.
     grouped = {}
     for s in sites:
         key = KIND_LABELS.get(s["siteType"], s["siteType"])
-        grouped.setdefault(key, []).append(
-            {"name": s["name"], "faction": s["faction"],
-             "tier": s["tier"], "cans": s["cans"],
-             "wormholes": s.get("wormholes", []),
-             "restricted_to_region": bool(region) and _site_in_region(s, region)
-                                    and not s.get("everywhere")})
+        bucket = grouped.setdefault(key, [])
+        name = s["name"]
+        tier = s["tier"] or ""
+        faction = s["faction"] or ""
+        # Strip the tier prefix ("Local Angel Cartel Mainframe" ->
+        # "Angel Cartel Mainframe") and then the faction prefix so only the
+        # bare site type remains as the display name.  Sites whose *type* is
+        # itself faction-flavoured (e.g. "Silent Battleground", a Sleeper
+        # site) keep their name untouched.
+        if tier and name.startswith(tier + " "):
+            name = name[len(tier) + 1:]
+        if faction and name.lower().startswith(faction.lower() + " ") \
+                and len(name) > len(faction) + 1:
+            name = name[len(faction) + 1:]
+        facet = next((f for f in bucket if f["name"].lower() == name.lower()), None)
+        if facet is None:
+            facet = {"name": name, "facets": [], "tiers": [],
+                     "cans": [], "sites": 0,
+                     "restricted_to_region": bool(region) and _site_in_region(s, region)
+                                            and not s.get("everywhere")}
+            bucket.append(facet)
+        facet["sites"] += 1
+        if s["faction"] and s["faction"] not in facet["facets"]:
+            facet["facets"].append(s["faction"])
+        if tier and tier not in facet["tiers"]:
+            facet["tiers"].append(tier)
+        for c in s["cans"]:
+            if not any(c["name"] == e["name"] for e in facet["cans"]):
+                facet["cans"].append(c)
     # Systems from the "Silent Battleground" sheet so the tracker can flag
     # when the pilot is currently sitting in one of them.
     sb_systems = [{"name": s["name"], "system_id": s.get("system_id")}

@@ -204,10 +204,13 @@ async function loadPossible(){
   if (isSilentBattleground()) {
     html += `<div class="badge b-other" style="display:inline-block;margin-bottom:8px">⚔ Silent Battleground system — timer sites possible</div>`;
   }
-  for (const [group, sites] of Object.entries(d.groups)) {
-    html += `<div style="margin-bottom:8px"><b>${group}</b> (${sites.length})</div><ul style="margin:0 0 10px;padding-left:18px">`;
-    html += sites.slice(0,12).map(s=>`<li>${s.name}${s.tier?` <span class="badge b-other">${s.tier}</span>`:''}</li>`).join('');
-    if (sites.length > 12) html += `<li style="color:var(--muted)">…and ${sites.length-12} more</li>`;
+  const tags = arr => arr.map(f=>`<span class="badge b-faction">${f}</span>`).join(' ');
+  for (const [group, types] of Object.entries(d.groups)) {
+    html += `<div style="margin-bottom:8px"><b>${group}</b> (${types.length})</div><ul style="margin:0 0 10px;padding-left:18px">`;
+    // Only the site *type* is shown as the name; possible factions (and tier
+    // variants) are rendered as tags next to it.
+    html += types.slice(0,12).map(s=>`<li>${s.name}${s.facets.length?` ${tags(s.facets)}`:''}${s.tiers.length?` ${tags(s.tiers)}`:''}</li>`).join('');
+    if (types.length > 12) html += `<li style="color:var(--muted)">…and ${types.length-12} more</li>`;
     html += '</ul>';
   }
   $('possibleSites').innerHTML = html || '<div class="empty">No matching sites in the table.</div>';
