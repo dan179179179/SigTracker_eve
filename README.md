@@ -35,9 +35,12 @@ A web app for collecting statistics on EVE Online exploration sites.
 
 ## Setup
 ```bash
+cd  _PRG
+git pull https://github.com/dan179179179/SigTracker_eve.git
+cd SigTracker_eve
 pip install -r requirements.txt
-python build_sites.py          # regenerate static/sites.json from the xlsx
-python app.py                  # no environment variables needed
+python build_sites.py
+python app.py
 ```
 Open http://localhost:5000 → click **“Identify by character name”**, enter
 your character name, then Home → Tracker → Statistics.
