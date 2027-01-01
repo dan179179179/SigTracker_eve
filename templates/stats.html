@@ -90,7 +90,7 @@ $('btnQuery').onclick = async ()=>{
       <div class="ps-group-head"><span class="ps-group-title">${group}</span>
         <span class="ps-group-count">${types.length} types</span></div>
       <table><thead><tr><th>Site type</th><th>Factions that can spawn it</th><th>Containers inside</th></tr></thead><tbody>` +
-      types.map(s=>`<tr><td>${esc(s.name)}${s.ghost?' <span class="badge b-ghost" title="Ghost-site component, grouped under data sites">ghost origin</span>':''}${s.restricted_to_region?' <span class="badge b-other">region-only</span>':''}</td>
+      types.map(s=>`<tr><td>${esc(s.name)}${s.ghost?' <span class="badge b-ghost" title="Ghost-site component, grouped under data sites">ghost origin</span>':''}</td>
         <td><div class="ps-factions">${facs(s.facets||[])}</div></td>
         <td style="color:var(--muted)">${(s.cans||[]).map(c=>c.count+'× '+esc(c.name)+(c.note?' ('+esc(c.note)+')':'')).join(', ')||'—'}</td></tr>`).join('') +
       '</tbody></table></div>';

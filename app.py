@@ -1206,12 +1206,20 @@ def api_possible_sites():
         if faction and name.lower().startswith(faction.lower() + " ") \
                 and len(name) > len(faction) + 1:
             name = name[len(faction) + 1:]
+        # Covert Research Facilities are shown as "<size> Covert Research
+        # Facility" (e.g. "Superior Covert Research Facility") — the tier is
+        # part of the site's identity here, so put it back in front of the
+        # stripped name instead of hiding it in the tooltip.
+        if "covert research facility" in name.lower():
+            base = "Covert Research Facility"
+            size = tier.capitalize() if tier else ""
+            name = f"{size} {base}".strip() if size else base
         facet = next((f for f in bucket if f["name"].lower() == name.lower()), None)
         if facet is None:
+            # NOTE: the old "region-only" badge was dropped from the panel —
+            # it only repeated information the faction list already conveys.
             facet = {"name": name, "facets": [], "tiers": [],
-                     "cans": [], "sites": 0, "ghost": False,
-                     "restricted_to_region": bool(region) and _site_in_region(s, region)
-                                            and not s.get("everywhere")}
+                     "cans": [], "sites": 0, "ghost": False}
             bucket.append(facet)
         facet["sites"] += 1
         # Ghost-site components stay tagged so their origin is still visible,
