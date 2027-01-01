@@ -78,15 +78,22 @@ $('btnQuery').onclick = async ()=>{
   if ($('qWh').checked) p.set('wormhole','1');
   if (!p.toString()) { $('queryOut').innerHTML='<div class="empty">Pick a region and/or security status first.</div>'; return; }
   const d = await (await fetch('/api/possible_sites?'+p)).json();
+  const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let html='';
-  const tags = arr => arr.length ? arr.map(f=>`<span class="badge b-faction">${f}</span>`).join(' ') : '—';
   for (const [group, types] of Object.entries(d.groups)) {
-    html += `<h3 style="color:var(--accent);margin:14px 0 6px">${group} — ${types.length} types</h3>
-      <table><thead><tr><th>Site type</th><th>Possible factions</th><th>Variants</th><th>Containers inside</th></tr></thead><tbody>` +
-      // Site name column shows only the type; faction / tier live in tag columns.
-      types.map(s=>`<tr><td>${s.name}${s.ghost?' <span class="badge b-ghost">Ghost site</span>':''}${s.restricted_to_region?' <span class="badge b-other">region-restricted</span>':''}</td>
-        <td>${tags(s.facets)}</td><td>${tags(s.tiers)}</td>
-        <td style="color:var(--muted)">${s.cans.map(c=>c.count+'× '+c.name+(c.note?' ('+c.note+')':'')).join(', ')||'—'}</td></tr>`).join('') + '</tbody></table>';
+    const cls = group.startsWith('Data') ? 'ps-data' : group.startsWith('Relic') ? 'ps-relic' : 'ps-other';
+    // Faction pills: only the factions whose version of this site can spawn.
+    const facs = list => list.length
+        ? list.map(f=>`<span class="ps-faction">${esc(f)}</span>`).join(' ')
+        : '<span class="ps-faction none">no faction listed</span>';
+    html += `<div class="ps-group ${cls}" style="margin-top:16px">
+      <div class="ps-group-head"><span class="ps-group-title">${group}</span>
+        <span class="ps-group-count">${types.length} types</span></div>
+      <table><thead><tr><th>Site type</th><th>Factions that can spawn it</th><th>Containers inside</th></tr></thead><tbody>` +
+      types.map(s=>`<tr><td>${esc(s.name)}${s.ghost?' <span class="badge b-ghost" title="Ghost-site component, grouped under data sites">ghost origin</span>':''}${s.restricted_to_region?' <span class="badge b-other">region-only</span>':''}</td>
+        <td><div class="ps-factions">${facs(s.facets||[])}</div></td>
+        <td style="color:var(--muted)">${(s.cans||[]).map(c=>c.count+'× '+esc(c.name)+(c.note?' ('+esc(c.note)+')':'')).join(', ')||'—'}</td></tr>`).join('') +
+      '</tbody></table></div>';
   }
   $('queryOut').innerHTML = html || '<div class="empty">No matching sites in the repository table for these conditions.</div>';
 };

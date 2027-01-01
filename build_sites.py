@@ -32,12 +32,33 @@ OUT = os.path.join(OUT_DIR, "sites.json")
 MAIN_SHEET = "MAIN"
 BATTLEGROUND_SHEET = "Silent Battleground"
 
+# Display classification rules requested for the tracker / stats pages:
+#   * Sleeper Caches (Limited / Standard / Superior)  -> Relic sites
+#   * Silent Battleground                             -> Relic site
+#   * Ghost sites, i.e. the Covert Research Facilities -> Data sites
+#     ("ghost": True below keeps a "Ghost site" tag visible next to the type)
+#   * AEGIS Capital Ship Security Facility             -> Data site
+#     (handled by OVERRIDES below)
+#
 # Section headers found in the spreadsheet -> classification metadata.
 # The per-row "security" column is authoritative; this mapping is only used
 # when that column is empty (sub-headers such as SPECIAL / Silent Battleground).
 # The in-game Covert Research Facilities are ghost-site *components*, but
 # they are data-type sites (they contain data cans), so they are displayed
 # under "Data site" together with the faction mainframes/data fortresses.
+#
+# NOTE: the sheet lists both the Covert Research Facilities and the Sleeper
+# Caches inside sections whose own kind does not match how they must be
+# displayed (the caches sit under "**HIGH-SECURITY STYLE RELIC SITES**", but
+# the facilities live under "*GHOST SITES*" sections which carry no data/relic
+# kind at all).  Therefore GHOST_SECTION_KINDS / CACHE_NAMES below pin the
+# display kind explicitly instead of relying on the section header alone.
+GHOST_SECTION_KINDS = {"sec": "any", "kind": "data", "ghost": True}
+
+# Site names that must always be displayed as relic sites (Sleeper Caches).
+CACHE_NAMES = {"limited sleeper cache", "standard sleeper cache",
+               "superior sleeper cache"}
+
 SECTION_META = {
     "**HIGH-SECURITY SPACE DATA SITES**":        {"sec": "highsec", "kind": "data"},
     "**HIGH-SECURITY SPACE RELIC SITES**":       {"sec": "highsec", "kind": "relic"},
@@ -75,6 +96,23 @@ SUBSECTION_META = {
 OVERRIDES = {
     "AEGIS Capital Ship Security Facility": {"kind": "data", "ghost": True},
 }
+
+GHOST_SECTION_RE = re.compile(r"GHOST\s+SITES", re.I)
+
+
+def is_ghost_section(header: str) -> bool:
+    """True for the spreadsheet's ghost-site section headers.
+
+    Matched loosely so a renamed/re-tiered header (e.g. "LESSER GHOST SITES")
+    keeps classifying its rows as data-type ghost sites.
+    """
+    return bool(header) and bool(GHOST_SECTION_RE.search(header))
+
+
+def is_cache_site(name: str) -> bool:
+    """True for the Sleeper Caches, which are always displayed as relic sites."""
+    low = name.strip().lower()
+    return low in CACHE_NAMES or low.endswith("sleeper cache")
 
 # Values accepted in the "security" column -> internal bucket used by app.py
 SECURITY_ALIASES = {
@@ -244,7 +282,11 @@ def main():
             continue
         upper = name.upper()
         if upper.startswith("**"):
-            meta = SECTION_META.get(upper, {"sec": "any", "kind": "other"})
+            meta = SECTION_META.get(upper)
+            if meta is None and is_ghost_section(upper):
+                # Any "* GHOST SITES" block -> data-type ghost sites.
+                meta = dict(GHOST_SECTION_KINDS)
+            meta = meta or {"sec": "any", "kind": "other"}
             section = dict(meta, title=upper.strip("* ").title())
             subsection = None
             continue
@@ -276,7 +318,17 @@ def main():
         if override:
             kind = override.get("kind", kind)
         ghost = bool((override or {}).get("ghost")
-                     or (section or {}).get("ghost"))
+                     or (section or {}).get("ghost")
+                     or is_ghost_section((section or {}).get("title", "")))
+        # Sleeper Caches are always displayed as relic sites, whatever block of
+        # the sheet they happen to be listed under.
+        if is_cache_site(name):
+            kind = "relic"
+        # Ghost sites (the Covert Research Facilities) contain data cans, so
+        # they are displayed as data sites even when the surrounding sheet
+        # block is a relic one.
+        if ghost and not override:
+            kind = "data"
         if not security_raw and not regions_raw and not cans_raw:
             continue  # nothing known about this line
         group = ((subsection or {}).get("title")

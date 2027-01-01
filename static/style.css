@@ -386,6 +386,71 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 /* faction / variant tags shown next to a site type in the "possible sites" lists */
 .b-faction { background: rgba(45, 212, 191, .12); color: #6fe3cf; border-color: rgba(45, 212, 191, .35); font-size: 10.5px; padding: 1px 7px; }
 
+/* ---------- "sites possible here" panel ---------- */
+.ps-toolbar { margin-bottom: 10px; }
+.ps-toolbar input { width: 100%; box-sizing: border-box; }
+.ps-summary {
+  color: var(--muted);
+  font-size: 11.5px;
+  letter-spacing: .3px;
+  margin-bottom: 10px;
+}
+.ps-group { margin-bottom: 14px; }
+.ps-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  border-left: 3px solid transparent;
+}
+.ps-group-title { flex: 1; }
+.ps-group-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 8px;
+}
+.ps-data  .ps-group-head { background: rgba(37, 99, 235, .12);  color: #7dbcff; border-left-color: #4ea1ff; }
+.ps-relic .ps-group-head { background: rgba(168, 85, 247, .12); color: var(--violet); border-left-color: var(--violet); }
+.ps-other .ps-group-head { background: rgba(143, 163, 194, .10); color: var(--muted); border-left-color: var(--border); }
+.ps-list { display: grid; gap: 6px; }
+.ps-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.ps-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ps-name { font-weight: 600; font-size: 12.5px; color: var(--text); }
+.ps-factions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.ps-faction {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(45, 212, 191, .12);
+  color: #6fe3cf;
+  border: 1px solid rgba(45, 212, 191, .3);
+  white-space: nowrap;
+}
+.ps-faction.none {
+  background: transparent;
+  color: var(--muted);
+  border-style: dashed;
+  border-color: var(--border);
+  font-weight: 500;
+}
+
 /* ---------- tracker specifics ---------- */
 .loc-chip {
   display: flex;
