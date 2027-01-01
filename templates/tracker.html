@@ -88,6 +88,27 @@ Example lines understood automatically:
     <div id="log" class="scroll-y h-md"></div>
   </div>
 </div>
+
+<!-- Data-site loot drop-down (opens when a scanned data site is clicked) -->
+<div id="lootOverlay" class="loot-overlay" style="display:none">
+  <div class="loot-menu">
+    <div class="loot-head">
+      <div>
+        <b id="lootTitle">Data site</b>
+        <span class="hint" id="lootSub"></span>
+      </div>
+      <span class="grow"></span>
+      <button class="btn small" id="lootClose" type="button">✕ Close</button>
+    </div>
+    <div class="loot-note">Paste the loot of each can below. Once every can's loot is entered the site is saved automatically.</div>
+    <div id="lootCans" class="loot-cans"></div>
+    <div class="row" style="margin-top:10px;align-items:center">
+      <span class="hint" id="lootStatus"></span>
+      <span class="grow"></span>
+      <button class="btn gold" id="lootSave" type="button">Save loot</button>
+    </div>
+  </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
@@ -320,7 +341,10 @@ $('sigPaste').addEventListener('paste', ()=> setTimeout(preview, 150));
    scanned-down; when nothing unscanned remains the record is finalised. */
 function esc(t){ return String(t??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
+let _lastScan = null;
+
 function renderScanPanel(scan){
+  _lastScan = scan;
   const box = $('scanProgress');
   if (!scan) { box.innerHTML = '<div class="empty">Paste the signature list of the current system to start tracking.</div>'; return; }
   const sigs = scan.signatures || [];
@@ -328,14 +352,23 @@ function renderScanPanel(scan){
   const scanned = sigs.filter(s=>s.status==='scanned').length;
   const remaining = scan.remaining_unscanned ?? (total - scanned);
   const pct = total ? Math.round(100*scanned/total) : 0;
-  const badges = sigs.map(s=>{
+  const badges = sigs.map((s,i)=>{
     const cls = ({'Data Site':'data','Relic Site':'relic','Cosmic Anomaly':'cosmic','Ghost Site':'ghost','Wormhole':'other'}[s.type]||'other');
     const label = [s.code, s.name || s.raw].filter(Boolean).join(' ');
-    return `<span class="badge b-${cls}" style="${s.status==='scanned'?'opacity:.45;text-decoration:line-through':''}" title="${esc(s.kind||'')} ${esc(s.percent||'')} ${esc(s.distance||'')}">${esc(label)}</span>`;
+    // Once the system is fully scanned down, scanned data sites become
+    // clickable: clicking drops down the menu with all cans of the site.
+    const lootable = scan.completed && s.status==='scanned' && (s.type==='Data Site');
+    const l = s.loot;
+    const lootTxt = l ? (l.complete ? ' · 💰 saved' : ` · 💰 ${l.cans.filter(c=>c.entered).length}/${l.cans.length}`) : '';
+    return `<span class="badge b-${cls}${lootable?' sig-click':''}" data-sig="${i}"`+
+      (lootable?` title="Click to enter the loot of each can"`:'')+
+      ` style="${s.status==='scanned'&&!lootable?'opacity:.45;text-decoration:line-through':''}">${esc(label)}${lootTxt}</span>`;
   }).join(' ');
   const done = scan.completed
     ? `<b style="color:var(--good,#7ec97e)">✔ Fully scanned down</b> at ${new Date((scan.completed_ts||scan.updated_ts)*1000).toLocaleTimeString()}`
     : `${remaining} unscanned left`;
+  const lootHint = scan.completed && sigs.some(s=>s.status==='scanned'&&s.type==='Data Site')
+    ? `<div class="hint" style="margin-top:6px">🖱 Click a scanned <b>Data Site</b> badge to open its can list and paste the loot of each can.</div>` : '';
   box.innerHTML = `
     <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">
       <b>${esc(scan.system_name || scan.system_id || '?')}</b>
@@ -345,8 +378,113 @@ function renderScanPanel(scan){
     <div style="background:rgba(255,255,255,.08);border-radius:6px;height:10px;margin:8px 0;overflow:hidden">
       <div style="width:${pct}%;height:100%;background:var(--gold,#d4a94c);transition:width .3s"></div>
     </div>
-    <div>${badges || '<i class="hint">no signatures recorded</i>'}</div>`;
+    <div>${badges || '<i class="hint">no signatures recorded</i>'}</div>${lootHint}`;
+  box.querySelectorAll('.sig-click').forEach(el=>{
+    el.addEventListener('click', ()=>openLootMenu(sigs[parseInt(el.dataset.sig,10)], scan));
+  });
 }
+
+/* ---------- data-site loot drop-down ---------- */
+let _lootCtx = null;   // {scanId, sigKey, cans:[{idx,name,loot}], sheet}
+
+function sigKeyOf(s){ return String(s.code || s.name || s.raw || '').trim().toUpperCase(); }
+
+function renderLootCans(){
+  const wrap = $('lootCans');
+  if (!_lootCtx || !_lootCtx.cans.length) {
+    wrap.innerHTML = '<div class="empty">No cans listed for this site in EvE online sites.xlsx.</div>';
+    return;
+  }
+  wrap.innerHTML = _lootCtx.cans.map((cn,i)=>`
+    <div class="can-row">
+      <div class="can-label"><span class="can-num">#${cn.idx}</span> ${esc(cn.name)}</div>
+      <textarea class="can-loot" data-i="${i}" rows="2" placeholder="Paste the loot of this can…">${esc(cn.loot||'')}</textarea>
+      <span class="can-flag ${cn.loot?'ok':''}" title="${cn.loot?'Loot entered':'Empty'}">${cn.loot?'✔':'○'}</span>
+    </div>`).join('');
+  wrap.querySelectorAll('.can-loot').forEach(t=>{
+    t.addEventListener('input', ()=>{
+      _lootCtx.cans[parseInt(t.dataset.i,10)].loot = t.value.trim();
+      updateLootStatus();
+    });
+  });
+  updateLootStatus();
+}
+
+function updateLootStatus(){
+  if (!_lootCtx) return;
+  const tot = _lootCtx.cans.length;
+  const ent = _lootCtx.cans.filter(c=>c.loot).length;
+  const st = $('lootStatus');
+  if (!tot) { st.textContent = ''; return; }
+  st.innerHTML = ent === tot
+    ? `<b style="color:var(--good,#7ec97e)">All ${tot} cans filled — saving…</b>`
+    : `${ent}/${tot} cans have loot entered`;
+  $('lootSave').disabled = !ent;
+}
+
+async function openLootMenu(sig, scan){
+  const key = sigKeyOf(sig);
+  $('lootOverlay').style.display = 'flex';
+  $('lootTitle').textContent = sig.name || sig.raw || key;
+  $('lootSub').textContent = ` · ${key} · ${scan.system_name || ''}`;
+  _lootCtx = {scanId: scan.id ?? scan.scan_id, sigKey: key, code: sig.code || null,
+              cans: (sig.cans||[]).map(c=>({...c, loot:''}))};
+  // Restore anything already saved for this site.
+  try {
+    const d = await (await fetch(`/api/site_loot?scan_id=${_lootCtx.scanId}&sig_key=${encodeURIComponent(key)}`)).json();
+    if (d && d.cans) d.cans.forEach(sv=>{
+      const cn = _lootCtx.cans.find(c=>c.idx===sv.idx);
+      if (cn) cn.loot = sv.loot || '';
+    });
+    _lootCtx.savedComplete = !!d.complete;
+  } catch(e){}
+  if (!_lootCtx.cans.length && sig.loot && sig.loot.cans) {
+    _lootCtx.cans = sig.loot.cans.map(c=>({...c}));
+  }
+  renderLootCans();
+}
+
+function closeLootMenu(){
+  $('lootOverlay').style.display = 'none';
+  _lootCtx = null;
+}
+$('lootClose').onclick = closeLootMenu;
+$('lootOverlay').addEventListener('click', e=>{ if (e.target === $('lootOverlay')) closeLootMenu(); });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape') closeLootMenu(); });
+
+async function saveSiteLoot(auto){
+  if (!_lootCtx) return;
+  const {scanId, sigKey, code, cans} = _lootCtx;
+  if (!cans.length) return;
+  const r = await fetch('/api/site_loot', {method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({scan_id: scanId, sig_key: sigKey, code, cans})});
+  const d = await r.json();
+  if (!d || d.error) { log(`Loot save failed: ${esc(d && d.error || 'error')}`); return; }
+  const filled = cans.filter(c=>c.loot).length;
+  if (d.complete) {
+    $('lootStatus').innerHTML = `<b style="color:var(--good,#7ec97e)">✔ Saved — loot recorded for all ${cans.length} cans</b>`;
+    if (auto || !_lootCtx.savedComplete) {
+      log(`<b>Loot saved</b> for data site ${esc(code||sigKey)} (${cans.length} cans) in ${esc(d.system_name||'')}.`);
+      speak(`Loot saved for all ${cans.length} cans.`);
+    }
+    _lootCtx.savedComplete = true;
+  } else {
+    log(`Loot draft stored for ${esc(code||sigKey)}: ${filled}/${cans.length} cans.`);
+  }
+  loadCurrentScan();
+}
+$('lootSave').onclick = ()=>saveSiteLoot(false);
+// Auto-save the moment every can's loot has been entered.
+const _origUpdateLootStatus = updateLootStatus;
+updateLootStatus = function(){
+  _origUpdateLootStatus();
+  if (_lootCtx && _lootCtx.cans.length
+      && _lootCtx.cans.every(c=>c.loot) && !_lootCtx.savedComplete) {
+    _lootCtx.savedComplete = true;
+    saveSiteLoot(true);
+  }
+};
 
 function updateScanProgress(sc){
   renderScanPanel(sc);

@@ -459,6 +459,15 @@ def init_db():
         completed_ts REAL,
         detail TEXT
     );
+    CREATE TABLE IF NOT EXISTS site_loot (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        scan_id INTEGER, character_id INTEGER,
+        system_name TEXT, sig_code TEXT, sig_key TEXT, sig_name TEXT,
+        site_name TEXT,
+        cans TEXT,
+        complete INTEGER DEFAULT 0,
+        first_ts REAL, updated_ts REAL
+    );
     """)
     try:
         c.execute("ALTER TABLE site_entries ADD COLUMN sig_code TEXT")
@@ -1418,11 +1427,102 @@ def _is_ignorable_site(s):
             or "combat site" in name or "gas cloud" in name)
 
 
-def _scan_row_payload(r):
+# ---------------------------------------------------------------------------
+# Data-site -> cans mapping (from 'EvE online sites.xlsx' via sites.json)
+# ---------------------------------------------------------------------------
+
+def _norm_site_text(t):
+    """Lower-case, drop punctuation for fuzzy spreadsheet-name matching."""
+    return re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
+
+
+def _site_core_name(name):
+    """Strip the leading 'Data Site -' / 'Relic Site:' prefix that the
+    in-game scan window puts in front of the actual site type."""
+    n = _norm_site_text(name)
+    n = re.sub(r"^(data|relic)\s+sites?\s*[-–]?\s*", "", n).strip()
+    return n
+
+
+_DATA_SITES = [s for s in SITE_DB.get("sites", [])
+               if s.get("siteType") == "data" and s.get("cans")]
+_DATA_SITE_NAMES = {}
+for _ds in _DATA_SITES:
+    _DATA_SITE_NAMES.setdefault(_norm_site_text(_ds["name"]), _ds)
+
+
+def match_data_site(sig):
+    """Find the spreadsheet row describing a scanned data site so its cans
+    can be listed. Returns the site dict (with 'cans') or None."""
+    text = " ".join(filter(None, [sig.get("name"), sig.get("raw")]))
+    core = _site_core_name(text)
+    if not core:
+        return None
+    exact = _DATA_SITE_NAMES.get(core)
+    if exact is not None:
+        return exact
+    # In-game names sometimes carry extra words (tier prefixes, "Site ..."):
+    # accept a containment match against the documented sheet names.
+    best = None
+    for key, site in _DATA_SITE_NAMES.items():
+        if key == core or key in core or core in key:
+            if best is None or len(key) > len(_norm_site_text(best["name"])):
+                best = site
+    return best
+
+
+def _can_rows(cans):
+    """Expand the spreadsheet's 'Nx <container>' entries into one row per
+    individual can, in sheet order."""
+    rows = []
+    for c in cans or []:
+        try:
+            n = int(c.get("count") or 0)
+        except (TypeError, ValueError):
+            n = 0
+        for i in range(max(n, 1)):
+            rows.append({"idx": i + 1, "name": c.get("name") or "Can"})
+    return rows
+
+
+def _loot_row_payload(r):
+    try:
+        cans = json.loads(r["cans"] or "[]")
+    except (json.JSONDecodeError, TypeError):
+        cans = []
+    return {
+        "id": r["id"], "scan_id": r["scan_id"],
+        "system_name": r["system_name"], "sig_code": r["sig_code"],
+        "sig_key": r["sig_key"], "sig_name": r["sig_name"],
+        "site_name": r["site_name"], "cans": cans,
+        "complete": bool(r["complete"]),
+        "first_ts": r["first_ts"], "updated_ts": r["updated_ts"],
+    }
+
+
+def _sig_ident(s):
+    """Stable per-signature identity: overview code, else the site name."""
+    return (_sig_key(s) or s.get("name") or s.get("raw") or "").strip().upper()
+
+
+def _scan_row_payload(r, include_loot=True):
     try:
         detail = json.loads(r["detail"] or "[]")
     except (json.JSONDecodeError, TypeError):
         detail = []
+    if include_loot:
+        # Attach any loot already recorded for these signatures so the UI
+        # can show which scanned data sites still need their cans filled in.
+        lc = db()
+        loot_rows = lc.execute("SELECT * FROM site_loot WHERE scan_id = ?",
+                               (r["id"],)).fetchall()
+        lc.close()
+        loot = {_loot_row_payload(x)["sig_key"]: _loot_row_payload(x)
+                for x in loot_rows}
+        for s in detail:
+            entry = loot.get(_sig_ident(s))
+            if entry is not None:
+                s["loot"] = entry
     return {
         "id": r["id"], "system_id": r["system_id"],
         "system_name": r["system_name"], "security": r["security"],
@@ -1444,8 +1544,10 @@ def api_system_scan():
 
     First paste for a system records the initial number of signatures.
     Every following paste replaces still-unscanned signatures by the ones
-    that are scanned down; once nothing unscanned is left the record is
-    finalised with the full scan info.
+    that are scanned down (last column reaching 100%); once nothing
+    unscanned is left the record is finalised, wormholes / combat sites /
+    gas sites are dropped and the remaining scanned data sites become
+    loot-entry targets (see /api/site_loot).
     """
     ch = current_character() or {}
     b = request.get_json(silent=True) or {}
@@ -1463,6 +1565,31 @@ def api_system_scan():
         " OR (? IS NOT NULL AND system_name = ?))"
         " ORDER BY updated_ts DESC LIMIT 1",
         (sys_id, sys_name, sys_name)).fetchone()
+
+    def _site_cans(d):
+        """Cans documented for a signature in the spreadsheet (data sites)."""
+        if (d.get("type") or "").lower() != "data site":
+            return []
+        sheet = match_data_site(d)
+        return _can_rows(sheet.get("cans") if sheet else [])
+
+    def _attach_loot(rows_detail):
+        """Merge saved loot from site_loot into the detail entries."""
+        if not rows_detail:
+            return rows_detail
+        lc = db()
+        loot_rows = lc.execute("SELECT * FROM site_loot WHERE scan_id = ?",
+                               (scan_id,)).fetchall()
+        lc.close()
+        by_key = {}
+        for x in loot_rows:
+            p = _loot_row_payload(x)
+            by_key[p["sig_key"]] = p
+        for d in rows_detail:
+            entry = by_key.get(_sig_ident(d))
+            if entry is not None:
+                d["loot"] = entry
+        return rows_detail
 
     if prev_row is None:
         # ---- first paste in this system: count & record ----
@@ -1487,13 +1614,24 @@ def api_system_scan():
              b.get("security_status"), b.get("region_name"),
              1 if b.get("is_wormhole") else 0, b.get("ship_type_name"),
              len(sigs), now, now, len(sigs), json.dumps(detail)))
+        scan_id = cur.lastrowid
+        # Once every real signature is scanned down the wormholes, combat
+        # sites and gas sites are removed from the record and the data-site
+        # cans (from the spreadsheet) become available for loot entry.
         remaining = sum(1 for s in detail if s.get("status") != "scanned")
         completed = 1 if sigs and remaining == 0 else 0
         completed_ts = now if completed else None
+        if completed:
+            detail = [s for s in detail if not _is_ignorable_site(s)]
+            for s in detail:
+                if s.get("status") == "scanned" and not s.get("cans"):
+                    s["cans"] = _site_cans(s)
+            remaining = sum(1 for s in detail
+                            if s.get("status") != "scanned")
         c.execute("UPDATE system_scans SET completed = ?, completed_ts = ?,"
-                  " remaining_unscanned = ? WHERE id = ?",
-                  (completed, completed_ts, remaining, cur.lastrowid))
-        scan_id = cur.lastrowid
+                  " remaining_unscanned = ?, detail = ? WHERE id = ?",
+                  (completed, completed_ts, remaining,
+                   json.dumps(detail), cur.lastrowid))
         replaced, gone, added = [], [], []
     else:
         # ---- follow-up paste: replace unscanned by scanned-down ones ----
@@ -1548,8 +1686,14 @@ def api_system_scan():
 
         remaining = sum(1 for s in detail if s.get("status") != "scanned")
         completed = 1 if remaining == 0 else 0
-        completed_ts = now if completed and not prev_row["completed"] \
-            else prev_row["completed_ts"]
+        just_done = bool(completed) and not prev_row["completed"]
+        completed_ts = now if just_done else prev_row["completed_ts"]
+        if completed:
+            # Fully scanned down: every scanned data site gets the list of
+            # its cans from the spreadsheet so loot can be entered per can.
+            for s in detail:
+                if s.get("status") == "scanned" and not s.get("cans"):
+                    s["cans"] = _site_cans(s)
         c.execute(
             "UPDATE system_scans SET total_pastes = total_pastes + 1,"
             " updated_ts = ?, remaining_unscanned = ?, completed = ?,"
@@ -1559,12 +1703,13 @@ def api_system_scan():
              b.get("ship_type_name"), prev_row["id"]))
         scan_id = prev_row["id"]
 
+    _attach_loot(detail)
     row = c.execute("SELECT * FROM system_scans WHERE id = ?",
                     (scan_id,)).fetchone()
     c.commit()
     c.close()
 
-    payload = _scan_row_payload(row)
+    payload = _scan_row_payload(row, include_loot=False)
     payload.update({
         "scan_id": scan_id,
         "parsed": len(sigs),
@@ -1606,6 +1751,163 @@ def api_system_scans():
                      " LIMIT 200").fetchall()
     c.close()
     return jsonify({"scans": [_scan_row_payload(r) for r in rows]})
+
+
+# ---------------------------------------------------------------------------
+# Data-site loot entry (available once the system is fully scanned down)
+# ---------------------------------------------------------------------------
+
+def _find_scan(c, scan_id=None, sig_key=None, code=None):
+    """Resolve a scanned data signature to its site_loot row + parent scan."""
+    if not scan_id and not code:
+        return None, None, None
+    q = ("SELECT * FROM site_loot WHERE (? IS NULL OR scan_id = ?)"
+         " AND (sig_key = ? OR (? IS NOT NULL AND sig_code = ?))"
+         " ORDER BY updated_ts DESC LIMIT 1")
+    key = (sig_key or code or "").strip().upper()
+    row = c.execute(q, (scan_id, scan_id, key, code, code)).fetchone()
+    if row is None:
+        return None, None, None
+    scan = c.execute("SELECT * FROM system_scans WHERE id = ?",
+                     (row["scan_id"],)).fetchone()
+    return row, scan, key
+
+
+@app.route("/api/site_loot", methods=["GET"])
+def api_site_loot_get():
+    """Cans of one scanned data site (from the spreadsheet) plus whatever
+    loot has already been saved for them — feeds the drop-down menu."""
+    c = db()
+    row, scan, _ = _find_scan(c, request.args.get("scan_id", type=int),
+                              request.args.get("sig_key"),
+                              request.args.get("code"))
+    c.close()
+    if row is None:
+        return jsonify({"error": "site not found"}), 404
+    payload = _loot_row_payload(row)
+    payload["scan_completed"] = bool(scan["completed"]) if scan else True
+    payload["system_name"] = (scan["system_name"] if scan
+                              else row["system_name"])
+    return jsonify(payload)
+
+
+@app.route("/api/site_loot", methods=["POST"])
+def api_site_loot_post():
+    """Save the loot pasted into the cans of one scanned data site.
+
+    Body: {scan_id, sig_key|code, cans:[{idx,name,loot}, ...]}
+    The record is marked complete (saved) as soon as every can of the site
+    carries loot; partial entries are kept too so nothing is lost.
+    """
+    ch = current_character() or {}
+    b = request.get_json(silent=True) or {}
+    scan_id = b.get("scan_id")
+    code = (b.get("code") or "").strip().upper() or None
+    sig_key = (b.get("sig_key") or code or "").strip().upper()
+    if not scan_id or not sig_key:
+        return jsonify({"error": "scan_id and sig_key/code required"}), 400
+
+    c = db()
+    scan = c.execute("SELECT * FROM system_scans WHERE id = ?",
+                     (scan_id,)).fetchone()
+    if scan is None:
+        c.close()
+        return jsonify({"error": "scan not found"}), 404
+    row, _s, key = _find_scan(c, scan_id, sig_key, code)
+
+    # Cans come from the spreadsheet ('EvE online sites.xlsx') via the
+    # signature recorded in the scan detail.
+    sig = None
+    try:
+        detail = json.loads(scan["detail"] or "[]")
+    except (json.JSONDecodeError, TypeError):
+        detail = []
+    for d in detail:
+        if _sig_ident(d) == key:
+            sig = d
+            break
+    sheet = match_data_site(sig or {})
+    template = _can_rows(sheet.get("cans") if sheet else [])
+
+    submitted = b.get("cans") or []
+    by_idx = {}
+    for x in submitted:
+        try:
+            idx = int(x.get("idx") or 0)
+        except (TypeError, ValueError):
+            idx = 0
+        by_idx[idx] = str(x.get("loot") or "").strip()
+    names = {}
+    for x in submitted:
+        try:
+            names[int(x.get("idx") or 0)] = x.get("name")
+        except (TypeError, ValueError):
+            pass
+
+    cans = []
+    base = template or [{"idx": i, "name": names.get(i, f"Can {i}")}
+                        for i in sorted(by_idx)]
+    for t in base:
+        loot = by_idx.get(t["idx"], "")
+        cans.append({"idx": t["idx"],
+                     "name": names.get(t["idx"]) or t["name"],
+                     "loot": loot, "entered": bool(loot)})
+    complete = bool(cans) and all(cn["entered"] for cn in cans)
+    now = time.time()
+
+    if row is None:
+        cur = c.execute(
+            "INSERT INTO site_loot (scan_id, character_id, system_name,"
+            " sig_code, sig_key, sig_name, site_name, cans, complete,"
+            " first_ts, updated_ts) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (scan_id, ch.get("id"), scan["system_name"], code, key,
+             (sig or {}).get("name") or (sig or {}).get("raw"),
+             sheet["name"] if sheet else None, json.dumps(cans, ensure_ascii=False),
+             1 if complete else 0, now, now))
+        loot_id = cur.lastrowid
+    else:
+        merged = row["cans"] and json.loads(row["cans"]) or []
+        merged_by_idx = {m.get("idx"): m for m in merged}
+        for cn in cans:
+            prev = merged_by_idx.get(cn["idx"])
+            if prev and prev.get("loot") and not cn["loot"]:
+                cn["loot"] = prev["loot"]      # keep previously entered loot
+                cn["entered"] = True
+        complete = bool(cans) and all(cn["entered"] for cn in cans)
+        c.execute(
+            "UPDATE site_loot SET cans = ?, complete = ?, updated_ts = ?,"
+            " sig_code = COALESCE(?, sig_code),"
+            " sig_name = COALESCE(?, sig_name),"
+            " site_name = COALESCE(?, site_name) WHERE id = ?",
+            (json.dumps(cans, ensure_ascii=False), 1 if complete else 0, now,
+             code, (sig or {}).get("name"), sheet["name"] if sheet else None,
+             row["id"]))
+        loot_id = row["id"]
+    c.commit()
+    new_row = c.execute("SELECT * FROM site_loot WHERE id = ?",
+                        (loot_id,)).fetchone()
+    c.close()
+    payload = _loot_row_payload(new_row)
+    payload.update({"ok": True, "just_completed": bool(complete)
+                    and not (row["complete"] if row else False),
+                    "total_cans": len(cans),
+                    "entered_cans": sum(1 for cn in cans if cn["entered"])})
+    return jsonify(payload)
+
+
+@app.route("/api/site_loots")
+def api_site_loots():
+    """All saved / in-progress loot records (optionally per scan)."""
+    c = db()
+    scan_id = request.args.get("scan_id", type=int)
+    if scan_id:
+        rows = c.execute("SELECT * FROM site_loot WHERE scan_id = ?"
+                         " ORDER BY updated_ts DESC", (scan_id,)).fetchall()
+    else:
+        rows = c.execute("SELECT * FROM site_loot ORDER BY updated_ts DESC"
+                         " LIMIT 500").fetchall()
+    c.close()
+    return jsonify({"loots": [_loot_row_payload(r) for r in rows]})
 
 
 # ---------------------------------------------------------------------------
