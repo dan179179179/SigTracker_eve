@@ -576,3 +576,26 @@ details[open] summary { color: var(--accent); margin-bottom: 4px; }
 .link.admin.active { color: #ffd97a; }
 .badge.b-done   { background: rgba(34, 197, 94, .16); color: #4ade80; border-color: rgba(34, 197, 94, .4); }
 .badge.b-active { background: rgba(59, 130, 246, .16); color: #60a5fa; border-color: rgba(59, 130, 246, .4); }
+
+/* ---------- Scanned data-site loot entry ---------- */
+.badge.sig-click { cursor: pointer; opacity: 1 !important; text-decoration: none !important;
+                   border-color: rgba(212, 169, 76, .65); box-shadow: 0 0 0 1px rgba(212,169,76,.25); }
+.badge.sig-click:hover { background: rgba(212, 169, 76, .22); color: #ffd97a; }
+
+.loot-overlay { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-start;
+                justify-content: center; padding: 8vh 16px 16px; background: rgba(4, 8, 16, .62);
+                backdrop-filter: blur(2px); overflow-y: auto; }
+.loot-menu { width: min(680px, 100%); background: var(--panel, #131f33); border: 1px solid var(--border, #24406b);
+             border-radius: 12px; padding: 14px 16px 16px; box-shadow: 0 18px 44px rgba(0,0,0,.5); }
+.loot-head { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border, #24406b);
+             padding-bottom: 8px; margin-bottom: 8px; font-size: 15px; }
+.loot-note { color: var(--muted, #93a7c4); font-size: 12px; margin-bottom: 10px; }
+.loot-cans { display: flex; flex-direction: column; gap: 10px; max-height: 52vh; overflow-y: auto; }
+.can-row { display: grid; grid-template-columns: minmax(140px, 30%) 1fr 22px; gap: 10px; align-items: start;
+           background: rgba(27, 42, 68, .45); border: 1px solid var(--border, #24406b);
+           border-radius: 8px; padding: 8px 10px; }
+.can-label { font-size: 12.5px; color: var(--muted, #93a7c4); }
+.can-num { color: var(--gold, #d4a94c); font-weight: 700; margin-right: 4px; }
+.can-loot { width: 100%; resize: vertical; font-size: 12.5px; min-height: 44px; }
+.can-flag { text-align: center; color: var(--muted, #93a7c4); font-size: 15px; padding-top: 12px; }
+.can-flag.ok { color: #4ade80; }
