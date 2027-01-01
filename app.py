@@ -1138,6 +1138,46 @@ def inject_style():
     return dict(style_tag=Markup("<style>\n%s\n</style>" % css))
 
 
+# ---------------------------------------------------------------------------
+# Self-contained snapshot export
+#
+# If a viewer ends up looking at the site through a proxy that serves files
+# raw (GitHub "View" on .html, repo file previews, saved copies), a normal
+# Flask page still depends on routes + the /static/ request.  /export writes a
+# fully self-contained static copy of every page (CSS inlined, no external
+# requests) into static/export/.  Those .html files render correctly even when
+# served as plain text by such viewers, and can also be opened directly or
+# hosted on GitHub Pages from that folder.
+# ---------------------------------------------------------------------------
+
+EXPORT_DIR = os.path.join(BASE_DIR, "static", "export")
+_EXPORT_PAGES = ["/", "/tracker", "/stats", "/auth/login"]
+
+
+def build_static_export():
+    """Render every HTML page to static/export/*.html with CSS inlined."""
+    os.makedirs(EXPORT_DIR, exist_ok=True)
+    written = []
+    client = app.test_client()
+    for path in _EXPORT_PAGES:
+        with app.test_request_context(path):
+            resp = client.get(path)
+            html = resp.get_data(as_text=True)
+            name = ("index" if path == "/" else
+                    path.strip("/").replace("/", "_")) + ".html"
+            out = os.path.join(EXPORT_DIR, name)
+            with open(out, "w", encoding="utf-8") as fh:
+                fh.write(html)
+            written.append(name)
+    return written
+
+
+@app.route("/admin/export")
+def admin_export():
+    written = build_static_export()
+    return jsonify({"ok": True, "files": written, "dir": EXPORT_DIR})
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)),
             debug=False)
