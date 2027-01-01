@@ -245,8 +245,13 @@ def main():
         security_raw = text(cells[2])
         cans_raw = text(cells[3])
         regions, wormholes, everywhere = split_regions(regions_raw)
+        # "*" in the region column used to mean "every known system"; for
+        # sites listed on the "Silent Battleground" sheet it actually means
+        # "only the systems from that sheet", so restrict them accordingly.
+        restricted_to_systems = False
         if everywhere and battleground_names:
             wormholes = list(battleground_names)
+            restricted_to_systems = True
         kind = ((subsection or {}).get("kind")
                 or (section or {}).get("kind", "other"))
         if not security_raw and not regions_raw and not cans_raw:
@@ -264,6 +269,7 @@ def main():
             "regions": regions,
             "wormholes": wormholes,
             "everywhere": everywhere,
+            "restricted_to_systems": restricted_to_systems,
             "cans": parse_cans(cans_raw),
         })
 
