@@ -32,6 +32,7 @@ from urllib.parse import urlencode
 import requests
 from flask import (Flask, jsonify, redirect, render_template, request,
                    session, url_for)
+from markupsafe import Markup
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("EXPLORDB_PATH", os.path.join(BASE_DIR, "explor.db"))
@@ -1098,6 +1099,43 @@ def api_reference():
 @app.route("/health")
 def health():
     return jsonify({"ok": True, "sites": SITE_DB["siteCount"]})
+
+
+# ---------------------------------------------------------------------------
+# Inline stylesheet
+#
+# The site used to look like raw unstyled HTML for some visitors because the
+# external /static/style.css request never reached them (proxies that strip
+# static paths, cached old HTML, file:// previews, …).  To make that impossible
+# the stylesheet is now inlined into every rendered page below, so a page can
+# never be served as bare text.  Templates keep using {{ style_tag }}.
+# ---------------------------------------------------------------------------
+STYLE_FILE = os.path.join(BASE_DIR, "static", "style.css")
+_STYLE_CACHE = {"mtime": None, "css": ""}
+
+
+def get_style_css():
+    """Read static/style.css (cached per modification time)."""
+    try:
+        mtime = os.path.getmtime(STYLE_FILE)
+    except OSError:
+        return _STYLE_CACHE["css"]
+    if _STYLE_CACHE["mtime"] != mtime:
+        try:
+            with open(STYLE_FILE, encoding="utf-8") as fh:
+                _STYLE_CACHE["css"] = fh.read()
+            _STYLE_CACHE["mtime"] = mtime
+        except OSError:
+            pass
+    return _STYLE_CACHE["css"]
+
+
+@app.context_processor
+def inject_style():
+    css = get_style_css()
+    # "</style>" cannot appear inside an inline <style> element.
+    css = css.replace("</sty", "<\\/sty")
+    return dict(style_tag=Markup("<style>\n%s\n</style>" % css))
 
 
 if __name__ == "__main__":

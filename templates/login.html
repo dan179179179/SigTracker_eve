@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Log in · EVE Exploration Site Stats{% endblock %}
 {% block content %}
-<h1>Log in</h1>
+<h1>Identify your capsuleer</h1>
 <div class="panel login-panel">
   {% if sso_error %}
   <div class="error">{{ sso_error }}</div>
@@ -9,8 +9,9 @@
   <p style="margin:0 0 14px">
     <a class="btn primary" href="/auth/login_sso">Authorize with
        EVE Online SSO →</a>
+    <span style="color:var(--muted);margin-left:8px">(optional)</span>
   </p>
-  <p style="color:var(--muted)">The private ESI endpoint
+  <p class="hint">The private ESI endpoint
      GET /characters/{character_id}/location/ is called with the
      <b>Authorization</b> header taken from your input — nothing is hard-coded:
      <code>Authorization: Bearer &lt;your token&gt;</code>,
@@ -31,6 +32,6 @@
            placeholder="Bearer 123…">
     <button class="btn primary" type="submit" style="margin-top:14px">Find my character →</button>
   </form>
-  <p style="margin-top:14px"><a href="/" style="color:var(--muted)">← Back home</a></p>
+  <p style="margin-top:14px"><a href="/" class="hint">← Back home</a></p>
 </div>
 {% endblock %}

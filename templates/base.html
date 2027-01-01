@@ -1,10 +1,20 @@
+{# Base layout.
+
+   The stylesheet is INLINED into every page through {{ style_tag }}
+   (injected by app.py from static/style.css). That guarantees the UI is
+   always styled — even if a proxy, cache or a blocked request prevents the
+   external /static/style.css file from loading, the browser still receives
+   the full CSS inside the HTML document itself. #}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1220">
 <title>{% block title %}EVE Exploration Site Stats{% endblock %}</title>
-<link rel="stylesheet" href="/static/style.css">
+{{ style_tag }}
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 <header class="nav">
@@ -20,7 +30,7 @@
     </div>
     <a class="btn small" href="/auth/logout">Log out</a>
   {% else %}
-    <a class="btn primary" href="/auth/login">Log in with EVE SSO</a>
+    <a class="btn primary small" href="/auth/login">Identify by character name</a>
   {% endif %}
 </header>
 <main>

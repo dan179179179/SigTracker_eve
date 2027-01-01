@@ -54,16 +54,15 @@ fetch('/api/stats').then(r=>r.json()).then(d=>{
   $('stRelic').textContent = d.totals.relic_sites;
   const max = Math.max(1, ...d.top_site_types.map(t=>t[1]));
   $('topTypes').innerHTML = d.top_site_types.length ? d.top_site_types.map(([n,c])=>`
-    <div style="display:flex;align-items:center;gap:8px;margin:4px 0">
-      <span style="flex:0 0 320px;font-size:12px">${n}</span>
-      <div style="flex:1;background:var(--panel2);border-radius:4px;height:14px">
-        <div style="width:${100*c/max}%;background:linear-gradient(90deg,#2563eb,#4ea1ff);height:14px;border-radius:4px"></div></div>
-      <b style="color:var(--gold)">${c}</b>
-    </div>`).join('') : '<i class="hint">No data yet — record some observations in the tracker.</i>';
+    <div class="type-row">
+      <span class="name" title="${n}">${n}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${100*c/max}%"></div></div>
+      <b class="cnt">${c}</b>
+    </div>`).join('') : '<div class="empty">No data yet — record some observations in the tracker.</div>';
   const rows = d.systems.map(s=>`<tr><td>${s.system}</td>
     <td>${(s.security===null||s.security==='')?'<span class="badge b-sec-wh">W</span>':(+s.security).toFixed(2)}</td>
     <td>${s.region||'—'}</td><td class="num">${s.visits}</td><td class="num">${s.data}</td><td class="num">${s.relic}</td><td class="num">${s.cosmic}</td></tr>`).join('');
-  $('sysTable').querySelector('tbody').innerHTML = rows || '<tr><td colspan="7"><i>No systems visited yet.</i></td></tr>';
+  $('sysTable').querySelector('tbody').innerHTML = rows || '<tr><td colspan="7"><div class="empty">No systems visited yet.</div></td></tr>';
 });
 
 fetch('/api/reference').then(r=>r.json()).then(d=>{
@@ -75,7 +74,7 @@ $('btnQuery').onclick = async ()=>{
   if ($('qRegion').value.trim()) p.set('region', $('qRegion').value.trim());
   if ($('qSec').value) p.set('security', $('qSec').value);
   if ($('qWh').checked) p.set('wormhole','1');
-  if (!p.toString()) { $('queryOut').innerHTML='<i class="hint">Pick a region and/or security status first.</i>'; return; }
+  if (!p.toString()) { $('queryOut').innerHTML='<div class="empty">Pick a region and/or security status first.</div>'; return; }
   const d = await (await fetch('/api/possible_sites?'+p)).json();
   let html='';
   for (const [group, sites] of Object.entries(d.groups)) {
@@ -85,7 +84,7 @@ $('btnQuery').onclick = async ()=>{
         <td>${s.faction}</td><td>${s.tier||'—'}</td>
         <td style="color:var(--muted)">${s.cans.map(c=>c.count+'× '+c.name).join(', ')||'—'}</td></tr>`).join('') + '</tbody></table>';
   }
-  $('queryOut').innerHTML = html || '<i>No matching sites in the repository table for these conditions.</i>';
+  $('queryOut').innerHTML = html || '<div class="empty">No matching sites in the repository table for these conditions.</div>';
 };
 </script>
 {% endblock %}

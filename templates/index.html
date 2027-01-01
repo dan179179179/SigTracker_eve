@@ -5,14 +5,15 @@
 
 <div class="grid cols-3">
   <div class="panel">
-    <h3>1 · Authenticate</h3>
-    <p>Log in with <b>EVE SSO</b>. The app requests permission to read your
-      <b>current location</b>, <b>active ship</b>, <b>corporation</b> and
-      <b>alliance</b> so every observation is attributed correctly.</p>
+    <h3>1 · Identify yourself</h3>
+    <p>Enter your <b>character name</b> — it is resolved through the public ESI
+      API so every observation is attributed to the right capsuleer. (Optional
+      EVE SSO authorization additionally exposes your <b>current location</b>,
+      <b>active ship</b>, <b>corporation</b> and <b>alliance</b>.)</p>
     {% if logged_in %}
       <a class="btn gold" href="/tracker">Open tracker as {{ character.name }}</a>
     {% else %}
-      <a class="btn primary" href="/auth/login">Log in with EVE SSO</a>
+      <a class="btn primary" href="/auth/login">Identify by character name</a>
     {% endif %}
   </div>
   <div class="panel">
@@ -42,7 +43,7 @@
 
 <h2>Site reference (from repository table)</h2>
 <div class="panel">
-  <p id="refSummary">Loading reference database…</p>
+  <p id="refSummary" class="hint">Loading reference database…</p>
   <input type="text" id="refQ" placeholder="Search site name or region (e.g. 'Guristas Data Terminal', 'Black Rise')">
   <div id="refResults" style="margin-top:10px"></div>
 </div>
