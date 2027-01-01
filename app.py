@@ -272,6 +272,14 @@ def classify_signature(name):
         return "Data Site"
     if n.startswith("relic site"):
         return "Relic Site"
+    # Overview-window kind columns copied on their own ("Combat Site",
+    # "Gas Site", plain "Cosmic Signature" rows without a site name).
+    if n == "combat site":
+        return "Combat Site"
+    if n == "gas site":
+        return "Gas Cloud"
+    if n in ("cosmic signature", "cosmic anomaly"):
+        return "Cosmic Anomaly"
     for label, keys in SIGNATURE_RULES:
         for k in keys:
             if k in n:
@@ -279,38 +287,107 @@ def classify_signature(name):
     return "Other"
 
 
+# Columns that can appear in an EVE overview/scan-window copy besides the
+# site name itself (e.g. "HIO-921\tCosmic Signature\tCombat Site\t\t35.8%\t11.03 AU")
+SIG_KIND_COLUMNS = {
+    "cosmic signature", "cosmic anomaly", "data site", "relic site",
+    "ghost site", "combat site", "gas site", "mission site", "wormhole",
+    "anomaly", "signature", "derelict site", "debris site",
+}
+
+
+def _parse_sig_line(raw):
+    """Turn one copied overview/scan-window row into a signature record.
+
+    Understands both the plain scan-window style
+        Data Site - Local Angel Cartel Mainframe
+    and the tab/space separated overview export style
+        FKR-623   Cosmic Signature            0.0%    9.74 AU
+        HIO-921   Cosmic Signature  Combat Site       35.8%   11.03 AU
+    returning {"code","name","kind","percent","distance","raw","type"} or
+    None when the line carries no recognisable signature.
+    """
+    code = percent = distance = ""
+    # The clipboard copy of the overview window is tab-separated, but some
+    # clients collapse the tabs to runs of spaces — treat wide gaps as
+    # column separators too so both styles parse identically.
+    cells = [c.strip() for c in re.split(r"\t|\s{2,}", raw.strip()) if c.strip()]
+    if len(cells) > 1:
+        rest = []
+        for c in cells:
+            if re.fullmatch(r"[A-Z]{3}-\d{3}", c):
+                code = code or c
+            elif re.fullmatch(r"[\d.,]+\s?%", c):
+                percent = percent or c
+            elif re.fullmatch(r"[\d.,]+\s?(m|km|au)", c, re.I):
+                distance = distance or c
+            elif c.lower() in SIG_KIND_COLUMNS:
+                rest.append(c)          # keep kind columns, drop later
+            else:
+                rest.append(c)
+        # Prefer the last column that looks like a real site name; skip
+        # generic kind labels such as "Cosmic Signature".
+        name = ""
+        for c in reversed(rest):
+            low = c.lower()
+            if low == "cosmic signature" or low == "cosmic anomaly":
+                continue
+            if low in SIG_KIND_COLUMNS:
+                name = name or c       # e.g. "Gas Site" standing alone
+                continue
+            name = c
+            break
+        if not name:
+            name = next((c for c in rest if c), "")
+        kind = next((c for c in rest if c.lower() in SIG_KIND_COLUMNS), "")
+    else:
+        name = raw.strip()
+        m = re.search(r"([\d.,]+\s?%)", name)
+        if m:
+            percent = m.group(1)
+        m = re.search(r"([\d.,]+\s?(?:m|km|au))\b", name, re.I)
+        if m:
+            distance = m.group(1)
+        m = re.match(r"^([A-Z]{3}-\d{3})\s+", name)
+        if m:
+            code = m.group(1)
+            name = name[m.end():].strip()
+        kind = ""
+        for kw in sorted(SIG_KIND_COLUMNS, key=len, reverse=True):
+            if kw in name.lower() and kw not in ("signature", "anomaly"):
+                kind = name[name.lower().index(kw):]
+                break
+
+    # Clean up leftover noise for classification/display
+    clean = name
+    if percent:
+        clean = clean.replace(percent, " ")
+    if distance:
+        clean = clean.replace(distance, " ")
+    clean = re.sub(r"\s+", " ", clean).strip(" -\t")
+    if not clean:
+        return None
+    sig_type = classify_signature(clean)
+    return {"code": code, "name": clean, "kind": kind, "percent": percent,
+            "distance": distance, "raw": clean, "type": sig_type}
+
+
 def parse_pasted_signatures(text):
-    """Parse text pasted straight from the in-game scan window.
+    """Parse text pasted straight from the in-game scan window / overview.
 
     Handles lines like:
         Data Site - Local Angel Cartel Mainframe
         R 16m  L  Cosmic Signature  ...   (overview style)
         D 22km  Relic Site - Ruined Blood Raider Excavation
+        FKR-623\tCosmic Signature\t\t\t0.0%\t9.74 AU   (tabbed overview)
     """
     sigs = []
     for raw in text.splitlines():
-        line = raw.strip()
-        if not line:
+        if not raw.strip():
             continue
-        # Strip leading overview columns like "D 22km  L" / timestamps
-        line = line.replace("\t", " ")
-        m = None
-        # Keep only the meaningful part after a signature-type keyword
-        for kw in ("Data Site", "Relic Site", "Cosmic Anomaly", "Ghost Site",
-                   "Wormhole", "Signature", "Anomaly"):
-            idx = line.lower().find(kw.lower())
-            if idx != -1:
-                line = line[idx:]
-                break
-        else:
-            # drop distance tokens like "16m", "22km", "1.4 AU"
-            line = " ".join(t for t in line.split()
-                            if not re.fullmatch(r"[\d.,]+\s?(m|km|au)", t,
-                                                re.I))
-        if len(line) < 4:
-            continue
-        sig_type = classify_signature(line)
-        sigs.append({"raw": line, "type": sig_type})
+        sig = _parse_sig_line(raw)
+        if sig and len(sig["name"]) >= 4:
+            sigs.append(sig)
     return sigs
 
 
@@ -354,9 +431,28 @@ def init_db():
     CREATE TABLE IF NOT EXISTS site_entries (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         observation_id INTEGER, sig_name TEXT, sig_type TEXT,
-        first_seen REAL, last_seen REAL, cleared INTEGER DEFAULT 0
+        first_seen REAL, last_seen REAL, cleared INTEGER DEFAULT 0,
+        sig_code TEXT
+    );
+    CREATE TABLE IF NOT EXISTS system_scans (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        session_id INTEGER, character_id INTEGER,
+        system_id INTEGER, system_name TEXT, security REAL,
+        region_name TEXT, is_wormhole INTEGER,
+        ship_type_name TEXT,
+        initial_count INTEGER,
+        first_ts REAL, updated_ts REAL,
+        total_pastes INTEGER DEFAULT 1,
+        remaining_unscanned INTEGER,
+        completed INTEGER DEFAULT 0,
+        completed_ts REAL,
+        detail TEXT
     );
     """)
+    try:
+        c.execute("ALTER TABLE site_entries ADD COLUMN sig_code TEXT")
+    except sqlite3.OperationalError:
+        pass  # column already present
     c.commit()
     c.close()
 
@@ -1278,6 +1374,174 @@ def api_session_start():
     return jsonify({"session_id": sid})
 
 
+# ---------------------------------------------------------------------------
+# System signature-scan progress (paste-by-paste replacement tracking)
+# ---------------------------------------------------------------------------
+
+def _sig_key(s):
+    """Stable identity of a signature: its overview code when present."""
+    return (s.get("code") or "").strip().upper()
+
+
+def _scan_row_payload(r):
+    try:
+        detail = json.loads(r["detail"] or "[]")
+    except (json.JSONDecodeError, TypeError):
+        detail = []
+    return {
+        "id": r["id"], "system_id": r["system_id"],
+        "system_name": r["system_name"], "security": r["security"],
+        "region_name": r["region_name"],
+        "is_wormhole": bool(r["is_wormhole"]),
+        "ship_type_name": r["ship_type_name"],
+        "initial_count": r["initial_count"],
+        "first_ts": r["first_ts"], "updated_ts": r["updated_ts"],
+        "total_pastes": r["total_pastes"],
+        "remaining_unscanned": r["remaining_unscanned"],
+        "completed": bool(r["completed"]), "completed_ts": r["completed_ts"],
+        "signatures": detail,
+    }
+
+
+@app.route("/api/system_scan", methods=["POST"])
+def api_system_scan():
+    """Track the gradual scanning-down of one system's signatures.
+
+    First paste for a system records the initial number of signatures.
+    Every following paste replaces still-unscanned signatures by the ones
+    that are scanned down; once nothing unscanned is left the record is
+    finalised with the full scan info.
+    """
+    ch = current_character() or {}
+    b = request.get_json(silent=True) or {}
+    sigs = b.get("signatures") or parse_pasted_signatures(b.get("text", ""))
+    sys_name = (b.get("system_name") or "").strip()
+    sys_id = b.get("system_id")
+    if not sys_name and not sys_id:
+        return jsonify({"error": "system name or id required"}), 400
+    now = time.time()
+
+    c = db()
+    row = c.execute(
+        "SELECT * FROM system_scans WHERE completed = 0 AND ("
+        " system_id IS NOT NULL AND system_id = ?"
+        " OR (? IS NOT NULL AND system_name = ?))"
+        " ORDER BY updated_ts DESC LIMIT 1",
+        (sys_id, sys_name, sys_name)).fetchone()
+
+    if row is None:
+        # ---- first paste in this system: count & record ----
+        detail = [dict(s, status="unscanned") for s in sigs]
+        cur = c.execute(
+            "INSERT INTO system_scans (session_id, character_id, system_id,"
+            " system_name, security, region_name, is_wormhole,"
+            " ship_type_name, initial_count, first_ts, updated_ts,"
+            " total_pastes, remaining_unscanned, completed, detail)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,1,?,0,?)",
+            (b.get("session_id"), ch.get("id"), sys_id, sys_name,
+             b.get("security_status"), b.get("region_name"),
+             1 if b.get("is_wormhole") else 0, b.get("ship_type_name"),
+             len(sigs), now, now, len(sigs), json.dumps(detail)))
+        scan_id = cur.lastrowid
+        completed_ts = None
+        replaced, gone, added = [], [], []
+    else:
+        # ---- follow-up paste: replace unscanned by scanned-down ones ----
+        detail = json.loads(row["detail"] or "[]")
+        prev = {(_sig_key(s) or s.get("raw", "")).upper(): s for s in detail}
+        pasted_keys = {(_sig_key(s) or s.get("raw", "")).upper() for s in sigs}
+
+        replaced, gone = [], []
+        for s in detail:
+            k = (_sig_key(s) or s.get("raw", "")).upper()
+            if s.get("status") == "unscanned" and k not in pasted_keys:
+                s["status"] = "scanned"
+                s["scanned_ts"] = now
+                replaced.append(k)
+            elif s.get("status") == "scanned" and k in pasted_keys:
+                # reappeared although previously scanned — back to pending
+                s["status"] = "unscanned"
+                s.pop("scanned_ts", None)
+        seen = set(prev)
+        added = []
+        for s in sigs:
+            k = (_sig_key(s) or s.get("raw", "")).upper()
+            if k not in seen:
+                entry = dict(s, status="unscanned", first_seen=now)
+                detail.append(entry)
+                added.append(k)
+        # update snapshot fields of entries still present
+        for s in sigs:
+            k = (_sig_key(s) or s.get("raw", "")).upper()
+            for d in detail:
+                if (_sig_key(d) or d.get("raw", "")).upper() == k:
+                    for f in ("name", "kind", "percent", "distance",
+                              "raw", "type"):
+                        if s.get(f):
+                            d[f] = s[f]
+                    break
+        gone = [k for k in replaced if k not in pasted_keys]
+
+        remaining = sum(1 for s in detail if s.get("status") != "scanned")
+        completed = 1 if remaining == 0 else 0
+        completed_ts = now if completed and not row["completed"] \
+            else row["completed_ts"]
+        c.execute(
+            "UPDATE system_scans SET total_pastes = total_pastes + 1,"
+            " updated_ts = ?, remaining_unscanned = ?, completed = ?,"
+            " completed_ts = ?, detail = ?, ship_type_name = COALESCE(?, ship_type_name)"
+            " WHERE id = ?",
+            (now, remaining, completed, completed_ts, json.dumps(detail),
+             b.get("ship_type_name"), row["id"]))
+        scan_id = row["id"]
+
+    row = c.execute("SELECT * FROM system_scans WHERE id = ?",
+                    (scan_id,)).fetchone()
+    c.commit()
+    c.close()
+
+    payload = _scan_row_payload(row)
+    payload.update({
+        "scan_id": scan_id,
+        "parsed": len(sigs),
+        "replaced": replaced, "gone": gone, "added": added,
+        "just_completed": completed_ts is not None,
+    })
+    return jsonify(payload)
+
+
+@app.route("/api/system_scan/current")
+def api_system_scan_current():
+    """Active (or most recent) scan-progress record for a system."""
+    name = (request.args.get("system") or "").strip()
+    sid = request.args.get("system_id")
+    c = db()
+    if sid:
+        row = c.execute("SELECT * FROM system_scans WHERE system_id = ?"
+                        " ORDER BY completed, updated_ts DESC LIMIT 1",
+                        (int(sid),)).fetchone()
+    elif name:
+        row = c.execute("SELECT * FROM system_scans WHERE system_name = ?"
+                        " ORDER BY completed, updated_ts DESC LIMIT 1",
+                        (name,)).fetchone()
+    else:
+        row = None
+    c.close()
+    if row is None:
+        return jsonify({"scan": None})
+    return jsonify({"scan": _scan_row_payload(row)})
+
+
+@app.route("/api/system_scans")
+def api_system_scans():
+    """Completed (and active) system scan summaries for the log panel."""
+    c = db()
+    rows = c.execute("SELECT * FROM system_scans ORDER BY updated_ts DESC"
+                     " LIMIT 200").fetchall()
+    c.close()
+    return jsonify({"scans": [_scan_row_payload(r) for r in rows]})
+
+
 @app.route("/api/observation", methods=["POST"])
 def api_observation():
     """Store one snapshot: where the capsuleer is on the site + what the
@@ -1310,9 +1574,10 @@ def api_observation():
     now = time.time()
     for s in sigs:
         c.execute("INSERT INTO site_entries (observation_id, sig_name,"
-                  " sig_type, first_seen, last_seen) VALUES (?,?,?,?,?)",
+                  " sig_type, first_seen, last_seen, sig_code)"
+                  " VALUES (?,?,?,?,?,?)",
                   (obs_id, s.get("raw", s.get("name", "?")), s["type"],
-                   now, now))
+                   now, now, s.get("code") or None))
     c.commit()
     c.close()
     return jsonify({"observation_id": obs_id, "counts": counts})
