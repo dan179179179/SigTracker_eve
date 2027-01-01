@@ -35,7 +35,7 @@ A web app for collecting statistics on EVE Online exploration sites.
 
 ## Setup
 ```bash
-cd _PRG
+git clone https://github.com/dan179179179/SigTracker_eve.git
 cd SigTracker_eve
 pip install -r requirements.txt
 python build_sites.py
