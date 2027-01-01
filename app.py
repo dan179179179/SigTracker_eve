@@ -44,6 +44,13 @@ ESI_BASE = "https://esi.evetech.net/latest"
 ESI_IDS_URL = "https://esi.evetech.net/universe/ids"        # names -> ids
 ESI_NAMES_URL = "https://esi.evetech.net/universe/names"    # ids -> names
 
+# Routes that capsuleers whose alliance is not REQUIRED_ALLIANCE may still use
+PUBLIC_PATHS = {"/auth/login", "/auth/logout", "/auth/token", "/health"}
+
+# Only members of this alliance (resolved through the ESI history endpoints
+# below) are allowed past the landing page into the site itself.
+REQUIRED_ALLIANCE = os.environ.get("REQUIRED_ALLIANCE", "EvE-Scout Enclave")
+
 # ESI compatibility date used on authenticated calls (per the sample
 # integration: header X-Compatibility-Date: 2026-11-19).
 ESI_COMPAT_DATE = os.environ.get("ESI_COMPAT_DATE", "2026-11-19")
@@ -525,6 +532,116 @@ def fetch_character_location(character_id):
     return None
 
 
+def _most_recent(entries):
+    """Return the most recent entry of an ESI history list.
+
+    Both /characters/{id}/corporationhistory/ and
+    /corporations/{id}/alliancehistory/ come back newest-first, but we sort
+    explicitly on ``start_date`` so the current record is picked even if ESI
+    ever changes the ordering. Records without an id (the capsuleer left the
+    corporation / the corp left the alliance) are kept as-is: they simply mean
+    "no corporation" / "no alliance" right now."""
+    if not isinstance(entries, list) or not entries:
+        return None
+    def key(e):
+        return e.get("start_date") or ""
+    return max((e for e in entries if isinstance(e, dict)), key=key,
+               default=None)
+
+
+def fetch_corporation_history(character_id):
+    """GET https://esi.evetech.net/characters/{character_id}/corporationhistory
+    -> the full history list (or None when the call fails)."""
+    return esi_get(f"/characters/{character_id}/corporationhistory/")
+
+
+def fetch_current_corporation_id(character_id):
+    """Corporation the capsuleer belongs to *now*: the most recent entry of
+    GET /characters/{character_id}/corporationhistory/."""
+    latest = _most_recent(fetch_corporation_history(character_id))
+    return (latest or {}).get("corporation_id")
+
+
+def fetch_alliance_history(corporation_id):
+    """GET https://esi.evetech.net/corporations/{corporation_id}/alliancehistory
+    -> the full history list (or None when the call fails)."""
+    return esi_get(f"/corporations/{corporation_id}/alliancehistory/")
+
+
+def fetch_current_alliance_id(corporation_id):
+    """Alliance the corporation belongs to *now*: the most recent entry of
+    GET /corporations/{corporation_id}/alliancehistory/ (a missing
+    ``alliance_id`` means the corp is not in an alliance)."""
+    latest = _most_recent(fetch_alliance_history(corporation_id))
+    return (latest or {}).get("alliance_id")
+
+
+def fetch_character_affiliation(character_id):
+    """Resolve the capsuleer's current corporation & alliance through ESI:
+
+      1. GET /characters/{character_id}/corporationhistory/  -> corp id
+         (only the most recent entry is used);
+      2. GET /corporations/{corporation_id}/alliancehistory/ -> alliance id
+         (only the most recent entry is used);
+      3. POST /universe/names/  -> ids to display names.
+
+    Returns a dict with corporation_id / corporation_name / alliance_id /
+    alliance_name (values are None when ESI is unreachable or the capsuleer
+    has no corp/alliance)."""
+    out = {"corporation_id": None, "corporation_name": None,
+           "alliance_id": None, "alliance_name": None}
+    corp_id = fetch_current_corporation_id(character_id)
+    if not corp_id:
+        # No usable history record — fall back to the current-corp endpoint.
+        corp_id = (esi_get(f"/characters/{character_id}/corporation/")
+                   or {}).get("corporation_id")
+    out["corporation_id"] = corp_id
+    alliance_id = None
+    if corp_id:
+        alliance_id = fetch_current_alliance_id(corp_id)
+        out["alliance_id"] = alliance_id
+    names = resolve_names([cid for cid in (corp_id, alliance_id) if cid])
+    if corp_id:
+        out["corporation_name"] = (names.get(corp_id) or {}).get("name")
+    if alliance_id:
+        out["alliance_name"] = (names.get(alliance_id) or {}).get("name")
+    return out
+
+
+def alliance_gate_ok(character):
+    """True when the identified capsuleer may enter the site, i.e. the most
+    recent alliancehistory entry resolves to ``REQUIRED_ALLIANCE``."""
+    if not character:
+        return False
+    name = (character.get("alliance_name") or "").strip()
+    if not name:
+        return False
+    return name.lower() == REQUIRED_ALLIANCE.strip().lower()
+
+
+@app.before_request
+def require_alliance():
+    """Only members of ``REQUIRED_ALLIANCE`` may proceed to the site itself.
+
+    The landing page (/), the login/logout/token routes and /health stay
+    reachable so a capsuleer can identify (and log out again); every other
+    page/API redirects anonymous visitors to the login page and non-members
+    back to the "alliance required" notice."""
+    path = request.path or "/"
+    if path in PUBLIC_PATHS or path.startswith("/static"):
+        return None
+    character = current_character()
+    if not character:
+        return redirect(url_for("auth_login", next=path))
+    if alliance_gate_ok(character):
+        return None
+    if _wants_json():
+        return jsonify({"ok": False, "error": (
+            f"Alliance “{character.get('alliance_name') or 'none'}” is not "
+            f"authorised — this site is limited to “{REQUIRED_ALLIANCE}”.")}), 403
+    return render_template("no_alliance.html", character=character), 403
+
+
 def resolve_names(ids):
     """Convert a list of ESI IDs to names via /universe/names/.
     Returns {id: {"name": ..., "category": ...}}."""
@@ -589,15 +706,13 @@ def _login_character(name):
         hit = names.get(system_id) or {}
         character["system_name"] = hit.get("name")
 
-    # Enrich with public corporation info (best effort; esi_get returns
-    # None on error so a missing/forbidden endpoint never breaks login)
-    corp_info = esi_get(f"/characters/{char_id}/corporation/") or {}
-    corp_id = corp_info.get("corporation_id")
-    if corp_id:
-        corp_names = resolve_names([corp_id])
-        character["corporation_id"] = corp_id
-        character["corporation_name"] = (corp_names.get(corp_id) or {}).get(
-            "name")
+    # Enrich with the public corporation & alliance info, taken from the ESI
+    # history endpoints and using only the most recent entry of each list
+    # (best effort; esi_get returns None on error so a missing/forbidden
+    # endpoint never breaks login):
+    #   GET /characters/{character_id}/corporationhistory/  -> corporation
+    #   GET /corporations/{corporation_id}/alliancehistory/ -> alliance
+    character.update(fetch_character_affiliation(char_id))
     return character
 
 
@@ -687,12 +802,27 @@ def auth_login():
               (character["id"], character["name"],
                character.get("corporation_id"),
                character.get("corporation_name"),
-               None, None, time.time()))
+               character.get("alliance_id"),
+               character.get("alliance_name"), time.time()))
     c.commit()
     c.close()
     if _wants_json():
-        return jsonify({"ok": True, "character": character})
-    return redirect(url_for("tracker"))
+        return jsonify({"ok": True, "character": character,
+                        "allowed": alliance_gate_ok(character),
+                        "required_alliance": REQUIRED_ALLIANCE})
+    # Only members of REQUIRED_ALLIANCE may proceed to the site itself;
+    # everyone else stays on the login page with an explanatory notice.
+    if not alliance_gate_ok(character):
+        error = (f"Character “{character['name']}” belongs to the alliance "
+                 f"“{character.get('alliance_name') or 'no alliance'}”, but "
+                 f"this site is limited to “{REQUIRED_ALLIANCE}”.")
+        return render_template("login.html", error=error, value=name,
+                               token_value=token), 403
+    target = (request.args.get("next") or request.form.get("next")
+              or url_for("tracker"))
+    if not target.startswith("/"):
+        target = url_for("tracker")
+    return redirect(target)
 
 
 @app.route("/auth/token", methods=["GET", "POST"])
@@ -855,9 +985,12 @@ def auth_callback():
                   (character["id"], character.get("name"),
                    character.get("corporation_id"),
                    character.get("corporation_name"),
-                   None, None, time.time()))
+                   character.get("alliance_id"),
+                   character.get("alliance_name"), time.time()))
         c.commit()
         c.close()
+    # The alliance gate (/tracker & friends) handles non-members; members of
+    # REQUIRED_ALLIANCE proceed to the site itself.
     return redirect(url_for("tracker"))
 
 # ---------------------------------------------------------------------------
