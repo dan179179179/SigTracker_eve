@@ -595,7 +595,7 @@ document.getElementById('refQ').addEventListener('input', e=>{
         <td>${s.name}</td>
         <td><span class="badge b-${s.siteType==='data'?'data':s.siteType==='relic'?'relic':'other'}">${s.siteType}</span></td>
         <td>${s.secClass}</td>
-        <td style="max-width:340px;color:var(--muted)">${s.regions.join(', ')}</td></tr>`).join('');
+        <td style="max-width:340px;color:var(--muted)">${[...s.regions, ...(s.wormholes||[])].join(', ')}</td></tr>`).join('');
       document.getElementById('refResults').innerHTML =
         `<table><thead><tr><th>Site</th><th>Type</th><th>Sec</th><th>Regions</th></tr></thead><tbody>${rows}</tbody></table>`;
     });

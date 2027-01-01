@@ -17,7 +17,7 @@
   <div class="panel">
     <h3>Capsuleer status</h3>
     <div class="loc-chip" id="locChips">
-      <div class="item">System: <b id="locSystem">unknown</b> <span class="badge" id="locSec"></span></div>
+      <div class="item">System: <b id="locSystem">unknown</b> <span class="badge" id="locSec"></span> <span class="badge b-other" id="sbBadge" style="display:none" title="Silent Battleground system (from the EvE online sites.xlsx sheet)">⚔ Silent Battleground</span></div>
       <div class="item">Region: <b id="locRegion">—</b></div>
       <div class="item">Ship: <b id="locShip">—</b></div>
       <div class="item">Corp: <b>{{ character.corporation_name if logged_in else '—' }}</b></div>
@@ -89,6 +89,7 @@ const state = {
   loc: { system_id:null, system_name:null, security_status:null,
          region_name:null, is_wormhole:false, ship_type_name:null },
   lastSystem: null,
+  sbSystems: null,   // Silent Battleground systems from the spreadsheet (cached)
 };
 const $ = id => document.getElementById(id);
 
@@ -105,7 +106,25 @@ function renderLoc(){
   $('locRegion').textContent = L.region_name || (L.is_wormhole ? 'Wormhole space' : '—');
   $('locShip').textContent = L.ship_type_name || '—';
   secBadge(L.security_status, L.is_wormhole);
+  updateSbBadge();
   loadPossible();
+}
+
+/* ---------- Silent Battleground flag (second sheet of the spreadsheet) ---------- */
+function isSilentBattleground(){
+  const L = state.loc;
+  if (!state.sbSystems) return false;
+  const sid = L.system_id != null ? String(L.system_id) : null;
+  const name = (L.system_name || '').trim().toUpperCase();
+  return state.sbSystems.some(s => (sid && String(s.system_id) === sid)
+                                || (name && s.name.toUpperCase() === name));
+}
+function updateSbBadge(){
+  const el = $('sbBadge');
+  if (!el) return;
+  const on = isSilentBattleground();
+  el.style.display = on ? '' : 'none';
+  if (on) speak('Warning: you are in a Silent Battleground system. Timer sites may be active here.');
 }
 
 /* ---------- voice advice (Web Speech API) ---------- */
@@ -176,7 +195,12 @@ async function loadPossible(){
   if (L.is_wormhole) p.set('wormhole','1');
   if (!p.toString()) { $('possibleSites').textContent = 'Set a location first.'; return; }
   const d = await (await fetch('/api/possible_sites?'+p)).json();
+  if (Array.isArray(d.silentBattlegroundSystems)) state.sbSystems = d.silentBattlegroundSystems;
+  updateSbBadge();
   let html = '';
+  if (isSilentBattleground()) {
+    html += `<div class="badge b-other" style="display:inline-block;margin-bottom:8px">⚔ Silent Battleground system — timer sites possible</div>`;
+  }
   for (const [group, sites] of Object.entries(d.groups)) {
     html += `<div style="margin-bottom:8px"><b>${group}</b> (${sites.length})</div><ul style="margin:0 0 10px;padding-left:18px">`;
     html += sites.slice(0,12).map(s=>`<li>${s.name}${s.tier?` <span class="badge b-other">${s.tier}</span>`:''}</li>`).join('');
@@ -250,7 +274,7 @@ function log(msg){
 
 /* ---------- init ---------- */
 fetch('/api/reference').then(r=>r.json()).then(d=>{
-  $('regionList').innerHTML = d.regions.filter(r=>!r.startsWith('Class')&&!r.startsWith('All')).map(r=>`<option>${r}</option>`).join('');
+  $('regionList').innerHTML = [...d.regions, ...(d.wormholes||[])].map(r=>`<option>${r}</option>`).join('');
 });
 refreshLocation(false);
 renderSiteTrack();

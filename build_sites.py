@@ -1,5 +1,24 @@
 #!/usr/bin/env python3
-"""Parse 'EvE online sites.xlsx' into static/sites.json for the web app."""
+"""Parse 'EvE online sites.xlsx' into static/sites.json for the web app.
+
+Spreadsheet layout (as of the manual rework of the sheet):
+
+  Sheet "MAIN"
+    row 1 header:  Site Name | <regions / wormholes> | security | Can Names & Exact Number of Cans
+    section rows   a single cell starting with "**", e.g. "**LOW-SECURITY SPACE DATA SITES**".
+                   They carry no data, they only label the block below them.
+    site rows      col A = site name, col B = comma separated list of regions *and*
+                   individual wormhole systems ("A-R00001" … "F-R00030"),
+                   col C = security class ("high-sec" / "low-sec" / "null-sec" / "any"),
+                   col D = comma separated cans, each "Nx <container name>".
+    plain sub-headers (no "**") group the last block: "SPECIAL", "SLEEPER CACHES".
+    "*" in the region column means "every known system" (Silent Battleground).
+    "N/A for now" in the can column means the cans are not documented yet.
+
+  Sheet "Silent Battleground"
+    Two columns, no header: wormhole system name (J-space) -> solar system ID.
+    These are the 33 systems that host the "Silent Battleground" site.
+"""
 import json
 import os
 import re
@@ -10,7 +29,12 @@ XLSX = os.path.join(HERE, "EvE online sites.xlsx")
 OUT_DIR = os.path.join(HERE, "static")
 OUT = os.path.join(OUT_DIR, "sites.json")
 
-# Section headers found in the spreadsheet -> classification metadata
+MAIN_SHEET = "MAIN"
+BATTLEGROUND_SHEET = "Silent Battleground"
+
+# Section headers found in the spreadsheet -> classification metadata.
+# The per-row "security" column is authoritative; this mapping is only used
+# when that column is empty (sub-headers such as SPECIAL / Silent Battleground).
 SECTION_META = {
     "**HIGH-SECURITY SPACE DATA SITES**":        {"sec": "highsec", "kind": "data"},
     "**HIGH-SECURITY SPACE RELIC SITES**":       {"sec": "highsec", "kind": "relic"},
@@ -22,86 +46,244 @@ SECTION_META = {
     "**STANDARD (Low-Sec) GHOST SITES**":        {"sec": "lowsec",  "kind": "ghost"},
     "**IMPROVED (Null-Sec) GHOST SITES**":       {"sec": "nullsec", "kind": "ghost"},
     "**SUPERIOR (Wormhole) GHOST SITES**":       {"sec": "wormhole","kind": "ghost"},
-    "**DRONE DATA SITES**":                      {"sec": "any",     "kind": "data"},
-    "**DRONE RELIC SITES**":                     {"sec": "any",     "kind": "relic"},
-    "**HIGH-SECURITY STYLE DATA SITES**":        {"sec": "any",     "kind": "data"},
-    "**HIGH-SECURITY STYLE RELIC SITES**":       {"sec": "any",     "kind": "relic"},
+    "**DRONE DATA SITES**":                      {"sec": "nullsec", "kind": "data"},
+    "**DRONE RELIC SITES**":                     {"sec": "nullsec", "kind": "relic"},
+    "**HIGH-SECURITY STYLE DATA SITES**":        {"sec": "highsec", "kind": "data"},
+    "**HIGH-SECURITY STYLE RELIC SITES**":       {"sec": "highsec", "kind": "relic"},
+}
+
+# Plain (non "**") sub-headers inside the last block.  Rows underneath inherit
+# their kind unless the row itself says otherwise.
+SUBSECTION_META = {
+    "SPECIAL":         {"kind": "special"},
+    "SLEEPER CACHES":  {"kind": "cache"},
+}
+
+# Values accepted in the "security" column -> internal bucket used by app.py
+SECURITY_ALIASES = {
+    "high-sec": "highsec", "highsec": "highsec", "hs": "highsec",
+    "low-sec": "lowsec", "lowsec": "lowsec", "ls": "lowsec",
+    "null-sec": "nullsec", "nullsec": "nullsec", "0.0": "nullsec",
+    "null": "nullsec",
+    "wormhole": "wormhole", "j-space": "wormhole", "wh": "wormhole",
+    "any": "any", "": "any",
 }
 
 FACTIONS = [
     "Angel Cartel", "Blood Raider", "Guristas", "Sansha", "Serpentis",
-    "Legion", "Rogue Drone", "Martian", "Jove", "AEGIS",
+    "Legion", "Rogue Drone", "Martian", "Jove", "AEGIS", "Sleeper",
 ]
+
+TIERS = ["Local", "Regional", "Central", "Lesser", "Standard", "Improved",
+         "Superior", "Crumbling", "Decayed", "Ruined", "Abandoned",
+         "Limited"]
+
+# Wormhole systems listed directly in the region column, e.g. "C-R000013".
+# The sheet is not consistent about how many digits it pads with (both
+# "C-R00009" and "C-R000013" appear), so anything after "-R" is accepted.
+WORMHOLE_RE = re.compile(r"^[A-Z]-R\d+$", re.I)
+# "Class 1 WH Space"-style entries from the previous formatting of the sheet.
+CLASS_WH_RE = re.compile(r"^class\s+\d", re.I)
+ALL_SPACE_TOKENS = {"*", "all", "all space", "new eden", "everywhere"}
+NO_DATA_TOKENS = {"n/a", "n/a for now", "na", "none", "-", ""}
+
+
+def text(value) -> str:
+    """Cell value -> stripped string (numbers kept as text)."""
+    if value is None:
+        return ""
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value).strip()
 
 
 def detect_faction(name: str) -> str:
+    low = name.lower()
     for f in FACTIONS:
-        if f.lower() in name.lower():
+        if f.lower() in low:
             return f
-    if "drone" in name.lower():
+    if "drone" in low:
         return "Rogue Drone"
+    if "sleeper" in low or "battleground" in low:
+        return "Sleeper"
     return "Other"
 
 
 def tier_of(name: str) -> str:
-    n = name.lower()
-    for t in ("superior", "improved", "standard", "lesser", "central",
-              "regional", "local"):
-        if n.startswith(t):
-            return t.capitalize()
+    low = name.lower()
+    for t in TIERS:
+        if low.startswith(t.lower()):
+            return t
     return ""
 
 
 def parse_cans(cans: str):
-    """'2x Angel Cartel Info Shard, 1x Com Tower' -> [{'name':..,'count':..}]"""
+    """'2x Angel Cartel Info Shard, 1x Com Tower' -> [{'name':..,'count':..}]
+
+    Parenthesised notes are kept out of the container name and returned
+    separately as 'note' so the UI can show them without breaking the
+    "Nx <name>" display.
+    """
     out = []
     if not cans:
         return out
-    for part in re.split(r",\s*(?=\d+x)", cans):
-        m = re.match(r"\s*(\d+)\s*x\s+(.*)", part)
-        if m:
-            out.append({"count": int(m.group(1)), "name": m.group(2).strip()})
-        elif part.strip():
-            out.append({"count": 1, "name": part.strip()})
+    if cans.strip().lower() in NO_DATA_TOKENS:
+        return out
+    # Split on commas, but never inside parentheses (the AEGIS row has a
+    # note containing a comma).
+    parts, buf, depth = [], "", 0
+    for ch in cans:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        if ch == "," and depth == 0:
+            parts.append(buf)
+            buf = ""
+        else:
+            buf += ch
+    parts.append(buf)
+
+    for part in parts:
+        part = part.strip(" .")
+        if not part or part.lower() in NO_DATA_TOKENS:
+            continue
+        m = re.match(r"^(\d+)\s*x\s+(.*)$", part, flags=re.I)
+        count, rest = (int(m.group(1)), m.group(2)) if m else (1, part)
+        note = ""
+        nm = re.search(r"\((.*?)\)", rest)
+        if nm:
+            note = nm.group(1).strip()
+            rest = (rest[:nm.start()] + " " + rest[nm.end():])
+        entry = {"count": count, "name": re.sub(r"\s+", " ", rest).strip()}
+        if note:
+            entry["note"] = note
+        out.append(entry)
     return out
 
 
-def main():
-    wb = openpyxl.load_workbook(XLSX)
-    ws = wb.worksheets[0]
-    sites = []
-    section = None
-    for row in ws.iter_rows(min_row=2, values_only=True):
-        name = (row[0] or "").strip() if isinstance(row[0], str) else row[0]
+def split_regions(raw: str):
+    """Region column -> (regions, wormholes, everywhere_flag)."""
+    regions, wormholes = [], []
+    everywhere = False
+    for token in raw.split(","):
+        token = re.sub(r"\s+", " ", token).strip()
+        if not token:
+            continue  # the sheet contains stray empty entries ("..., , ...")
+        if token.lower() in ALL_SPACE_TOKENS:
+            everywhere = True
+            continue
+        if CLASS_WH_RE.match(token):
+            continue  # superseded by the explicit wormhole systems
+        if WORMHOLE_RE.match(token):
+            if token not in wormholes:
+                wormholes.append(token)
+            continue
+        if token not in regions:
+            regions.append(token)
+    return regions, wormholes, everywhere
+
+
+def sec_bucket(raw: str, section: dict) -> str:
+    value = (raw or "").strip().lower()
+    if value in SECURITY_ALIASES:
+        return SECURITY_ALIASES[value]
+    if value:
+        return value.replace("-", "").replace(" ", "")
+    return (section or {}).get("sec", "any")
+
+
+def read_battleground(wb):
+    """Sheet 'Silent Battleground' -> [{'name', 'system_id'}]."""
+    if BATTLEGROUND_SHEET not in wb.sheetnames:
+        return []
+    systems = []
+    for row in wb[BATTLEGROUND_SHEET].iter_rows(values_only=True):
+        name = text(row[0]) if row else ""
+        sid = text(row[1]) if len(row) > 1 else ""
         if not name:
             continue
-        if name.startswith("**"):
-            section = SECTION_META.get(name.upper(), {"sec": "any", "kind": "other"})
+        if not re.match(r"^J\d+$", name, re.I):
+            continue  # skip header/label rows
+        systems.append({"name": name,
+                        "system_id": int(sid) if sid.isdigit() else None})
+    return systems
+
+
+def main():
+    wb = openpyxl.load_workbook(XLSX, data_only=True)
+    ws = wb[MAIN_SHEET] if MAIN_SHEET in wb.sheetnames else wb.worksheets[0]
+
+    battleground = read_battleground(wb)
+    battleground_names = [s["name"] for s in battleground]
+
+    sites = []
+    section = None
+    subsection = None
+    for row in ws.iter_rows(min_row=2, values_only=True):
+        cells = list(row) + [None] * 4
+        name = text(cells[0])
+        if not name:
             continue
-        regions_raw = (row[1] or "").strip() if isinstance(row[1], str) else ""
-        cans_raw = (row[2] or "").strip() if isinstance(row[2], str) else ""
-        regions = [r.strip() for r in regions_raw.split(",") if r.strip()]
+        upper = name.upper()
+        if upper.startswith("**"):
+            meta = SECTION_META.get(upper, {"sec": "any", "kind": "other"})
+            section = dict(meta, title=upper.strip("* ").title())
+            subsection = None
+            continue
+        if not text(cells[1]) and not text(cells[3]):
+            candidate = SUBSECTION_META.get(upper)
+            if candidate is None and section is None:
+                continue
+            # plain grouping header line ("SPECIAL", "SLEEPER CACHES") — the
+            # sheet also uses bare site names as group labels here.
+            subsection = candidate or {"kind": (section or {}).get("kind")}
+            subsection["title"] = upper.title()
+            continue
+
+        regions_raw = text(cells[1])
+        security_raw = text(cells[2])
+        cans_raw = text(cells[3])
+        regions, wormholes, everywhere = split_regions(regions_raw)
+        if everywhere and battleground_names:
+            wormholes = list(battleground_names)
+        kind = ((subsection or {}).get("kind")
+                or (section or {}).get("kind", "other"))
+        if not security_raw and not regions_raw and not cans_raw:
+            continue  # nothing known about this line
+        group = ((subsection or {}).get("title")
+                 or (section or {}).get("title", ""))
         sites.append({
             "name": name,
-            "section": name and (section or {}).get("kind", "other"),
-            "secClass": (section or {}).get("sec", "any"),
-            "siteType": (section or {}).get("kind", "other"),
+            "section": (section or {}).get("kind", "other"),
+            "group": group,
+            "secClass": sec_bucket(security_raw, section),
+            "siteType": kind,
             "faction": detect_faction(name),
             "tier": tier_of(name),
             "regions": regions,
+            "wormholes": wormholes,
+            "everywhere": everywhere,
             "cans": parse_cans(cans_raw),
         })
 
     unique_regions = sorted({r for s in sites for r in s["regions"]})
-    data = {"generated_from": "EvE online sites.xlsx",
+    unique_wormholes = sorted({w for s in sites for w in s["wormholes"]})
+    data = {"generated_from": os.path.basename(XLSX),
             "siteCount": len(sites),
             "regions": unique_regions,
+            "wormholes": unique_wormholes,
+            "silentBattlegroundSystems": battleground,
             "sites": sites}
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1)
     print(f"Wrote {len(sites)} sites to {OUT}")
-    print(f"{len(unique_regions)} distinct region entries")
+    print(f"{len(unique_regions)} distinct regions, "
+          f"{len(unique_wormholes)} wormhole systems referenced")
+    if battleground:
+        print(f"{len(battleground)} Silent Battleground systems "
+              f"from sheet '{BATTLEGROUND_SHEET}'")
 
 
 if __name__ == "__main__":

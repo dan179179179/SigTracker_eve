@@ -66,7 +66,7 @@ fetch('/api/stats').then(r=>r.json()).then(d=>{
 });
 
 fetch('/api/reference').then(r=>r.json()).then(d=>{
-  $('qRegionList').innerHTML = d.regions.filter(r=>!r.startsWith('Class')&&!r.startsWith('All')).map(r=>`<option>${r}</option>`).join('');
+  $('qRegionList').innerHTML = [...d.regions, ...(d.wormholes||[])].map(r=>`<option>${r}</option>`).join('');
 });
 
 $('btnQuery').onclick = async ()=>{
@@ -82,7 +82,7 @@ $('btnQuery').onclick = async ()=>{
       <table><thead><tr><th>Site name</th><th>Faction</th><th>Tier</th><th>Containers inside</th></tr></thead><tbody>` +
       sites.map(s=>`<tr><td>${s.name}${s.restricted_to_region?' <span class="badge b-other">region-restricted</span>':''}</td>
         <td>${s.faction}</td><td>${s.tier||'—'}</td>
-        <td style="color:var(--muted)">${s.cans.map(c=>c.count+'× '+c.name).join(', ')||'—'}</td></tr>`).join('') + '</tbody></table>';
+        <td style="color:var(--muted)">${s.cans.map(c=>c.count+'× '+c.name+(c.note?' ('+c.note+')':'')).join(', ')||'—'}</td></tr>`).join('') + '</tbody></table>';
   }
   $('queryOut').innerHTML = html || '<div class="empty">No matching sites in the repository table for these conditions.</div>';
 };
