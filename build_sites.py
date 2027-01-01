@@ -274,7 +274,13 @@ def main():
         })
 
     unique_regions = sorted({r for s in sites for r in s["regions"]})
-    unique_wormholes = sorted({w for s in sites for w in s["wormholes"]})
+    # The wormhole list only contains the real systems from the MAIN sheet's
+    # region column (A-R00001 … F-R00030).  The Silent Battleground J-systems
+    # are *not* merged in here: they belong to a single system-restricted
+    # site and live on their own ("silentBattlegroundSystems"), so the UI can
+    # keep both lists separate instead of drowning the datalist in 33 names.
+    unique_wormholes = sorted({w for s in sites if not s.get("restricted_to_systems")
+                               for w in s["wormholes"]})
     data = {"generated_from": os.path.basename(XLSX),
             "siteCount": len(sites),
             "regions": unique_regions,

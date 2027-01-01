@@ -1168,9 +1168,15 @@ def api_reference():
         sites = [s for s in sites if s["secClass"] == sec]
     if kind:
         sites = [s for s in sites if s["siteType"] == kind]
+    # The wormhole list and the Silent Battleground system list are returned
+    # separately so clients can render them as distinct groups (the J-systems
+    # used to be merged into "wormholes" and polluted every datalist).
     return jsonify({"count": len(sites), "sites": sites[:400],
                     "regions": SITE_DB["regions"],
-                    "wormholes": SITE_DB.get("wormholes", [])})
+                    "wormholes": SITE_DB.get("wormholes", []),
+                    "silent_battleground_systems":
+                        [s["name"] for s in
+                         SITE_DB.get("silentBattlegroundSystems", [])]})
 
 
 @app.route("/health")

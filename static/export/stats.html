@@ -597,6 +597,8 @@ fetch('/api/stats').then(r=>r.json()).then(d=>{
 });
 
 fetch('/api/reference').then(r=>r.json()).then(d=>{
+  // Regions + the real wormhole systems (A-R…F-R); the Silent Battleground
+  // J-systems are intentionally *not* added to this datalist.
   $('qRegionList').innerHTML = [...d.regions, ...(d.wormholes||[])].map(r=>`<option>${r}</option>`).join('');
 });
 
