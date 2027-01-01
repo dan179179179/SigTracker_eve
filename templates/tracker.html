@@ -41,7 +41,10 @@
   </div>
 
   <div class="panel">
-    <h3>Sites possible here <span class="muted-note">(from repository table, by region + security)</span></h3>
+    <h3>Sites possible here <span class="muted-note">(relic / data grouping, by region + security)</span></h3>
+    <div class="ps-toolbar">
+      <input type="search" id="psSearch" placeholder="Filter by site type or faction…">
+    </div>
     <div id="possibleSites" class="scroll-y h-sm f-small">
       Set a location first.
     </div>
@@ -187,6 +190,59 @@ $('btnManual').onclick = ()=>refreshLocation(true);
 setInterval(()=>{ if ($('autoPoll').checked) refreshLocation(false); }, 30000);
 
 /* ---------- possible sites for current location ---------- */
+/* ---------- "Sites possible here" panel -------------------------------
+   Two groups only — Data site and Relic site. Special/timer sites (Silent
+   Battleground, Sleeper Caches) and ghost-site components are folded into
+   them by the API; each card shows the site type plus the factions whose
+   versions of it can spawn in this location. */
+const KIND_ICON = {'Data site':'🗄','Relic site':'⚱'};
+let psFilter = '';
+let _lastGroups = {};
+
+function psCard(s){
+  const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const facs = s.facets || [];
+  const tierTxt = (s.tiers||[]).join(' / ');
+  const factionHtml = facs.length
+      ? facs.map(f=>`<span class="ps-faction" title="${esc(tierTxt?tierTxt+' '+f:f)}">${esc(f)}</span>`).join('')
+      : `<span class="ps-faction none">No faction listed</span>`;
+  const badges = [
+    s.ghost ? '<span class="badge b-ghost" title="Ghost-site component — spawns from ghost-site content, but holds data containers">ghost origin</span>' : '',
+    s.restricted_to_region ? '<span class="badge b-other" title="Only listed for this region">region-only</span>' : '',
+  ].join('');
+  return `<div class="ps-card">
+    <div class="ps-head"><span class="ps-name" title="${esc(s.name)}">${esc(s.name)}</span>${badges}</div>
+    <div class="ps-factions">${factionHtml}</div>
+  </div>`;
+}
+
+function renderPossible(groups){
+  const box = $('possibleSites');
+  const q = psFilter.trim().toLowerCase();
+  let html = '';
+  let shownTypes = 0, shownFacs = 0;
+  for (const [group, types] of Object.entries(groups || {})) {
+    const all = types || [];
+    const list = q ? all.filter(s =>
+        s.name.toLowerCase().includes(q) ||
+        (s.facets||[]).some(f=>f.toLowerCase().includes(q))) : all;
+    if (!list.length) continue;
+    shownTypes += list.length;
+    shownFacs += list.reduce((n,s)=>n+(s.facets||[]).length,0);
+    const cls = group.startsWith('Data') ? 'ps-data' : group.startsWith('Relic') ? 'ps-relic' : 'ps-other';
+    html += `<div class="ps-group ${cls}">
+      <div class="ps-group-head"><span class="ps-group-title">${KIND_ICON[group]||'•'} ${group}</span>
+        <span class="ps-group-count">${list.length}${q ? ' / ' + all.length : ''}</span></div>
+      <div class="ps-list">${list.map(psCard).join('')}</div>
+    </div>`;
+  }
+  if (!html) {
+    box.innerHTML = `<div class="empty">${q ? 'No site type or faction matches “'+psFilter+'”.' : 'No matching sites in the table.'}</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="ps-summary">${shownTypes} site types · ${shownFacs} possible faction variants</div>` + html;
+}
+
 async function loadPossible(){
   const L = state.loc;
   const p = new URLSearchParams();
@@ -200,21 +256,11 @@ async function loadPossible(){
   const d = await (await fetch('/api/possible_sites?'+p)).json();
   if (Array.isArray(d.silentBattlegroundSystems)) state.sbSystems = d.silentBattlegroundSystems;
   updateSbBadge();
-  let html = '';
-  if (isSilentBattleground()) {
-    html += `<div class="badge b-other" style="display:inline-block;margin-bottom:8px">⚔ Silent Battleground system — timer sites possible</div>`;
-  }
-  const tags = arr => arr.map(f=>`<span class="badge b-faction">${f}</span>`).join(' ');
-  for (const [group, types] of Object.entries(d.groups)) {
-    html += `<div style="margin-bottom:8px"><b>${group}</b> (${types.length})</div><ul style="margin:0 0 10px;padding-left:18px">`;
-    // Only the site *type* is shown as the name; possible factions (and tier
-    // variants) are rendered as tags next to it.
-    html += types.slice(0,12).map(s=>`<li>${s.name}${s.facets.length?` ${tags(s.facets)}`:''}${s.ghost?` ${tags(['Ghost site'])}`:''}${s.tiers.length?` ${tags(s.tiers)}`:''}</li>`).join('');
-    if (types.length > 12) html += `<li style="color:var(--muted)">…and ${types.length-12} more</li>`;
-    html += '</ul>';
-  }
-  $('possibleSites').innerHTML = html || '<div class="empty">No matching sites in the table.</div>';
+  _lastGroups = d.groups || {};
+  renderPossible(_lastGroups);
 }
+
+$('psSearch').addEventListener('input', e => { psFilter = e.target.value; renderPossible(_lastGroups); });
 
 /* ---------- paste & classify ---------- */
 async function preview(){
