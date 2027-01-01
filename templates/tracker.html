@@ -6,7 +6,7 @@
 
 {% if not logged_in %}
 <div class="panel warn mb-12">
-  You are browsing without SSO login. <a class="btn primary small" href="/auth/login">Log in with EVE SSO</a>
+  You are browsing without identification. <a class="btn primary small" href="/auth/login">Identify by character name</a>
   to attach observations to your character, ship, corporation &amp; alliance. Manual location entry is available below.
 </div>
 {% endif %}
@@ -183,7 +183,7 @@ async function loadPossible(){
     if (sites.length > 12) html += `<li style="color:var(--muted)">…and ${sites.length-12} more</li>`;
     html += '</ul>';
   }
-  $('possibleSites').innerHTML = html || '<i>No matching sites in the table.</i>';
+  $('possibleSites').innerHTML = html || '<div class="empty">No matching sites in the table.</div>';
 }
 
 /* ---------- paste & classify ---------- */
@@ -193,7 +193,8 @@ async function preview(){
   const d = await (await fetch('/api/parse', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text})})).json();
   const cls = t => ({'Data Site':'data','Relic Site':'relic','Cosmic Anomaly':'cosmic','Ghost Site':'ghost'}[t] || 'other');
   let html = `<table><thead><tr><th>Signature</th><th>Classified as</th></tr></thead><tbody>` +
-    d.signatures.map(s=>`<tr><td>${s.raw}</td><td><span class="badge b-${cls(s.type)}">${s.type}</span></td></tr>`).join('') +
+    (d.signatures.length ? d.signatures.map(s=>`<tr><td>${s.raw}</td><td><span class="badge b-${cls(s.type)}">${s.type}</span></td></tr>`).join('')
+                         : '<tr><td colspan="2"><div class="empty">Nothing recognised in the pasted text.</div></td></tr>') +
     `</tbody></table><p class="hint">Parsed ${d.summary.total} signatures` +
     Object.entries(d.summary).filter(([k])=>k!=='total').map(([k,v])=>` · ${k}: <b>${v}</b>`).join('') + '</p>';
   $('preview').innerHTML = html;
@@ -236,7 +237,7 @@ function renderSiteTrack(){
       return `<div class="log-entry"><span class="t">${new Date(o.ts*1000).toLocaleTimeString()} · ${o.system_name||'?'} · ${o.ship_type_name||'ship?'}</span><br>
         ${sigs.length} signatures: ${sigs.map(s=>`<span class="badge b-${({'Data Site':'data','Relic Site':'relic','Cosmic Anomaly':'cosmic','Ghost Site':'ghost'}[s.type]||'other')}">${s.raw}</span>`).join(' ') || '<i>none</i>'}</div>`;
     }).join('');
-    $('siteTrack').innerHTML = rows || '<i class="hint">No observations yet for this system.</i>';
+    $('siteTrack').innerHTML = rows || '<div class="empty">No observations yet for this system.</div>';
   });
 }
 
