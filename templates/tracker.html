@@ -89,7 +89,7 @@ Example lines understood automatically:
   </div>
 </div>
 
-<!-- Data-site loot drop-down (opens when a scanned data site is clicked) -->
+<!-- Data-/relic-site loot drop-down (opens when a scanned site is clicked) -->
 <div id="lootOverlay" class="loot-overlay" style="display:none">
   <div class="loot-menu">
     <div class="loot-head">
@@ -355,9 +355,10 @@ function renderScanPanel(scan){
   const badges = sigs.map((s,i)=>{
     const cls = ({'Data Site':'data','Relic Site':'relic','Cosmic Anomaly':'cosmic','Ghost Site':'ghost','Wormhole':'other'}[s.type]||'other');
     const label = [s.code, s.name || s.raw].filter(Boolean).join(' ');
-    // Once the system is fully scanned down, scanned data sites become
-    // clickable: clicking drops down the menu with all cans of the site.
-    const lootable = scan.completed && s.status==='scanned' && (s.type==='Data Site');
+    // Once the system is fully scanned down, scanned data *and* relic sites
+    // become clickable: clicking drops down the menu with all cans of the site.
+    const lootable = scan.completed && s.status==='scanned'
+      && (s.type==='Data Site' || s.type==='Relic Site');
     const l = s.loot;
     const lootTxt = l ? (l.complete ? ' · 💰 saved' : ` · 💰 ${l.cans.filter(c=>c.entered).length}/${l.cans.length}`) : '';
     return `<span class="badge b-${cls}${lootable?' sig-click':''}" data-sig="${i}"`+
@@ -367,8 +368,8 @@ function renderScanPanel(scan){
   const done = scan.completed
     ? `<b style="color:var(--good,#7ec97e)">✔ Fully scanned down</b> at ${new Date((scan.completed_ts||scan.updated_ts)*1000).toLocaleTimeString()}`
     : `${remaining} unscanned left`;
-  const lootHint = scan.completed && sigs.some(s=>s.status==='scanned'&&s.type==='Data Site')
-    ? `<div class="hint" style="margin-top:6px">🖱 Click a scanned <b>Data Site</b> badge to open its can list and paste the loot of each can.</div>` : '';
+  const lootHint = scan.completed && sigs.some(s=>s.status==='scanned'&&(s.type==='Data Site'||s.type==='Relic Site'))
+    ? `<div class="hint" style="margin-top:6px">🖱 Click a scanned <b>Data Site</b> or <b>Relic Site</b> badge to open its can list and paste the loot of each can.</div>` : '';
   box.innerHTML = `
     <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">
       <b>${esc(scan.system_name || scan.system_id || '?')}</b>
@@ -384,7 +385,7 @@ function renderScanPanel(scan){
   });
 }
 
-/* ---------- data-site loot drop-down ---------- */
+/* ---------- data- & relic-site loot drop-down ---------- */
 let _lootCtx = null;   // {scanId, sigKey, cans:[{idx,name,loot}], sheet}
 
 function sigKeyOf(s){ return String(s.code || s.name || s.raw || '').trim().toUpperCase(); }
@@ -428,6 +429,7 @@ async function openLootMenu(sig, scan){
   $('lootTitle').textContent = sig.name || sig.raw || key;
   $('lootSub').textContent = ` · ${key} · ${scan.system_name || ''}`;
   _lootCtx = {scanId: scan.id ?? scan.scan_id, sigKey: key, code: sig.code || null,
+              siteKind: sig.type==='Relic Site' ? 'relic' : 'data',
               cans: (sig.cans||[]).map(c=>({...c, loot:''}))};
   // Restore anything already saved for this site.
   try {
@@ -465,7 +467,7 @@ async function saveSiteLoot(auto){
   if (d.complete) {
     $('lootStatus').innerHTML = `<b style="color:var(--good,#7ec97e)">✔ Saved — loot recorded for all ${cans.length} cans</b>`;
     if (auto || !_lootCtx.savedComplete) {
-      log(`<b>Loot saved</b> for data site ${esc(code||sigKey)} (${cans.length} cans) in ${esc(d.system_name||'')}.`);
+      log(`<b>Loot saved</b> for ${_lootCtx.siteKind||'data'} site ${esc(code||sigKey)} (${cans.length} cans) in ${esc(d.system_name||'')}.`);
       speak(`Loot saved for all ${cans.length} cans.`);
     }
     _lootCtx.savedComplete = true;
