@@ -987,9 +987,16 @@ def api_possible_sites():
         grouped.setdefault(key, []).append(
             {"name": s["name"], "faction": s["faction"],
              "tier": s["tier"], "cans": s["cans"],
-             "restricted_to_region": bool(region) and region in s["regions"]})
+             "wormholes": s.get("wormholes", []),
+             "restricted_to_region": bool(region) and _site_in_region(s, region)
+                                    and not s.get("everywhere")})
+    # Systems from the "Silent Battleground" sheet so the tracker can flag
+    # when the pilot is currently sitting in one of them.
+    sb_systems = [{"name": s["name"], "system_id": s.get("system_id")}
+                  for s in SITE_DB.get("silentBattlegroundSystems", [])]
     return jsonify({"region": region, "security": sec_status,
-                    "wormhole": wh, "groups": grouped})
+                    "wormhole": wh, "groups": grouped,
+                    "silentBattlegroundSystems": sb_systems})
 
 # ---------------------------------------------------------------------------
 # Signature paste + tracking
@@ -1109,13 +1116,15 @@ def api_reference():
     sites = SITE_DB["sites"]
     if q:
         sites = [s for s in sites if q in s["name"].lower()
-                 or any(q in r.lower() for r in s["regions"])]
+                 or any(q in r.lower() for r in s["regions"])
+                 or any(q in w.lower() for w in s.get("wormholes", []))]
     if sec:
         sites = [s for s in sites if s["secClass"] == sec]
     if kind:
         sites = [s for s in sites if s["siteType"] == kind]
     return jsonify({"count": len(sites), "sites": sites[:400],
-                    "regions": SITE_DB["regions"]})
+                    "regions": SITE_DB["regions"],
+                    "wormholes": SITE_DB.get("wormholes", [])})
 
 
 @app.route("/health")

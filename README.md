@@ -28,7 +28,10 @@ A web app for collecting statistics on EVE Online exploration sites.
 - **Possible-sites lookup**: shows which exploration sites may appear at the
   pilot's current location by matching their **region** and the current
   system **security status** against the table in this repository
-  (`EvE online sites.xlsx`, parsed to `static/sites.json`).
+  (`EvE online sites.xlsx`, parsed to `static/sites.json`). The spreadsheet
+  has two sheets: the main site list (with explicit wormhole-system columns)
+  and a **Silent Battleground** sheet listing J-space systems with timer
+  sites — the tracker flags you when you enter one of those systems.
 
 ## Setup
 ```bash
